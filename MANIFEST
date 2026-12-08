@@ -21,6 +21,7 @@ t/carp.t
 t/cgi_security.t
 t/chi.t
 t/comment-spelling.t
+t/connection_cache.t
 t/csv.t
 t/csv_id.t
 t/csv_quotes.t

@@ -633,6 +633,12 @@ string which is taken to be `directory`.
 
 - If no arguments are set, class-level defaults set via `init()` or `use`
 are used.
+- Objects that open the same `dsn`, with the same `username` and
+`password`, share one DBI connection, and so do objects that pick the same
+SQLite file.  That is what makes one object per table cheap: only the first
+object dials.  The connection is closed when the last object using it is
+destroyed, so an object that is opened, queried and dropped still releases
+it.
 - Slurp mode assumes the key column (`entry`) is unique.  If it is not,
 searches will be incomplete - disable slurp mode by setting
 `max_slurp_size => 0`.

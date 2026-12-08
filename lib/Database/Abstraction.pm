@@ -43,6 +43,13 @@ use Sub::Protected;
 # File::Slurp::Remote is loaded lazily in _open() when host => '...' is given.
 
 our %defaults;
+
+# DBI connections in use, keyed by DSN (or, for a file-backed SQLite table, by
+# file), so that one object per table shares one connection with the others
+# that open the same database.  Each entry is reference counted: the handle is
+# disconnected when the last object holding it is destroyed.
+our %_connection_cache;	# key => { dbh => $dbh, users => $n }
+
 use constant	DEFAULT_MAX_SLURP_SIZE => 16 * 1024;	# CSV files <= than this size are read into memory
 
 # Compiled once at module load; reused in every identifier-safety check.
@@ -793,6 +800,15 @@ are used.
 
 =item *
 
+Objects that open the same C<dsn>, with the same C<username> and
+C<password>, share one DBI connection, and so do objects that pick the same
+SQLite file.  That is what makes one object per table cheap: only the first
+object dials.  The connection is closed when the last object using it is
+destroyed, so an object that is opened, queried and dropped still releases
+it.
+
+=item *
+
 Slurp mode assumes the key column (C<entry>) is unique.  If it is not,
 searches will be incomplete - disable slurp mode by setting
 C<< max_slurp_size => 0 >>.
@@ -842,7 +858,13 @@ sub new {
 			croak(ref($class), ": unsafe table name '$args{table}'")
 				unless $args{'table'} =~ $SAFE_QUALIFIED;
 		}
-		return bless { %{$class}, %args }, ref($class);
+		# The source object's connection is not inherited.  The clone takes its
+		# own reference to the shared handle on its first query, so destroying
+		# either object cannot release the connection out from under the other.
+		my %clone = %{$class};
+		delete @clone{qw(_dbh _conn_key)};
+
+		return bless { %clone, %args }, ref($class);
 	}
 
 	# Load the configuration from a config file, if provided
@@ -983,6 +1005,44 @@ sub select
 	return $self;
 }
 
+# Return the connection shared by every object that opens $key, making it
+# first if it is not open.  $connect is only called when a new connection is
+# needed, and must apply the PRAGMAs that connection needs.  A file that
+# cannot be opened returns undef, and nothing is cached.
+sub _shared_connection
+{
+	my ($self, $key, $connect) = @_;
+
+	if(my $entry = $_connection_cache{$key}) {
+		$entry->{'users'}++;
+		return $entry->{'dbh'};
+	}
+
+	my $dbh = $connect->();
+
+	$_connection_cache{$key} = { dbh => $dbh, users => 1 } if $dbh;
+
+	return $dbh;
+}
+
+# Drop one reference to the connection shared under $key.  The last user
+# closes it, so opening and closing a table still releases its connection.
+sub _release_connection
+{
+	my $self = shift;
+	my $key = shift;
+
+	my $entry = $_connection_cache{$key} or return;
+	return if --$entry->{'users'} > 0;
+
+	delete $_connection_cache{$key};
+
+	my $dbh = $entry->{'dbh'};
+	eval { $dbh->disconnect() } if Scalar::Util::blessed($dbh) && $dbh->can('disconnect');
+
+	return;
+}
+
 # Open the database connection based on the specified type (e.g., SQLite, CSV).
 # Read the data into memory or establish a connection to the database file.
 # column_names allows the column names to be overridden on CSV files
@@ -1018,21 +1078,32 @@ sub _open :Protected
 		elsif ($dsn =~ /\Adbi:MariaDB:/i)  { $dialect = 'mysql'    }
 		$self->{'_dialect'} = $dialect;
 
-		$dbh = DBI->connect(
-			$dsn,
-			$self->{'username'},
-			$self->{'password'},
-			{ RaiseError => 1, AutoCommit => 1 },
-		) or Carp::croak(ref($self), ": cannot connect: $DBI::errstr");
+		# Every object opening this DSN shares one connection, so a caller
+		# with one object per table dials once.  The PRAGMAs run on the
+		# connection that is made, not on every object that reuses it.
+		my $key = join "\0", 'dsn', $dsn,
+			$self->{'username'} // '', $self->{'password'} // '';
 
-		if($dialect eq 'sqlite') {
-			$dbh->do('PRAGMA synchronous = OFF');
-			$dbh->do('PRAGMA cache_size = -4096');
-			$dbh->do('PRAGMA journal_mode = OFF');
-			$dbh->do('PRAGMA temp_store = MEMORY');
-			$dbh->do('PRAGMA mmap_size = 1048576');
-			$dbh->sqlite_busy_timeout(100000);
-		}
+		$dbh = $self->_shared_connection($key, sub {
+			my $new = DBI->connect(
+				$dsn,
+				$self->{'username'},
+				$self->{'password'},
+				{ RaiseError => 1, AutoCommit => 1 },
+			) or Carp::croak(ref($self), ": cannot connect: $DBI::errstr");
+
+			if($dialect eq 'sqlite') {
+				$new->do('PRAGMA synchronous = OFF');
+				$new->do('PRAGMA cache_size = -4096');
+				$new->do('PRAGMA journal_mode = OFF');
+				$new->do('PRAGMA temp_store = MEMORY');
+				$new->do('PRAGMA mmap_size = 1048576');
+				$new->sqlite_busy_timeout(100000);
+			}
+
+			return $new;
+		});
+		$self->{'_conn_key'}{$table} = $key;
 
 		$self->{'type'} = 'DBI';
 		$self->{'_dbh'}{$table} = $dbh;
@@ -1345,19 +1416,25 @@ sub _open :Protected
 
 	# Look at various places to find the file and derive the file type from the file's name
 	if(-r $slurp_file) {
-		# SQLite file
+		# SQLite file, opened read-only.  Objects that pick the same file
+		# share the connection (see the DSN branch above).
 		require DBD::SQLite::Constants;
-		$dbh = DBI->connect("dbi:SQLite:dbname=$slurp_file", undef, undef, {
-			sqlite_open_flags => DBD::SQLite::Constants::SQLITE_OPEN_READONLY(),
+		my $key = join "\0", 'sqlite', $slurp_file;
+		$dbh = $self->_shared_connection($key, sub {
+			my $new = DBI->connect("dbi:SQLite:dbname=$slurp_file", undef, undef, {
+				sqlite_open_flags => DBD::SQLite::Constants::SQLITE_OPEN_READONLY(),
+			}) or return undef;
+			$new->do('PRAGMA synchronous = OFF');
+			$new->do('PRAGMA cache_size = -4096');	# Use 4MB cache - negative = KB)
+			$new->do('PRAGMA journal_mode = OFF');	# Read-only, no journal needed
+			$new->do('PRAGMA temp_store = MEMORY');	# Store temp data in RAM
+			$new->do('PRAGMA mmap_size = 1048576');	# Use 1MB memory-mapped I/O
+			$new->sqlite_busy_timeout(100000);	# 10s
+			return $new;
 		});
+		$self->{'_conn_key'}{$table} = $key if $dbh;
 	}
 	if($dbh) {
-		$dbh->do('PRAGMA synchronous = OFF');
-		$dbh->do('PRAGMA cache_size = -4096');	# Use 4MB cache - negative = KB)
-		$dbh->do('PRAGMA journal_mode = OFF');	# Read-only, no journal needed
-		$dbh->do('PRAGMA temp_store = MEMORY');	# Store temp data in RAM
-		$dbh->do('PRAGMA mmap_size = 1048576');	# Use 1MB memory-mapped I/O
-		$dbh->sqlite_busy_timeout(100000);	# 10s
 		$self->_debug("read in $table from SQLite $slurp_file");
 		$self->{'type'} = 'DBI';
 	} elsif($deep_file) {
@@ -4393,11 +4470,20 @@ sub DESTROY
 	# fields, keyed by table, so that a table may have any name -- "data" or
 	# "id" included -- without its handle overwriting the field of that name.
 	if(ref($self->{'_dbh'}) eq 'HASH') {
-		for my $dbh (grep { defined } values %{delete $self->{'_dbh'}}) {
+		for my $table (keys %{$self->{'_dbh'}}) {
+			my $dbh = $self->{'_dbh'}{$table};
+			if(my $key = $self->{'_conn_key'}{$table}) {
+				# A shared connection: drop this object's reference.  The
+				# handle is disconnected when the last user goes away, so
+				# a handle still in use is never closed here.
+				$self->_release_connection($key);
+				next;
+			}
 			next unless Scalar::Util::blessed($dbh);
 			$dbh->disconnect() if $dbh->can('disconnect');
 			$dbh->finish() if $dbh->can('finish');
 		}
+		delete $self->{'_dbh'};
 	}
 
 	# Clean up Berkeley DB

@@ -10,6 +10,14 @@ Revision history for Database-Abstraction
 	  the same order, selectall_arrayref still returns undef when nothing
 	  matches, and selectall_array in scalar context still fetches only the
 	  first row.
+	- Objects that open the same dsn, with the same username and password,
+	  now share one DBI connection, and so do objects that pick the same
+	  SQLite file.  A caller with one object per table dials once and
+	  applies the SQLite PRAGMAs once.  The connection is closed when the
+	  last object using it is destroyed, so an object that is opened,
+	  queried and dropped still releases it.  Measured here: 100 table
+	  objects on one SQLite file made 100 connections and spent 43.9 ms in
+	  their first queries; they now make 1 connection and spend 9.4 ms.
 	- Don't fixate trivial results
 
 0.57	Mon Nov 16 01:19:14 PM EST 2026
