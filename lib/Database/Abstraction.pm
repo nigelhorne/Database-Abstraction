@@ -4982,8 +4982,6 @@ sub _match_criterion
 #               In scalar context, $column of the first matching row (in id
 #               order for keyed data), or undef when no row matches.
 #
-# Side Effects: None.
-#
 # Notes:        The SQL path is the reference: a file is slurped only when it's
 #               under max_slurp_size, so the two must not differ, or the answer
 #               would depend on the size of the file.  Scalar context returns
@@ -5031,8 +5029,6 @@ sub _slurped_column :Private
 # Entry:        $x, $y - defined scalars.
 #
 # Exit:         -1, 0 or 1.
-#
-# Side Effects: None.
 #
 # Notes:        Numbers compare numerically, so "9" comes before "10"; anything
 #               else compares as a string.

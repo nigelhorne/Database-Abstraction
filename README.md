@@ -801,6 +801,11 @@ slurp/in-memory path data is already in RAM, so memory use is equivalent to
 Accepts the same criteria, `join`, `sort_by`, `limit`, and `offset`
 parameters as ["selectall\_arrayref"](#selectall_arrayref).
 
+The statement handle is not cached: it stays active while `\&callback`
+runs, so another object sharing the connection (see ["new"](#new)) that prepared
+the same SQL would otherwise be handed this handle, finish it, and end the
+iteration early.  Only this loop ends it.
+
 Returns the number of rows passed to `\&callback`.
 
 Exceptions raised inside `\&callback` abort iteration and propagate to
@@ -1290,9 +1295,11 @@ has been disabled with `auto_load => 0`.
 4. If data is slurped:
    a. List context, no params -> map column over all rows (exists guard).
    b. entry-only param -> direct hash lookup (exists guard).
-   c. No params, scalar -> first value in hash.
-   d. no_entry set -> scan array for matching key/value pair.
-   e. Other params -> scan keyed hash for matching column.
+   c. Otherwise, unless there is a DBI handle and a criterion is an
+      operator, -or or -and ->
+      keep the rows that match every criterion (undef is IS NULL);
+      list context gives their distinct defined values, ordered as
+      the SQL's ORDER BY; scalar context gives the first.
 5. If not slurped, build SQL:
    - List:   SELECT column FROM table [WHERE ...] ORDER BY column
    - Scalar: SELECT DISTINCT column FROM table [WHERE ...] LIMIT 1
