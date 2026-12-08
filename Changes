@@ -1,6 +1,6 @@
 Revision history for Database-Abstraction
 
-0.58
+0.58	Mon Dec  7 09:13:53 PM EST 2026
 	[ Enhancements ]
 	- selectall_arrayref and selectall_array now collect the rows of a SQL
 	  query with $sth->fetchall_arrayref({}) instead of a fetchrow_hashref
