@@ -18,6 +18,13 @@ Revision history for Database-Abstraction
 	  queried and dropped still releases it.  Measured here: 100 table
 	  objects on one SQLite file made 100 connections and spent 43.9 ms in
 	  their first queries; they now make 1 connection and spend 9.4 ms.
+	[ Bug Fixes ]
+	- each_row now prepares its statement uncached.  It streams rows through
+	  a handle that stays active while the callback runs; a query for the
+	  same SQL through prepare_cached was handed that live handle, finished
+	  it and ended the iteration after one row.  This could happen when the
+	  callback queried the same object, and sharing connections between
+	  objects made it happen across objects as well.
 	- Don't fixate trivial results
 
 0.57	Mon Nov 16 01:19:14 PM EST 2026

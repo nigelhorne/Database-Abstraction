@@ -145,4 +145,30 @@ subtest 'file-backed SQLite tables share a connection' => sub {
 		'both file-backed objects use the same DBI handle';
 };
 
+subtest 'each_row survives another object preparing the same SQL' => sub {
+	# Both objects stream the same table, so their SQL is identical and the
+	# shared handle's statement cache is the same cache.  If each_row used
+	# prepare_cached, the query in the callback would be handed each_row's
+	# still-active handle, finish it, and end the iteration after one row.
+	my $walker = Database::cachea->new(dsn => $dsn);
+	my $other  = Database::cachea->new(dsn => $dsn);
+
+	my @seen;
+	my $n = $walker->each_row(sub {
+		my $row = shift;
+		push @seen, $row->{'entry'};
+		$other->selectall_arrayref();
+		return 1;
+	});
+
+	is $n, 2, 'each_row visited every row';
+	is_deeply \@seen, ['a1', 'a2'], 'the iteration was not truncated';
+
+	# The reverse direction: a cached statement must not disturb each_row.
+	my @again;
+	$other->selectall_arrayref();
+	my $m = $walker->each_row(sub { push @again, $_[0]{'entry'}; 1 });
+	is $m, 2, 'each_row still visits every row after the cache is warm';
+};
+
 done_testing();

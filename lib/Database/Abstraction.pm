@@ -2257,6 +2257,11 @@ L</selectall_arrayref>.
 Accepts the same criteria, C<join>, C<sort_by>, C<limit>, and C<offset>
 parameters as L</selectall_arrayref>.
 
+The statement handle is not cached: it stays active while C<\&callback>
+runs, so another object sharing the connection (see L</new>) that prepared
+the same SQL would otherwise be handed this handle, finish it, and end the
+iteration early.  Only this loop ends it.
+
 Returns the number of rows passed to C<\&callback>.
 
 Exceptions raised inside C<\&callback> abort iteration and propagate to
@@ -2455,7 +2460,10 @@ sub each_row
 		$self->_debug("each_row $query");
 	}
 
-	my $sth = $self->{'_dbh'}{$table}->prepare_cached($query)
+	# Not prepare_cached: the handle stays active while the callback runs, and
+	# anything else using this connection that prepared the same SQL would be
+	# handed it by prepare_cached, finish it and end the iteration early.
+	my $sth = $self->{'_dbh'}{$table}->prepare($query)
 		or Carp::croak(ref($self), ": each_row prepare failed: ", $self->{'_dbh'}{$table}->errstr());
 	$sth->execute(@query_args) || croak("$query: @query_args");
 
