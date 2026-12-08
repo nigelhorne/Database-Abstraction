@@ -1057,7 +1057,8 @@ sub _open :Protected
 	my $params = Params::Get::get_params(undef, \@_);
 
 	$params->{'sep_char'} ||= $self->{'sep_char'} ? $self->{'sep_char'} : '!';
-	my $max_slurp_size = $params->{'max_slurp_size'} || $self->{'max_slurp_size'};
+	# // rather than ||, so that 0 ("never slurp") isn't replaced by the default
+	my $max_slurp_size = $params->{'max_slurp_size'} // $self->{'max_slurp_size'};
 
 	my $table = $self->{'table'} || ref($self);
 	$table =~ s/\A.*:://;
@@ -4219,9 +4220,11 @@ has been disabled with C<< auto_load => 0 >>.
     4. If data is slurped:
        a. List context, no params -> map column over all rows (exists guard).
        b. entry-only param -> direct hash lookup (exists guard).
-       c. No params, scalar -> first value in hash.
-       d. no_entry set -> scan array for matching key/value pair.
-       e. Other params -> scan keyed hash for matching column.
+       c. Otherwise, unless there is a DBI handle and a criterion is an
+          operator, -or or -and ->
+          keep the rows that match every criterion (undef is IS NULL);
+          list context gives their distinct defined values, ordered as
+          the SQL's ORDER BY; scalar context gives the first.
     5. If not slurped, build SQL:
        - List:   SELECT column FROM table [WHERE ...] ORDER BY column
        - Scalar: SELECT DISTINCT column FROM table [WHERE ...] LIMIT 1
@@ -4306,21 +4309,7 @@ sub AUTOLOAD {
 			# The data has been read in using Text::xSV::Slurp,
 			#	so no need to do any SQL
 			$self->_debug('AUTOLOAD using slurped data');
-			if($self->{'no_entry'}) {
-				$self->_debug('no_entry is set');
-				my ($key, $value) = %params;
-				if(defined($key)) {
-					$self->_debug("key = $key, value = $value, column = $column");
-					foreach my $row(@{$data}) {
-						# exists() guards: fixate() locks row hashes recursively
-						next unless exists($row->{$key}) && defined($row->{$key}) && $row->{$key} eq $value;
-						my $rc = exists($row->{$column}) ? $row->{$column} : undef;
-						$self->_trace(__LINE__, ": AUTOLOAD $key: return ", defined($rc) ? "'$rc'" : 'undef', ' from slurped data');
-						return $rc;
-					}
-					$self->_debug('not found in slurped data');
-				}
-			} elsif(((scalar keys %params) == 1) && defined(my $key = $params{'entry'})) {
+			if(!$self->{'no_entry'} && ((scalar keys %params) == 1) && defined(my $key = $params{'entry'})) {
 				# Look up a single entry by its key.
 				# Use exists() before accessing — fixate() locks the outer hash and
 				# dereferencing a missing key on a locked hash throws an exception.
@@ -4337,40 +4326,17 @@ sub AUTOLOAD {
 					$self->_trace(__LINE__, ": AUTOLOAD $key: return undef from slurped data");
 				}
 				return $rc
-			} elsif((scalar keys %params) == 0) {
-				if(wantarray) {
-					if($distinct) {
-						# Single pass instead of three (map→grep→map): avoids three
-						# intermediate lists of size N on the stack.
-						my %h;
-						for my $r (values %{$data}) {
-							my $v = exists($r->{$column}) ? $r->{$column} : undef;
-							$h{$v} = 1 if defined $v;
-						}
-						return keys %h;
-					}
-					# DEAD CODE: unreachable because the outer `if(wantarray && !$distinct)`
-					# handles the wantarray+!distinct case. In this else branch, wantarray
-					# implies $distinct (which returns above), so this line is never executed.
-					# return map { exists($_->{$column}) ? $_->{$column} : undef } values %{$data}
-				}
-				# Scalar: return the first value found without building a full list
-				foreach my $v (values %{$data}) {
-					return exists($v->{$column}) ? $v->{$column} : undef;
-				}
-			} else {
-				# Keyed data but filtering on a non-key column
-				my ($key, $value) = %params;
-				foreach my $row (values %{$data}) {
-					next unless exists($row->{$key}) && defined($row->{$key}) && $row->{$key} eq $value;
-					next unless exists($row->{$column});
-					if(my $rc = $row->{$column}) {
-						$self->_trace(__LINE__, ": AUTOLOAD $key: return '$rc' from slurped data");
-						return $rc
-					}
-				}
 			}
-			return
+			# Operators (-in, -like, ...) and -or/-and groupings go to the SQL
+			#	below, as they always have, so that both paths give the
+			#	same answer to them.  Backends with no DBI handle (JSON,
+			#	XLSX, Redis, ...) have no SQL to go to, so match them here
+			if(!$self->{'_dbh'}{$table} || !$self->_has_complex_criteria(\%params)) {
+				# Every criterion must match, as in the SQL's WHERE clause.
+				#	This used to look at only one of them, chosen by hash
+				#	order, and stop at the first matching row
+				return $self->_slurped_column($column, \%params, wantarray);
+			}
 		}
 		# Data has not been slurped in
 		my $id = $self->{'id'};
@@ -4999,6 +4965,85 @@ sub _match_criterion
 		: !defined($row_val) || !defined($crit_val) ? 0
 		: $numeric ? $row_val == $crit_val
 		: $row_val eq $crit_val;
+}
+
+# Purpose:      Answer an AUTOLOAD column lookup from slurped data, giving the
+#               same answer as the SQL that AUTOLOAD would otherwise run.
+#
+# Entry:        $column  - the column to return, already validated.
+#               $params  - hashref of criteria: plain values, undef for IS
+#                          NULL, or (with no DBI handle) operator hashrefs.
+#                          -or and -and match nothing.
+#               $list    - true in list context, which here means distinct.
+#
+# Exit:         In list context, the distinct defined values of $column in the
+#               matching rows, ordered as "ORDER BY $column" orders them:
+#               numbers numerically, then strings.  Unlike the SQL, no NULL.
+#               In scalar context, $column of the first matching row (in id
+#               order for keyed data), or undef when no row matches.
+#
+# Side Effects: None.
+#
+# Notes:        The SQL path is the reference: a file is slurped only when it's
+#               under max_slurp_size, so the two must not differ, or the answer
+#               would depend on the size of the file.  Scalar context returns
+#               the first row's value even when it's NULL or 0, as LIMIT 1 does.
+sub _slurped_column :Private
+{
+	my ($self, $column, $params, $list) = @_;
+
+	my $data = $self->{'data'};
+	my @keys = keys %{$params};
+	my $match = sub {
+		my $row = shift;
+		# exists() guards: fixate() locks row hashes recursively
+		return all { $self->_match_criterion(exists($row->{$_}) ? $row->{$_} : undef, $params->{$_}, $_) } @keys;
+	};
+	my $value = sub { exists($_[0]->{$column}) ? $_[0]->{$column} : undef };
+
+	if($list) {
+		# NULL is left out, as it always has been for distinct on slurped
+		#	data (t/edge_cases.t EC10), though the SQL returns it
+		my %seen;
+		my @values;
+		foreach my $row(ref($data) eq 'ARRAY' ? @{$data} : values %{$data}) {
+			next unless $match->($row);
+			my $v = $value->($row);
+			push @values, $v if(defined($v) && !$seen{$v}++);
+		}
+		return sort { _sql_cmp($a, $b) } @values;
+	}
+
+	# A hash has no order, so take the rows in the order of their ids,
+	#	which at least gives the same answer every time
+	my @rows = ref($data) eq 'ARRAY'
+		? @{$data}
+		: map { $data->{$_} } sort { _sql_cmp($a, $b) } keys %{$data};
+	foreach my $row(@rows) {
+		return $value->($row) if($match->($row));
+	}
+	return;
+}
+
+# Purpose:      Compare two defined values the way the CSV driver's ORDER BY
+#               does, for sort().
+#
+# Entry:        $x, $y - defined scalars.
+#
+# Exit:         -1, 0 or 1.
+#
+# Side Effects: None.
+#
+# Notes:        Numbers compare numerically, so "9" comes before "10"; anything
+#               else compares as a string.
+sub _sql_cmp
+{
+	my ($x, $y) = @_;
+
+	if(Scalar::Util::looks_like_number($x) && Scalar::Util::looks_like_number($y)) {
+		return $x <=> $y;
+	}
+	return $x cmp $y;
 }
 
 # Determine the table and open the database

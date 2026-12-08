@@ -15,6 +15,7 @@ t/30-basics.t
 t/aggregate.t
 t/aggregate_median_stddev.t
 t/all-fuzz.t
+t/autoload_slurp.t
 t/base_criteria.t
 t/bugs.t
 t/carp.t
