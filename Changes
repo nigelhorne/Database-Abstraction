@@ -1,5 +1,17 @@
 Revision history for Database-Abstraction
 
+0.58
+	[ Enhancements ]
+	- selectall_arrayref and selectall_array now collect the rows of a SQL
+	  query with $sth->fetchall_arrayref({}) instead of a fetchrow_hashref
+	  loop.  DBI binds the columns once and copies every row in C, which
+	  took about 100 ms rather than 180 ms for 46,094 rows here.  Callers
+	  see no difference: the same hashrefs with the same column names in
+	  the same order, selectall_arrayref still returns undef when nothing
+	  matches, and selectall_array in scalar context still fetches only the
+	  first row.
+	- Don't fixate trivial results
+
 0.57	Mon Nov 16 01:19:14 PM EST 2026
 	[ Bug Fixes ]
 	- An XML document with several top-level elements (a DMARC report:

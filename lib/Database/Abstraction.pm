@@ -105,11 +105,11 @@ Database::Abstraction - Read-only Database Abstraction Layer (ORM)
 
 =head1 VERSION
 
-Version 0.57
+Version 0.58
 
 =cut
 
-our $VERSION = '0.57';
+our $VERSION = '0.58';
 
 =head1 DESCRIPTION
 
@@ -2132,10 +2132,12 @@ sub selectall_arrayref {
 	if(my $sth = $self->{'_dbh'}{$table}->prepare_cached($query)) {
 		$sth->execute(@query_args) || croak("$query: @query_args");
 
-		my $rc;
-		while(my $href = $sth->fetchrow_hashref()) {
-			push @{$rc}, $href;
-		}
+		# fetchall_arrayref({}) binds the columns once and copies each row in
+		# C: the same hashrefs, key names and row order as the fetchrow_hashref
+		# loop it replaces, without a Perl-level call per row.  It returns an
+		# empty arrayref where the loop left $rc undef.
+		my $rc = $sth->fetchall_arrayref({});
+		undef $rc unless $rc && @{$rc};
 
 		$c->set($key, $rc, $self->{'cache_duration'}) if $c;
 
@@ -2635,16 +2637,21 @@ sub selectall_array
 	if(my $sth = $self->{'_dbh'}{$table}->prepare_cached($query)) {
 		$sth->execute(@query_args) || croak("$query: @query_args");
 
-		my $rc;
-		while(my $href = $sth->fetchrow_hashref()) {
-			if(!wantarray) {
-				# Scalar context: return just the first row; cache it too
-				$sth->finish();
-				$c->set($key, [$href], $self->{'cache_duration'}) if $c;
-				return $href;
-			}
-			push @{$rc}, $href;
+		# fetchall_arrayref({}) collects the rows in C (see
+		# selectall_arrayref).  Scalar context asks for a single row, so the
+		# rest of the result set is never fetched, as before.
+		my $rc = wantarray ? $sth->fetchall_arrayref({})
+			: $sth->fetchall_arrayref({}, 1);
+
+		if(!wantarray) {
+			# Scalar context: return just the first row; cache it too
+			my $href = $rc ? $rc->[0] : undef;
+			$sth->finish();
+			$c->set($key, [$href], $self->{'cache_duration'}) if $c;
+			return $href;
 		}
+
+		undef $rc unless $rc && @{$rc};
 		$c->set($key, $rc, $self->{'cache_duration'}) if $c;
 
 		if($rc) {
@@ -4541,7 +4548,7 @@ sub _fixate :Private
 {
 	my (undef, $struct) = @_;
 	return unless defined $struct;
-	# Clear stale address→canonical mappings from prior fixate calls before
+	# Clear stale address=>canonical mappings from prior fixate calls before
 	# fixating $struct.  Without this, freed hashref addresses from a previous
 	# object's slurp or DBI result can be reused by the allocator for new
 	# hashrefs; fixate() would then find the stale entry and alias the new
@@ -4559,7 +4566,17 @@ sub _fixate :Private
 			index($_[0], 'Use of uninitialized value') == 0
 			&& index($_[0], 'in hash slice') >= 0;
 	};
-	&Data::Reuse::fixate($struct);
+	my $size;
+	if(ref($struct) eq 'HASH') {
+		$size = scalar keys %{$struct};
+	} elsif(ref($struct) eq 'ARRAY') {
+		$size = scalar @{$struct};
+	} else {
+		croak ref($struct);
+	}
+	if($size > 1) {
+		&Data::Reuse::fixate($struct);
+	}
 }
 
 sub _build_where
