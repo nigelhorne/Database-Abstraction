@@ -293,7 +293,7 @@ a.intra-dot:hover { color: #7700bb; }
 <div class="nav"><a href="../Abstraction.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
 </div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
-TER1 (Statement): 91.38%<br>
+TER1 (Statement): 91.60%<br>
 TER2 (Branch): 82.79%<br>
 TER3 (LCSAJ): 100.0% (16/16)<br>
 Approximate LCSAJ segments: 123<br>
@@ -889,7 +889,7 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  548: 		return $rows;
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  549: 	}
 </span><span class="">  550: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">551 → 558 → 561</span></span>  551: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">551 → 558 → 562</span></span>  551: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
 </span><span class="">  552: 	$db-&gt;_debug(&quot;Query-&gt;all: $query&quot;);
 </span><span class="">  553: 
 </span><span class="">  554: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
@@ -897,341 +897,344 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  556: 
 </span><span class="">  557: 	my @rows;
 </span><span class="">  558: 	while(my $row = $sth-&gt;fetchrow_hashref()) {
-</span><span class="">  559: 		push @rows, $row;
-</span><span class="">  560: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  561: 	return \@rows;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  562: }
-</span><span class="">  563: 
-</span><span class="">  564: =head2 first
-</span><span class="">  565: 
-</span><span class="">  566:     my $row = $q-&gt;first();    # \%hashref or undef
-</span><span class="">  567: 
-</span><span class="">  568: B&lt;Terminal method.&gt;  Executes the query with C&lt;LIMIT 1&gt; and returns the
-</span><span class="">  569: first matching row as a hash reference, or C&lt;undef&gt; when there is no match.
-</span><span class="">  570: Any C&lt;limit()&gt; or C&lt;offset()&gt; you have set is temporarily overridden for
-</span><span class="">  571: efficiency (only the LIMIT is overridden; offset is still applied).
-</span><span class="">  572: 
-</span><span class="">  573: =head3 API SPECIFICATION
-</span><span class="">  574: 
-</span><span class="">  575: =head4 Arguments
-</span><span class="">  576: 
-</span><span class="">  577: None.
-</span><span class="">  578: 
-</span><span class="">  579: =head4 Returns
-</span><span class="">  580: 
-</span><span class="">  581:     HashRef | undef
-</span><span class="">  582: 
-</span><span class="">  583: The first matching row hashref, or C&lt;undef&gt; when no row matches.
-</span><span class="">  584: Internally applies C&lt;LIMIT 1&gt; for SQL backends; for in-memory
-</span><span class="">  585: backends it returns the first element of the sorted result.
-</span><span class="">  586: 
-</span><span class="">  587: When C&lt;measure()&gt; has been called, returns the first aggregate group
-</span><span class="">  588: row (the same as C&lt;&lt; -&gt;all()-&gt;[0] &gt;&gt;).
-</span><span class="">  589: 
-</span><span class="">  590: =cut
-</span><span class="">  591: 
-</span><span class="">  592: sub first
-</span><span class="">  593: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">594 → 599 → 605</span></span>  594: 	my $self = shift;
-</span><span class="">  595: 	my $db = $self-&gt;{&#39;_db&#39;};
-</span><span class="">  596: 
-</span><span class="">  597: 	$db-&gt;_open_table({});
-</span><span class="">  598: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  599: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  600: 		local $self-&gt;{&#39;_limit&#39;} = 1;
-</span><span class="">  601: 		my $rows = $self-&gt;all();
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  602: 		return ref($rows) eq &#39;ARRAY&#39; ? $rows-&gt;[0] : undef;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  603: 	}
-</span><span class="">  604: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">605 → 605 → 617</span></span>  605: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX)\z/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  606: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
-</span><span class="">  607: 		croak(ref($db), &quot;: query-&gt;first() with JOINs is not supported on $backend&quot;)
-</span><span class="">  608: 			if @{$self-&gt;{&#39;_joins&#39;}};
-</span><span class="">  609: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
-</span><span class="">  610: 		_apply_perl_sort_limit($rows, $self-&gt;{&#39;_order_by&#39;}, $self-&gt;{&#39;_offset&#39;}, undef);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  611: 		return $rows-&gt;[0];
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  612: 	}
-</span><span class="">  613: 
-</span><span class="">  614: 	# local on a hash element (supported since Perl 5.8.1) is exception-safe:
-</span><span class="">  615: 	# even if _build_sql() croaks, _limit is automatically restored on unwind.
-</span><span class="">  616: 	# The previous save/restore pair left _limit permanently at 1 on exception.
-</span><span class="">  617: 	local $self-&gt;{&#39;_limit&#39;} = 1;
-</span><span class="">  618: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
-</span><span class="">  619: 
-</span><span class="">  620: 	$db-&gt;_debug(&quot;Query-&gt;first: $query&quot;);
-</span><span class="">  621: 
-</span><span class="">  622: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
-</span><span class="">  623: 	$sth-&gt;execute(@{$args}) or croak(&quot;$query: @{$args}&quot;);
-</span><span class="">  624: 
-</span><span class="">  625: 	my $row = $sth-&gt;fetchrow_hashref();
-</span><span class="">  626: 	$sth-&gt;finish();
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  627: 	return $row;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  628: }
-</span><span class="">  629: 
-</span><span class="">  630: =head2 count
+</span><span class="">  559: 		$db-&gt;_recase($table, $row, scalar @{$self-&gt;{&#39;_joins&#39;}});
+</span><span class="">  560: 		push @rows, $row;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  561: 	}
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  562: 	return \@rows;
+</span><span class="">  563: }
+</span><span class="">  564: 
+</span><span class="">  565: =head2 first
+</span><span class="">  566: 
+</span><span class="">  567:     my $row = $q-&gt;first();    # \%hashref or undef
+</span><span class="">  568: 
+</span><span class="">  569: B&lt;Terminal method.&gt;  Executes the query with C&lt;LIMIT 1&gt; and returns the
+</span><span class="">  570: first matching row as a hash reference, or C&lt;undef&gt; when there is no match.
+</span><span class="">  571: Any C&lt;limit()&gt; or C&lt;offset()&gt; you have set is temporarily overridden for
+</span><span class="">  572: efficiency (only the LIMIT is overridden; offset is still applied).
+</span><span class="">  573: 
+</span><span class="">  574: =head3 API SPECIFICATION
+</span><span class="">  575: 
+</span><span class="">  576: =head4 Arguments
+</span><span class="">  577: 
+</span><span class="">  578: None.
+</span><span class="">  579: 
+</span><span class="">  580: =head4 Returns
+</span><span class="">  581: 
+</span><span class="">  582:     HashRef | undef
+</span><span class="">  583: 
+</span><span class="">  584: The first matching row hashref, or C&lt;undef&gt; when no row matches.
+</span><span class="">  585: Internally applies C&lt;LIMIT 1&gt; for SQL backends; for in-memory
+</span><span class="">  586: backends it returns the first element of the sorted result.
+</span><span class="">  587: 
+</span><span class="">  588: When C&lt;measure()&gt; has been called, returns the first aggregate group
+</span><span class="">  589: row (the same as C&lt;&lt; -&gt;all()-&gt;[0] &gt;&gt;).
+</span><span class="">  590: 
+</span><span class="">  591: =cut
+</span><span class="">  592: 
+</span><span class="">  593: sub first
+</span><span class="">  594: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">595 → 600 → 606</span></span>  595: 	my $self = shift;
+</span><span class="">  596: 	my $db = $self-&gt;{&#39;_db&#39;};
+</span><span class="">  597: 
+</span><span class="">  598: 	$db-&gt;_open_table({});
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  599: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  600: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
+</span><span class="">  601: 		local $self-&gt;{&#39;_limit&#39;} = 1;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  602: 		my $rows = $self-&gt;all();
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  603: 		return ref($rows) eq &#39;ARRAY&#39; ? $rows-&gt;[0] : undef;
+</span><span class="">  604: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  605: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">606 → 606 → 618</span></span>  606: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX)\z/) {
+</span><span class="">  607: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><span class="">  608: 		croak(ref($db), &quot;: query-&gt;first() with JOINs is not supported on $backend&quot;)
+</span><span class="">  609: 			if @{$self-&gt;{&#39;_joins&#39;}};
+</span><span class="">  610: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  611: 		_apply_perl_sort_limit($rows, $self-&gt;{&#39;_order_by&#39;}, $self-&gt;{&#39;_offset&#39;}, undef);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  612: 		return $rows-&gt;[0];
+</span><span class="">  613: 	}
+</span><span class="">  614: 
+</span><span class="">  615: 	# local on a hash element (supported since Perl 5.8.1) is exception-safe:
+</span><span class="">  616: 	# even if _build_sql() croaks, _limit is automatically restored on unwind.
+</span><span class="">  617: 	# The previous save/restore pair left _limit permanently at 1 on exception.
+</span><span class="">  618: 	local $self-&gt;{&#39;_limit&#39;} = 1;
+</span><span class="">  619: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
+</span><span class="">  620: 
+</span><span class="">  621: 	$db-&gt;_debug(&quot;Query-&gt;first: $query&quot;);
+</span><span class="">  622: 
+</span><span class="">  623: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
+</span><span class="">  624: 	$sth-&gt;execute(@{$args}) or croak(&quot;$query: @{$args}&quot;);
+</span><span class="">  625: 
+</span><span class="">  626: 	my $row = $sth-&gt;fetchrow_hashref();
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  627: 	$sth-&gt;finish();
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  628: 	$db-&gt;_recase($table, $row, scalar @{$self-&gt;{&#39;_joins&#39;}});
+</span><span class="">  629: 	return $row;
+</span><span class="">  630: }
 </span><span class="">  631: 
-</span><span class="">  632:     my $n = $q-&gt;count();
+</span><span class="">  632: =head2 count
 </span><span class="">  633: 
-</span><span class="">  634: B&lt;Terminal method.&gt;  Executes C&lt;SELECT COUNT(*)&gt; with the current C&lt;WHERE&gt;
-</span><span class="">  635: and C&lt;JOIN&gt; clauses and returns the integer count.  C&lt;ORDER BY&gt;, C&lt;LIMIT&gt;,
-</span><span class="">  636: and C&lt;OFFSET&gt; are ignored for the count query.
-</span><span class="">  637: 
-</span><span class="">  638: =head3 API SPECIFICATION
+</span><span class="">  634:     my $n = $q-&gt;count();
+</span><span class="">  635: 
+</span><span class="">  636: B&lt;Terminal method.&gt;  Executes C&lt;SELECT COUNT(*)&gt; with the current C&lt;WHERE&gt;
+</span><span class="">  637: and C&lt;JOIN&gt; clauses and returns the integer count.  C&lt;ORDER BY&gt;, C&lt;LIMIT&gt;,
+</span><span class="">  638: and C&lt;OFFSET&gt; are ignored for the count query.
 </span><span class="">  639: 
-</span><span class="">  640: =head4 Arguments
+</span><span class="">  640: =head3 API SPECIFICATION
 </span><span class="">  641: 
-</span><span class="">  642: None.
+</span><span class="">  642: =head4 Arguments
 </span><span class="">  643: 
-</span><span class="">  644: =head4 Returns
+</span><span class="">  644: None.
 </span><span class="">  645: 
-</span><span class="">  646:     Int (&gt;= 0)
+</span><span class="">  646: =head4 Returns
 </span><span class="">  647: 
-</span><span class="">  648: The number of matching rows.  Returns C&lt;0&gt; when nothing matches --
-</span><span class="">  649: never C&lt;undef&gt;.
-</span><span class="">  650: 
-</span><span class="">  651: B&lt;Restriction:&gt; croaks with
-</span><span class="">  652: C&lt;&quot;count() is not available once measure() has been called&quot;&gt;
-</span><span class="">  653: if any C&lt;measure()&gt; call has been made on this query builder.  Use
-</span><span class="">  654: C&lt;all()&gt; and examine C&lt;scalar @{$rows}&gt; instead.
-</span><span class="">  655: 
-</span><span class="">  656: =cut
+</span><span class="">  648:     Int (&gt;= 0)
+</span><span class="">  649: 
+</span><span class="">  650: The number of matching rows.  Returns C&lt;0&gt; when nothing matches --
+</span><span class="">  651: never C&lt;undef&gt;.
+</span><span class="">  652: 
+</span><span class="">  653: B&lt;Restriction:&gt; croaks with
+</span><span class="">  654: C&lt;&quot;count() is not available once measure() has been called&quot;&gt;
+</span><span class="">  655: if any C&lt;measure()&gt; call has been made on this query builder.  Use
+</span><span class="">  656: C&lt;all()&gt; and examine C&lt;scalar @{$rows}&gt; instead.
 </span><span class="">  657: 
-</span><span class="">  658: sub count
-</span><span class="">  659: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">660 → 668 → 675</span></span>  660: 	my $self = shift;
-</span><span class="">  661: 	my $db   = $self-&gt;{&#39;_db&#39;};
-</span><span class="">  662: 
-</span><span class="">  663: 	$db-&gt;_open_table({});
+</span><span class="">  658: =cut
+</span><span class="">  659: 
+</span><span class="">  660: sub count
+</span><span class="">  661: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">662 → 670 → 677</span></span>  662: 	my $self = shift;
+</span><span class="">  663: 	my $db   = $self-&gt;{&#39;_db&#39;};
 </span><span class="">  664: 
-</span><span class="">  665: 	croak(&#39;Database::Abstraction::Query: count() is not available once measure() has been called&#39;)
-</span><span class="">  666: 		if @{$self-&gt;{&#39;_measures&#39;}};
-</span><span class="">  667: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  668: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX)\z/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  669: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
-</span><span class="">  670: 		croak(ref($db), &quot;: query-&gt;count() with JOINs is not supported on $backend&quot;)
-</span><span class="">  671: 			if @{$self-&gt;{&#39;_joins&#39;}};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  672: 		return $db-&gt;count({%{$self-&gt;{&#39;_where&#39;}}});
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  673: 	}
-</span><span class="">  674: 
-</span><span class="">  675: 	my ($query, $args, $table) = $self-&gt;_build_sql(1);
-</span><span class="">  676: 	$db-&gt;_debug(&quot;Query-&gt;count: $query&quot;);
-</span><span class="">  677: 
-</span><span class="">  678: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
-</span><span class="">  679: 	$sth-&gt;execute(@{$args}) or croak(&quot;$query: @{$args}&quot;);
-</span><span class="">  680: 
-</span><span class="">  681: 	my $row = $sth-&gt;fetchrow_arrayref();
-</span><span class="">  682: 	$sth-&gt;finish();
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  683: 	return $row ? $row-&gt;[0] : 0;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  684: }
-</span><span class="">  685: 
-</span><span class="">  686: =head2 each
+</span><span class="">  665: 	$db-&gt;_open_table({});
+</span><span class="">  666: 
+</span><span class="">  667: 	croak(&#39;Database::Abstraction::Query: count() is not available once measure() has been called&#39;)
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  668: 		if @{$self-&gt;{&#39;_measures&#39;}};
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  669: 
+</span><span class="">  670: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX)\z/) {
+</span><span class="">  671: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  672: 		croak(ref($db), &quot;: query-&gt;count() with JOINs is not supported on $backend&quot;)
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  673: 			if @{$self-&gt;{&#39;_joins&#39;}};
+</span><span class="">  674: 		return $db-&gt;count({%{$self-&gt;{&#39;_where&#39;}}});
+</span><span class="">  675: 	}
+</span><span class="">  676: 
+</span><span class="">  677: 	my ($query, $args, $table) = $self-&gt;_build_sql(1);
+</span><span class="">  678: 	$db-&gt;_debug(&quot;Query-&gt;count: $query&quot;);
+</span><span class="">  679: 
+</span><span class="">  680: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
+</span><span class="">  681: 	$sth-&gt;execute(@{$args}) or croak(&quot;$query: @{$args}&quot;);
+</span><span class="">  682: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  683: 	my $row = $sth-&gt;fetchrow_arrayref();
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  684: 	$sth-&gt;finish();
+</span><span class="">  685: 	return $row ? $row-&gt;[0] : 0;
+</span><span class="">  686: }
 </span><span class="">  687: 
-</span><span class="">  688:     $q-&gt;each(\&amp;callback);
-</span><span class="">  689:     $q-&gt;each(sub { my $row = shift; print $row-&gt;{&#39;name&#39;}, &quot;\n&quot; });
-</span><span class="">  690: 
-</span><span class="">  691: B&lt;Terminal method.&gt;  Iterates over matching rows one at a time, calling
-</span><span class="">  692: C&lt;\&amp;callback&gt; once per row with the row hashref as the sole argument.
-</span><span class="">  693: Uses constant memory on the SQL path (see L&lt;Database::Abstraction/each_row&gt;).
-</span><span class="">  694: 
-</span><span class="">  695: Applies any C&lt;where()&gt;, C&lt;join()&gt;, C&lt;order_by()&gt;, C&lt;limit()&gt;, and C&lt;offset()&gt;
-</span><span class="">  696: set on the builder.
-</span><span class="">  697: 
-</span><span class="">  698: Returns the number of rows passed to C&lt;\&amp;callback&gt;.
+</span><span class="">  688: =head2 each
+</span><span class="">  689: 
+</span><span class="">  690:     $q-&gt;each(\&amp;callback);
+</span><span class="">  691:     $q-&gt;each(sub { my $row = shift; print $row-&gt;{&#39;name&#39;}, &quot;\n&quot; });
+</span><span class="">  692: 
+</span><span class="">  693: B&lt;Terminal method.&gt;  Iterates over matching rows one at a time, calling
+</span><span class="">  694: C&lt;\&amp;callback&gt; once per row with the row hashref as the sole argument.
+</span><span class="">  695: Uses constant memory on the SQL path (see L&lt;Database::Abstraction/each_row&gt;).
+</span><span class="">  696: 
+</span><span class="">  697: Applies any C&lt;where()&gt;, C&lt;join()&gt;, C&lt;order_by()&gt;, C&lt;limit()&gt;, and C&lt;offset()&gt;
+</span><span class="">  698: set on the builder.
 </span><span class="">  699: 
-</span><span class="">  700: =head3 API SPECIFICATION
+</span><span class="">  700: Returns the number of rows passed to C&lt;\&amp;callback&gt;.
 </span><span class="">  701: 
-</span><span class="">  702: =head4 Arguments
+</span><span class="">  702: =head3 API SPECIFICATION
 </span><span class="">  703: 
-</span><span class="">  704:     CodeRef   # required: callback invoked with one row hashref per call
+</span><span class="">  704: =head4 Arguments
 </span><span class="">  705: 
-</span><span class="">  706: =head4 Returns
+</span><span class="">  706:     CodeRef   # required: callback invoked with one row hashref per call
 </span><span class="">  707: 
-</span><span class="">  708:     Int (&gt;= 0)
+</span><span class="">  708: =head4 Returns
 </span><span class="">  709: 
-</span><span class="">  710: The number of rows visited.  Any exception thrown inside the callback
-</span><span class="">  711: is re-thrown after the DBI statement handle is properly closed.
-</span><span class="">  712: 
-</span><span class="">  713: When C&lt;measure()&gt; has been called, each group row is passed to the
-</span><span class="">  714: callback in the same order as C&lt;all()&gt; would return them.
-</span><span class="">  715: 
-</span><span class="">  716: =cut
+</span><span class="">  710:     Int (&gt;= 0)
+</span><span class="">  711: 
+</span><span class="">  712: The number of rows visited.  Any exception thrown inside the callback
+</span><span class="">  713: is re-thrown after the DBI statement handle is properly closed.
+</span><span class="">  714: 
+</span><span class="">  715: When C&lt;measure()&gt; has been called, each group row is passed to the
+</span><span class="">  716: callback in the same order as C&lt;all()&gt; would return them.
 </span><span class="">  717: 
-</span><span class="">  718: sub each
-</span><span class="">  719: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">720 → 729 → 740</span></span>  720: 	my ($self, $callback) = @_;
-</span><span class="">  721: 	my $db = $self-&gt;{&#39;_db&#39;};
-</span><span class="">  722: 
-</span><span class="">  723: 	croak(&#39;Database::Abstraction::Query::each: callback must be a code reference&#39;)
-</span><span class="">  724: 		unless ref($callback) eq &#39;CODE&#39;;
-</span><span class="">  725: 
-</span><span class="">  726: 	$db-&gt;_open_table({});
+</span><span class="">  718: =cut
+</span><span class="">  719: 
+</span><span class="">  720: sub each
+</span><span class="">  721: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">722 → 731 → 742</span></span>  722: 	my ($self, $callback) = @_;
+</span><span class="">  723: 	my $db = $self-&gt;{&#39;_db&#39;};
+</span><span class="">  724: 
+</span><span class="">  725: 	croak(&#39;Database::Abstraction::Query::each: callback must be a code reference&#39;)
+</span><span class="">  726: 		unless ref($callback) eq &#39;CODE&#39;;
 </span><span class="">  727: 
-</span><span class="">  728: 	# Aggregate path: collect all rows then iterate.  Not constant-memory.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  729: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  730: 		my $rows = $self-&gt;all();
-</span><span class="">  731: 		my $n = 0;
-</span><span class="">  732: 		for my $row (@{$rows}) {
-</span><span class="">  733: 			local $_;
-</span><span class="">  734: 			$callback-&gt;($row);
-</span><span class="">  735: 			$n++;
-</span><span class="">  736: 		}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  737: 		return $n;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  738: 	}
-</span><span class="">  739: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">740 → 740 → 755</span></span>  740: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX)\z/) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  741: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
-</span><span class="">  742: 		croak(ref($db), &quot;: query-&gt;each() with JOINs is not supported on $backend&quot;)
-</span><span class="">  743: 			if @{$self-&gt;{&#39;_joins&#39;}};
-</span><span class="">  744: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
-</span><span class="">  745: 		_apply_perl_sort_limit($rows, $self-&gt;{&#39;_order_by&#39;}, $self-&gt;{&#39;_offset&#39;}, $self-&gt;{&#39;_limit&#39;});
-</span><span class="">  746: 		my $n = 0;
-</span><span class="">  747: 		for my $row (@{$rows}) {
-</span><span class="">  748: 			local $_;
-</span><span class="">  749: 			$callback-&gt;($row);
-</span><span class="">  750: 			$n++;
-</span><span class="">  751: 		}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  752: 		return $n;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  753: 	}
-</span><span class="">  754: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">755 → 769 → 773</span></span>  755: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
-</span><span class="">  756: 	$db-&gt;_debug(&quot;Query-&gt;each: $query&quot;);
-</span><span class="">  757: 
-</span><span class="">  758: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
-</span><span class="">  759: 	$sth-&gt;execute(@{$args}) or croak(&quot;$query: @{$args}&quot;);
-</span><span class="">  760: 
-</span><span class="">  761: 	my $n = 0;
-</span><span class="">  762: 	eval {
-</span><span class="">  763: 		while(my $row = $sth-&gt;fetchrow_hashref()) {
-</span><span class="">  764: 			local $_;
-</span><span class="">  765: 			$callback-&gt;($row);
-</span><span class="">  766: 			$n++;
-</span><span class="">  767: 		}
-</span><span class="">  768: 	};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  769: 	if(my $err = $@) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  770: 		$sth-&gt;finish();
-</span><span class="">  771: 		die $err;
-</span><span class="">  772: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  773: 	return $n;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  774: }
-</span><span class="">  775: 
-</span><span class="">  776: =head1 SEE ALSO
-</span><span class="">  777: 
-</span><span class="">  778: L&lt;Database::Abstraction&gt; - the parent module and its L&lt;Database::Abstraction/QUERY CRITERIA&gt; section.
-</span><span class="">  779: 
-</span><span class="">  780: =head1 AUTHOR
-</span><span class="">  781: 
-</span><span class="">  782: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
-</span><span class="">  783: 
-</span><span class="">  784: =head1 SUPPORT
-</span><span class="">  785: 
-</span><span class="">  786: Please report bugs at
-</span><span class="">  787: L&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Database-Abstraction&gt;.
+</span><span class="">  728: 	$db-&gt;_open_table({});
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  729: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  730: 	# Aggregate path: collect all rows then iterate.  Not constant-memory.
+</span><span class="">  731: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
+</span><span class="">  732: 		my $rows = $self-&gt;all();
+</span><span class="">  733: 		my $n = 0;
+</span><span class="">  734: 		for my $row (@{$rows}) {
+</span><span class="">  735: 			local $_;
+</span><span class="">  736: 			$callback-&gt;($row);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  737: 			$n++;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  738: 		}
+</span><span class="">  739: 		return $n;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  740: 	}
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  741: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">742 → 742 → 757</span></span>  742: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX)\z/) {
+</span><span class="">  743: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><span class="">  744: 		croak(ref($db), &quot;: query-&gt;each() with JOINs is not supported on $backend&quot;)
+</span><span class="">  745: 			if @{$self-&gt;{&#39;_joins&#39;}};
+</span><span class="">  746: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
+</span><span class="">  747: 		_apply_perl_sort_limit($rows, $self-&gt;{&#39;_order_by&#39;}, $self-&gt;{&#39;_offset&#39;}, $self-&gt;{&#39;_limit&#39;});
+</span><span class="">  748: 		my $n = 0;
+</span><span class="">  749: 		for my $row (@{$rows}) {
+</span><span class="">  750: 			local $_;
+</span><span class="">  751: 			$callback-&gt;($row);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  752: 			$n++;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  753: 		}
+</span><span class="">  754: 		return $n;
+</span><span class="">  755: 	}
+</span><span class="">  756: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">757 → 772 → 776</span></span>  757: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
+</span><span class="">  758: 	$db-&gt;_debug(&quot;Query-&gt;each: $query&quot;);
+</span><span class="">  759: 
+</span><span class="">  760: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
+</span><span class="">  761: 	$sth-&gt;execute(@{$args}) or croak(&quot;$query: @{$args}&quot;);
+</span><span class="">  762: 
+</span><span class="">  763: 	my $n = 0;
+</span><span class="">  764: 	eval {
+</span><span class="">  765: 		while(my $row = $sth-&gt;fetchrow_hashref()) {
+</span><span class="">  766: 			$db-&gt;_recase($table, $row, scalar @{$self-&gt;{&#39;_joins&#39;}});
+</span><span class="">  767: 			local $_;
+</span><span class="">  768: 			$callback-&gt;($row);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  769: 			$n++;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  770: 		}
+</span><span class="">  771: 	};
+</span><span class="">  772: 	if(my $err = $@) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  773: 		$sth-&gt;finish();
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  774: 		die $err;
+</span><span class="">  775: 	}
+</span><span class="">  776: 	return $n;
+</span><span class="">  777: }
+</span><span class="">  778: 
+</span><span class="">  779: =head1 SEE ALSO
+</span><span class="">  780: 
+</span><span class="">  781: L&lt;Database::Abstraction&gt; - the parent module and its L&lt;Database::Abstraction/QUERY CRITERIA&gt; section.
+</span><span class="">  782: 
+</span><span class="">  783: =head1 AUTHOR
+</span><span class="">  784: 
+</span><span class="">  785: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
+</span><span class="">  786: 
+</span><span class="">  787: =head1 SUPPORT
 </span><span class="">  788: 
-</span><span class="">  789: =head1 COMMON PITFALLS
-</span><span class="">  790: 
-</span><span class="">  791: =over 4
-</span><span class="">  792: 
-</span><span class="">  793: =item B&lt;C&lt;where()&gt; is AND, not OR&gt;
-</span><span class="">  794: 
-</span><span class="">  795: Each call to C&lt;where()&gt; ANDs with all previous C&lt;where()&gt; calls.
-</span><span class="">  796: Use C&lt;&lt; -or =&gt; [...] &gt;&gt; inside a single C&lt;where()&gt; call for OR logic.
+</span><span class="">  789: Please report bugs at
+</span><span class="">  790: L&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Database-Abstraction&gt;.
+</span><span class="">  791: 
+</span><span class="">  792: =head1 COMMON PITFALLS
+</span><span class="">  793: 
+</span><span class="">  794: =over 4
+</span><span class="">  795: 
+</span><span class="">  796: =item B&lt;C&lt;where()&gt; is AND, not OR&gt;
 </span><span class="">  797: 
-</span><span class="">  798: =item B&lt;C&lt;measure()&gt; calls accumulate&gt;
-</span><span class="">  799: 
-</span><span class="">  800: Every C&lt;measure()&gt; call appends a new measure to the query.  To
-</span><span class="">  801: build a fresh aggregate query call C&lt;&lt; $db-&gt;query() &gt;&gt; again rather
-</span><span class="">  802: than re-using the same builder object.
-</span><span class="">  803: 
-</span><span class="">  804: =item B&lt;C&lt;group_by()&gt; replaces, not appends&gt;
-</span><span class="">  805: 
-</span><span class="">  806: Calling C&lt;group_by()&gt; a second time replaces the previous group-by
-</span><span class="">  807: columns entirely.  It does not accumulate like C&lt;measure()&gt; or
-</span><span class="">  808: C&lt;where()&gt;.
-</span><span class="">  809: 
-</span><span class="">  810: =item B&lt;C&lt;count()&gt; is unavailable after C&lt;measure()&gt;&gt;
-</span><span class="">  811: 
-</span><span class="">  812: Once you have called C&lt;measure()&gt; on a query builder, calling
-</span><span class="">  813: C&lt;count()&gt; will croak.  Use C&lt;all()&gt; and check C&lt;scalar @{$rows}&gt;.
+</span><span class="">  798: Each call to C&lt;where()&gt; ANDs with all previous C&lt;where()&gt; calls.
+</span><span class="">  799: Use C&lt;&lt; -or =&gt; [...] &gt;&gt; inside a single C&lt;where()&gt; call for OR logic.
+</span><span class="">  800: 
+</span><span class="">  801: =item B&lt;C&lt;measure()&gt; calls accumulate&gt;
+</span><span class="">  802: 
+</span><span class="">  803: Every C&lt;measure()&gt; call appends a new measure to the query.  To
+</span><span class="">  804: build a fresh aggregate query call C&lt;&lt; $db-&gt;query() &gt;&gt; again rather
+</span><span class="">  805: than re-using the same builder object.
+</span><span class="">  806: 
+</span><span class="">  807: =item B&lt;C&lt;group_by()&gt; replaces, not appends&gt;
+</span><span class="">  808: 
+</span><span class="">  809: Calling C&lt;group_by()&gt; a second time replaces the previous group-by
+</span><span class="">  810: columns entirely.  It does not accumulate like C&lt;measure()&gt; or
+</span><span class="">  811: C&lt;where()&gt;.
+</span><span class="">  812: 
+</span><span class="">  813: =item B&lt;C&lt;count()&gt; is unavailable after C&lt;measure()&gt;&gt;
 </span><span class="">  814: 
-</span><span class="">  815: =item B&lt;Sort column for aggregate queries must use C&lt;order_by()&gt;&gt;
-</span><span class="">  816: 
-</span><span class="">  817: To sort aggregate results, call C&lt;&lt; -&gt;order_by(&#39;col&#39;) &gt;&gt; on the
-</span><span class="">  818: builder before C&lt;&lt; -&gt;all() &gt;&gt;.  Passing C&lt;sort_by&gt; directly to
-</span><span class="">  819: C&lt;all()&gt; has no effect because the terminal method ignores extra
-</span><span class="">  820: arguments.
-</span><span class="">  821: 
-</span><span class="">  822: =back
-</span><span class="">  823: 
-</span><span class="">  824: =head1 FORMAL SPECIFICATION
-</span><span class="">  825: 
-</span><span class="">  826: =head2 Query builder state
-</span><span class="">  827: 
-</span><span class="">  828:     QueryState == [
-</span><span class="">  829:         _db       : Database::Abstraction,
-</span><span class="">  830:         _select   : Str,
-</span><span class="">  831:         _where    : CRITERIA,
-</span><span class="">  832:         _joins    : seq JOIN_SPEC,
-</span><span class="">  833:         _order_by : Str | undef,
-</span><span class="">  834:         _limit    : Int | undef,
-</span><span class="">  835:         _offset   : Int | undef,
-</span><span class="">  836:         _group_by : seq COLNAME,
-</span><span class="">  837:         _measures : seq MEASURE_SPEC,
-</span><span class="">  838:         _having   : CRITERIA
-</span><span class="">  839:     ]
-</span><span class="">  840: 
-</span><span class="">  841:     Initial state Q0 == [
-</span><span class="">  842:         _select?   = &#39;*&#39;,
-</span><span class="">  843:         _where?    = {},
-</span><span class="">  844:         _joins?    = [],
-</span><span class="">  845:         _order_by? = undef,
-</span><span class="">  846:         _limit?    = undef,
-</span><span class="">  847:         _offset?   = undef,
-</span><span class="">  848:         _group_by? = [],
-</span><span class="">  849:         _measures? = [],
-</span><span class="">  850:         _having?   = {}
-</span><span class="">  851:     ]
-</span><span class="">  852: 
-</span><span class="">  853: =head2 Builder method invariants
-</span><span class="">  854: 
-</span><span class="">  855:     where(C) ____________________________________________
-</span><span class="">  856:     DeltaQueryState
-</span><span class="">  857:     C? : CRITERIA
-</span><span class="">  858:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class="">  859:     post: _where&#39; = _where UNION C   (AND semantics)
-</span><span class="">  860: 
-</span><span class="">  861:     measure(col, fn, as) ________________________________
-</span><span class="">  862:     DeltaQueryState
-</span><span class="">  863:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class="">  864:     post: _measures&#39; = _measures CONCAT [{col,fn,as}]
-</span><span class="">  865: 
-</span><span class="">  866:     group_by(cols) ______________________________________
-</span><span class="">  867:     DeltaQueryState
-</span><span class="">  868:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class="">  869:     post: _group_by&#39; = cols  (replaces previous value)
-</span><span class="">  870: 
-</span><span class="">  871: =head2 all() dispatch
-</span><span class="">  872: 
-</span><span class="">  873:     all _________________________________________________
-</span><span class="">  874:     XiQueryState  (read-only)
-</span><span class="">  875:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class="">  876:     result == (_measures != empty
-</span><span class="">  877:                IMPLIES _db.aggregate(_group_by, _measures, _where,
-</span><span class="">  878:                                      _having, _order_by, _limit, _offset)
-</span><span class="">  879:                ELSE    _db.selectall_arrayref(_where, _joins,
-</span><span class="">  880:                                               _order_by, _limit, _offset))
-</span><span class="">  881:     post: result : seq ROW
-</span><span class="">  882: 
-</span><span class="">  883: =head1 LICENSE AND COPYRIGHT
-</span><span class="">  884: 
-</span><span class="">  885: Copyright 2026 Nigel Horne.
-</span><span class="">  886: 
-</span><span class="">  887: Usage is subject to the GPL2 licence terms.
-</span><span class="">  888: If you use it,
-</span><span class="">  889: please let me know.
-</span><span class="">  890: 
-</span><span class="">  891: =cut
-</span><span class="">  892: 
-</span><span class="">  893: 1;
+</span><span class="">  815: Once you have called C&lt;measure()&gt; on a query builder, calling
+</span><span class="">  816: C&lt;count()&gt; will croak.  Use C&lt;all()&gt; and check C&lt;scalar @{$rows}&gt;.
+</span><span class="">  817: 
+</span><span class="">  818: =item B&lt;Sort column for aggregate queries must use C&lt;order_by()&gt;&gt;
+</span><span class="">  819: 
+</span><span class="">  820: To sort aggregate results, call C&lt;&lt; -&gt;order_by(&#39;col&#39;) &gt;&gt; on the
+</span><span class="">  821: builder before C&lt;&lt; -&gt;all() &gt;&gt;.  Passing C&lt;sort_by&gt; directly to
+</span><span class="">  822: C&lt;all()&gt; has no effect because the terminal method ignores extra
+</span><span class="">  823: arguments.
+</span><span class="">  824: 
+</span><span class="">  825: =back
+</span><span class="">  826: 
+</span><span class="">  827: =head1 FORMAL SPECIFICATION
+</span><span class="">  828: 
+</span><span class="">  829: =head2 Query builder state
+</span><span class="">  830: 
+</span><span class="">  831:     QueryState == [
+</span><span class="">  832:         _db       : Database::Abstraction,
+</span><span class="">  833:         _select   : Str,
+</span><span class="">  834:         _where    : CRITERIA,
+</span><span class="">  835:         _joins    : seq JOIN_SPEC,
+</span><span class="">  836:         _order_by : Str | undef,
+</span><span class="">  837:         _limit    : Int | undef,
+</span><span class="">  838:         _offset   : Int | undef,
+</span><span class="">  839:         _group_by : seq COLNAME,
+</span><span class="">  840:         _measures : seq MEASURE_SPEC,
+</span><span class="">  841:         _having   : CRITERIA
+</span><span class="">  842:     ]
+</span><span class="">  843: 
+</span><span class="">  844:     Initial state Q0 == [
+</span><span class="">  845:         _select?   = &#39;*&#39;,
+</span><span class="">  846:         _where?    = {},
+</span><span class="">  847:         _joins?    = [],
+</span><span class="">  848:         _order_by? = undef,
+</span><span class="">  849:         _limit?    = undef,
+</span><span class="">  850:         _offset?   = undef,
+</span><span class="">  851:         _group_by? = [],
+</span><span class="">  852:         _measures? = [],
+</span><span class="">  853:         _having?   = {}
+</span><span class="">  854:     ]
+</span><span class="">  855: 
+</span><span class="">  856: =head2 Builder method invariants
+</span><span class="">  857: 
+</span><span class="">  858:     where(C) ____________________________________________
+</span><span class="">  859:     DeltaQueryState
+</span><span class="">  860:     C? : CRITERIA
+</span><span class="">  861:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class="">  862:     post: _where&#39; = _where UNION C   (AND semantics)
+</span><span class="">  863: 
+</span><span class="">  864:     measure(col, fn, as) ________________________________
+</span><span class="">  865:     DeltaQueryState
+</span><span class="">  866:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class="">  867:     post: _measures&#39; = _measures CONCAT [{col,fn,as}]
+</span><span class="">  868: 
+</span><span class="">  869:     group_by(cols) ______________________________________
+</span><span class="">  870:     DeltaQueryState
+</span><span class="">  871:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class="">  872:     post: _group_by&#39; = cols  (replaces previous value)
+</span><span class="">  873: 
+</span><span class="">  874: =head2 all() dispatch
+</span><span class="">  875: 
+</span><span class="">  876:     all _________________________________________________
+</span><span class="">  877:     XiQueryState  (read-only)
+</span><span class="">  878:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class="">  879:     result == (_measures != empty
+</span><span class="">  880:                IMPLIES _db.aggregate(_group_by, _measures, _where,
+</span><span class="">  881:                                      _having, _order_by, _limit, _offset)
+</span><span class="">  882:                ELSE    _db.selectall_arrayref(_where, _joins,
+</span><span class="">  883:                                               _order_by, _limit, _offset))
+</span><span class="">  884:     post: result : seq ROW
+</span><span class="">  885: 
+</span><span class="">  886: =head1 LICENSE AND COPYRIGHT
+</span><span class="">  887: 
+</span><span class="">  888: Copyright 2026 Nigel Horne.
+</span><span class="">  889: 
+</span><span class="">  890: Usage is subject to the GPL2 licence terms.
+</span><span class="">  891: If you use it,
+</span><span class="">  892: please let me know.
+</span><span class="">  893: 
+</span><span class="">  894: =cut
+</span><span class="">  895: 
+</span><span class="">  896: 1;
 </span></pre>
 
 <script>
