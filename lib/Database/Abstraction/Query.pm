@@ -539,7 +539,7 @@ sub all
 		return $db->aggregate(%ap);
 	}
 
-	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX)\z/) {
+	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
 		my $backend = $db->{'berkeley'} ? 'BerkeleyDB' : ($db->{'type'} // '');
 		croak(ref($db), ": query->all() with JOINs is not supported on $backend")
 			if @{$self->{'_joins'}};
@@ -603,7 +603,7 @@ sub first
 		return ref($rows) eq 'ARRAY' ? $rows->[0] : undef;
 	}
 
-	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX)\z/) {
+	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
 		my $backend = $db->{'berkeley'} ? 'BerkeleyDB' : ($db->{'type'} // '');
 		croak(ref($db), ": query->first() with JOINs is not supported on $backend")
 			if @{$self->{'_joins'}};
@@ -667,7 +667,7 @@ sub count
 	croak('Database::Abstraction::Query: count() is not available once measure() has been called')
 		if @{$self->{'_measures'}};
 
-	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX)\z/) {
+	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
 		my $backend = $db->{'berkeley'} ? 'BerkeleyDB' : ($db->{'type'} // '');
 		croak(ref($db), ": query->count() with JOINs is not supported on $backend")
 			if @{$self->{'_joins'}};
@@ -739,7 +739,7 @@ sub each
 		return $n;
 	}
 
-	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX)\z/) {
+	if($db->{'berkeley'} || ($db->{'type'} // '') =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
 		my $backend = $db->{'berkeley'} ? 'BerkeleyDB' : ($db->{'type'} // '');
 		croak(ref($db), ": query->each() with JOINs is not supported on $backend")
 			if @{$self->{'_joins'}};

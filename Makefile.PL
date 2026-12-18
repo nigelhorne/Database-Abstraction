@@ -106,6 +106,7 @@ WriteMakefile(
 			# Optional runtime backends — lazy-loaded; install for full functionality
 			'DBD::Excel' => 0,		# .xls (old binary Excel) backend
 			'DBD::MariaDB' => 0,		# MariaDB/MySQL backend (preferred over DBD::mysql for MariaDB)
+			'AmberDB' => 0,			# AmberDB simple-mode .db backend
 			'DBM::Deep' => 0,		# .dbm/.deep/magic-byte .db backend
 			'File::Slurp::Remote' => 0,	# remote host backend (SSH/SCP)
 			'Gzip::Faster' => 0,		# gzip CSV backend

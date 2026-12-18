@@ -14,7 +14,8 @@ package Database::Abstraction;
 # TODO:	The maximum number to return should be tuneable (as a LIMIT)
 # TODO:	Add full CRUD support
 # TODO:	It would be better for the default sep_char to be ',' rather than '!'
-# TODO:	Other noSQL databases e.g., MongoDB, Cassandra, AmberDB
+# TODO:	Other noSQL databases e.g., MongoDB, Cassandra
+# TODO:	AmberDB schema mode (table/<name>.db with schema/<name>.table); only simple mode is supported
 # TODO: The no_entry/entry terminology is confusing.  Replace with no_id/id_column
 # TODO: Log queries and the time that they took to execute per database
 # TODO: Use DBD::JSON if one is ever written
@@ -121,7 +122,7 @@ our $VERSION = '0.58';
 =head1 DESCRIPTION
 
 C<Database::Abstraction> is a read-only ORM for Perl that gives a uniform
-interface over CSV, PSV, TSV, JSON, XML, SQLite, DBM::Deep, BerkeleyDB, and
+interface over CSV, PSV, TSV, JSON, XML, SQLite, DBM::Deep, AmberDB, BerkeleyDB, and
 Excel (XLS/XLSX) files - local, remote (via SSH), or fetched from a URL -
 without writing any SQL.
 Effectively it allows you to access a database table, of many different
@@ -328,15 +329,27 @@ DBM::Deep file ending C<.dbm> or C<.deep>.  The entire file is slurped
 into a plain Perl hash on open; all in-memory fast-paths apply.
 Requires L<DBM::Deep> (loaded lazily).
 
-=item 3. C<PSV>
+=item 3. C<AmberDB>
+
+An L<AmberDB> simple-mode table: a Berkeley DB Hash file C<< <name>.db >> whose
+record values start with the AmberDB record magic.  It is recognised before the
+generic BerkeleyDB check, then slurped through AmberDB into the same in-memory
+structure as CSV, so all in-memory fast-paths apply.  Records are positional,
+so the fields are called C<field1>, C<field2>, ... unless the C<column_names>
+constructor argument names them.  Joins and operator-hash criteria are not
+supported (as for DBM::Deep).  Schema mode is not supported yet; see
+L</KNOWN LIMITATIONS> for the risks of depending on AmberDB.
+Requires L<AmberDB> and L<DB_File> (loaded lazily).
+
+=item 4. C<PSV>
 
 Pipe-separated file, ending C<.psv>.
 
-=item 4. C<TSV>
+=item 5. C<TSV>
 
 Tab-separated file, ending C<.tsv>.
 
-=item 5. C<CSV>
+=item 6. C<CSV>
 
 Comma (or custom) separated file, ending C<.csv> or C<.db>; can be
 gzipped (C<.csv.gz> or C<.db.gz>).
@@ -344,7 +357,7 @@ B<Note:> the default separator is C<!> not C<,> for historical
 reasons - pass C<< sep_char => ',' >> for standard CSVs.
 Requires L<Text::xSV::Slurp> for the slurp fast-path (loaded lazily).
 
-=item 6. C<Excel> (C<.xls>) and C<XLSX> (C<.xlsx>)
+=item 7. C<Excel> (C<.xls>) and C<XLSX> (C<.xlsx>)
 
 Two separate Excel backends - one per file format:
 
@@ -366,12 +379,12 @@ For both formats, each worksheet is a separate logical table; the active
 worksheet is determined by the class-derived table name (or the C<table>
 constructor parameter).  Both modules are loaded lazily.
 
-=item 7. C<XML>
+=item 8. C<XML>
 
 File ending C<.xml>.
 Requires L<XML::Simple> for the slurp fast-path (loaded lazily).
 
-=item 8. C<JSON>
+=item 9. C<JSON>
 
 File ending C<.json>, slurped into memory via L<JSON::MaybeXS> (loaded
 lazily).
@@ -398,11 +411,11 @@ A zero-byte or whitespace-only file is treated as empty - all query methods
 return 0 / C<undef> / C<[]> without throwing.
 Requires L<JSON::MaybeXS> (loaded lazily).
 
-=item 9. C<BerkeleyDB>
+=item 10. C<BerkeleyDB>
 
 Binary key-value file ending C<.db>.
 
-=item 10. C<HTML>
+=item 11. C<HTML>
 
 HTML page fetched via a C<url>.  Pass C<url => 'https://...'> instead of
 C<directory>; the module fetches the page with L<LWP::UserAgent::Cached>, parses all
@@ -615,6 +628,12 @@ Database password.  Used only with C<dsn>; ignored for file-based backends.
 
 Override the filename stem searched in C<directory> (default: the table
 name derived from the class name).
+
+=item * C<column_names>
+
+Arrayref of names for the fields of an AmberDB simple-mode table, in order,
+after the key.  Each must be a safe identifier.  Without it the fields are
+C<field1>, C<field2>, ...  Ignored by the other backends.
 
 =item * C<table>
 
@@ -947,6 +966,14 @@ sub new {
 		if(defined $src->{'database'}) {
 			croak("$class: unsafe database '$src->{database}'")
 				unless $src->{'database'} =~ m{\Aredis://}i;
+		}
+		if(defined $src->{'column_names'}) {
+			croak("$class: column_names must be an arrayref")
+				unless ref($src->{'column_names'}) eq 'ARRAY';
+			for my $cn (@{$src->{'column_names'}}) {
+				croak("$class: unsafe column name '" . ($cn // '') . "'")
+					unless defined($cn) && $cn =~ $SAFE_IDENTIFIER;
+			}
 		}
 		if(defined $src->{'table'}) {
 			croak("$class: unsafe table name '$src->{table}'")
@@ -1450,6 +1477,15 @@ sub _open :Protected
 		$deep_file = $db_candidate if -r $db_candidate && $self->_is_deep_db($db_candidate);
 	}
 
+	# AmberDB simple-mode tables are Berkeley DB Hash files whose values start
+	# with "\0ABR".  Check before the generic BerkeleyDB branch, which would
+	# return the encoded values as opaque blobs.
+	my $amber_file;
+	if(!$deep_file) {
+		my $db_candidate = File::Spec->catfile($dir, "$dbname.db");
+		$amber_file = $db_candidate if -r $db_candidate && $self->_is_amber_db($db_candidate);
+	}
+
 	# Look at various places to find the file and derive the file type from the file's name
 	if(-r $slurp_file) {
 		# SQLite file, opened read-only.  Objects that pick the same file
@@ -1507,6 +1543,39 @@ sub _open :Protected
 		$slurp_file = $deep_file;
 		$self->_debug("read in $table from DBM::Deep $deep_file");
 		$self->{'type'} = 'Deep';
+	} elsif($amber_file) {
+		# AmberDB simple-mode table: slurp it through AmberDB's own reader (the
+		# record encoding is not documented) into the same structure as CSV.
+		# TODO: schema mode (table/<name>.db with schema/<name>.table), which
+		# would take its column names from the schema's blocks.
+		require AmberDB;
+		my $adb = AmberDB->new(
+			path => { dbase_dir => $dir },
+			cfg => { use_simple => 1, no_backup => 1, user => 'Database::Abstraction' },
+		);
+		my @names = @{$self->{'column_names'} || $defaults{'column_names'} || []};
+		my $id = $self->{'id'};
+		my (@data, %data);
+		for my $rec ($adb->read_all($dbname)) {
+			next unless ref($rec) eq 'ARRAY' && defined($rec->[0]);
+			my @f = @{$rec};
+			my $k = shift @f;
+			my %row = ($id => $k);
+			$row{$names[$_] // 'field' . ($_ + 1)} = $f[$_] for 0 .. $#f;
+			if($self->{'no_entry'}) {
+				push @data, \%row;
+			} else {
+				$data{$k} = \%row;
+			}
+		}
+		if($self->{'no_entry'}) {
+			$self->{'data'} = @data ? [ sort { $a->{$id} cmp $b->{$id} } @data ] : undef;
+		} else {
+			$self->{'data'} = %data ? \%data : undef;
+		}
+		$slurp_file = $amber_file;
+		$self->_debug("read in $table from AmberDB $amber_file");
+		$self->{'type'} = 'AmberDB';
 	} elsif($self->_is_berkeley_db(File::Spec->catfile($dir, "$dbname.db"))) {
 		$self->_debug("$table is a BerkeleyDB file");
 		$self->{'type'} = 'BerkeleyDB';
@@ -5274,6 +5343,30 @@ sub _is_local_host {
 	return($bare_short eq $me_short);
 }
 
+# Determine whether a file is an AmberDB simple-mode table: a Berkeley DB Hash
+# file whose record values begin with the AmberDB record magic "\0ABR".  A plain
+# BerkeleyDB or CSV .db file returns 0.  Does not set $self->{'berkeley'}.
+sub _is_amber_db {
+	my ($self, $file) = @_;
+
+	my $fh;
+	do { no autodie qw(open); open $fh, '<', $file } or return 0;
+	binmode $fh;
+	my $is_db = $self->_has_bdb_magic($fh);
+	close $fh;
+	return 0 unless $is_db;
+
+	require DB_File;
+	my %bdb;
+	tie(%bdb, 'DB_File', $file, O_RDONLY, 0644, $DB_File::DB_HASH) or return 0;
+	my $found = 0;
+	if(my ($k) = each %bdb) {
+		$found = (substr($bdb{$k} // '', 0, 4) eq "\0ABR") ? 1 : 0;
+	}
+	untie %bdb;
+	return $found;
+}
+
 # Determine whether a given file is a DBM::Deep file by checking its magic bytes.
 # The standard DBM::Deep magic is 'DPDB' (0x44 0x50 0x44 0x42); 'DPDP' (0x44 0x50 0x44 0x50)
 # is also accepted for compatibility with files created by alternative tooling.
@@ -5629,6 +5722,20 @@ are fully supported.
 
 B<Read-only.>  No INSERT, UPDATE, or DELETE is provided.  C<execute()>
 runs raw read-only SQL.
+
+=item *
+
+B<AmberDB support is limited and may break.>  Only simple-mode tables are
+supported; schema mode is not.  AmberDB is young and its API changes quickly
+(many releases since September 2026), so the backend uses only its public
+reader (C<read_all>) and may need updating after an AmberDB release.  The
+record encoding, including the C<\0ABR> magic number used to recognise a
+table, is not documented by AmberDB, so detection relies on observed
+behaviour rather than a specification.  Simple-mode records have no column
+names (see C<column_names>).  Much of AmberDB (schemas, indexes, search,
+CSV import and export) overlaps with what this module and its companions
+already do, so consider whether a CSV, SQLite or DBM::Deep file would serve
+as well.
 
 =item *
 

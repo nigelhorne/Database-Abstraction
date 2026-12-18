@@ -2,6 +2,15 @@ Revision history for Database-Abstraction
 
 0.59	UNRELEASED
 	[ Enhancements ]
+	- New AmberDB backend (simple mode).  A Berkeley DB Hash .db file whose
+	  values start with the AmberDB record magic is recognised before the
+	  generic BerkeleyDB check, which could only return the encoded values
+	  as opaque blobs.  It is read through AmberDB (loaded lazily, listed as
+	  recommended) and slurped like DBM::Deep.  Fields are field1..N, or
+	  the names given by the new column_names constructor argument.  Schema
+	  mode is a TODO.  The POD lists the limitations: AmberDB's API moves
+	  quickly, its record format and magic number are undocumented, and much
+	  of it overlaps with this module.
 	- directory may now be given as "hostname:path" or "user@hostname:path"
 	  (not on Windows), shorthand for host + directory.  A directory that
 	  exists locally, or an explicit host, is never split.  On Windows a
