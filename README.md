@@ -149,7 +149,7 @@ my $top = $db->query
 
 If `/var/dat/foo.csv` contains:
 
-```perl
+```
 "customer_id","name"
 "plugh","John"
 "xyzzy","Jane"
@@ -186,126 +186,108 @@ The module probes the `directory` for files in this priority order:
 
 - 1. `SQLite`
 
-```perl
-File ending `.sql`, `.sqlite`, or `.sqlite3`.
-Requires [DBD::SQLite](https://metacpan.org/pod/DBD%3A%3ASQLite).
-```
+    File ending `.sql`, `.sqlite`, or `.sqlite3`.
+    Requires [DBD::SQLite](https://metacpan.org/pod/DBD%3A%3ASQLite).
 
 - 2. `Deep`
 
-```perl
-DBM::Deep file ending `.dbm` or `.deep`.  The entire file is slurped
-into a plain Perl hash on open; all in-memory fast-paths apply.
-Requires [DBM::Deep](https://metacpan.org/pod/DBM%3A%3ADeep) (loaded lazily).
-```
+    DBM::Deep file ending `.dbm` or `.deep`.  The entire file is slurped
+    into a plain Perl hash on open; all in-memory fast-paths apply.
+    Requires [DBM::Deep](https://metacpan.org/pod/DBM%3A%3ADeep) (loaded lazily).
 
 - 3. `AmberDB`
 
-```perl
-An [AmberDB](https://metacpan.org/pod/AmberDB) simple-mode table: a Berkeley DB Hash file `<name>.db` whose
-record values start with the AmberDB record magic.  It is recognised before the
-generic BerkeleyDB check, then slurped through AmberDB into the same in-memory
-structure as CSV, so all in-memory fast-paths apply.  Records are positional,
-so the fields are called `field1`, `field2`, ... unless the `column_names`
-constructor argument names them.  Joins and operator-hash criteria are not
-supported (as for DBM::Deep).  Schema mode is not supported yet; see
-["KNOWN LIMITATIONS"](#known-limitations) for the risks of depending on AmberDB.
-Requires [AmberDB](https://metacpan.org/pod/AmberDB) and [DB\_File](https://metacpan.org/pod/DB_File) (loaded lazily).
-```
+    An [AmberDB](https://metacpan.org/pod/AmberDB) simple-mode table: a Berkeley DB Hash file `<name>.db` whose
+    record values start with the AmberDB record magic.  It is recognised before the
+    generic BerkeleyDB check, then slurped through AmberDB into the same in-memory
+    structure as CSV, so all in-memory fast-paths apply.  Records are positional,
+    so the fields are called `field1`, `field2`, ... unless the `column_names`
+    constructor argument names them.  Joins and operator-hash criteria are not
+    supported (as for DBM::Deep).  Schema mode is not supported yet; see
+    ["KNOWN LIMITATIONS"](#known-limitations) for the risks of depending on AmberDB.
+    Requires [AmberDB](https://metacpan.org/pod/AmberDB) and [DB\_File](https://metacpan.org/pod/DB_File) (loaded lazily).
 
 - 4. `PSV`
 
-```perl
-Pipe-separated file, ending `.psv`.
-```
+    Pipe-separated file, ending `.psv`.
 
 - 5. `TSV`
 
-```perl
-Tab-separated file, ending `.tsv`.
-```
+    Tab-separated file, ending `.tsv`.
 
 - 6. `CSV`
 
-```perl
-Comma (or custom) separated file, ending `.csv` or `.db`; can be
-gzipped (`.csv.gz` or `.db.gz`).
-**Note:** the default separator is `!` not `,` for historical
-reasons - pass `sep_char => ','` for standard CSVs.
-Requires [Text::xSV::Slurp](https://metacpan.org/pod/Text%3A%3AxSV%3A%3ASlurp) for the slurp fast-path (loaded lazily).
-```
+    Comma (or custom) separated file, ending `.csv` or `.db`; can be
+    gzipped (`.csv.gz` or `.db.gz`).
+    **Note:** the default separator is `!` not `,` for historical
+    reasons - pass `sep_char => ','` for standard CSVs.
+    Requires [Text::xSV::Slurp](https://metacpan.org/pod/Text%3A%3AxSV%3A%3ASlurp) for the slurp fast-path (loaded lazily).
 
 - 7. `Excel` (`.xls`) and `XLSX` (`.xlsx`)
 
-```perl
-Two separate Excel backends - one per file format:
+    Two separate Excel backends - one per file format:
 
-- **.xls** - old binary format, opened via [DBD::Excel](https://metacpan.org/pod/DBD%3A%3AExcel) (which uses
-[Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet%3A%3AParseExcel) internally).  All queries go through DBI/SQL;
-no in-memory slurp path.  `max_slurp_size` has no effect.
-- **.xlsx** - modern OOXML format, parsed directly via
-[Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet%3A%3AParseXLSX) and slurped into an in-memory hash (keyed mode)
-or array (`no_entry` mode).  No DBI handle is created; all queries use
-the in-memory fast-path.  Complex criteria (operator hashes, `-or`/`-and`)
-will fall through to the SQL path and croak - use simple scalar criteria.
+    - **.xls** - old binary format, opened via [DBD::Excel](https://metacpan.org/pod/DBD%3A%3AExcel) (which uses
+    [Spreadsheet::ParseExcel](https://metacpan.org/pod/Spreadsheet%3A%3AParseExcel) internally).  All queries go through DBI/SQL;
+    no in-memory slurp path.  `max_slurp_size` has no effect.
+    - **.xlsx** - modern OOXML format, parsed directly via
+    [Spreadsheet::ParseXLSX](https://metacpan.org/pod/Spreadsheet%3A%3AParseXLSX) and slurped into an in-memory hash (keyed mode)
+    or array (`no_entry` mode).  No DBI handle is created; all queries use
+    the in-memory fast-path.  Complex criteria (operator hashes, `-or`/`-and`)
+    will fall through to the SQL path and croak - use simple scalar criteria.
 
-For both formats, each worksheet is a separate logical table; the active
-worksheet is determined by the class-derived table name (or the `table`
-constructor parameter).  Both modules are loaded lazily.
-```
+    For both formats, each worksheet is a separate logical table; the active
+    worksheet is determined by the class-derived table name (or the `table`
+    constructor parameter).  Both modules are loaded lazily.
 
 - 8. `XML`
 
-```perl
-File ending `.xml`.
-Requires [XML::Simple](https://metacpan.org/pod/XML%3A%3ASimple) for the slurp fast-path (loaded lazily).
-```
+    File ending `.xml`.
+    Requires [XML::Simple](https://metacpan.org/pod/XML%3A%3ASimple) for the slurp fast-path (loaded lazily).
 
 - 9. `JSON`
 
-```perl
-File ending `.json`, slurped into memory via [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS) (loaded
-lazily).
+    File ending `.json`, slurped into memory via [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS) (loaded
+    lazily).
 
-The file may contain either a JSON array of row objects:
+    The file may contain either a JSON array of row objects:
 
+    ```
     [
       { "entry": "key1", "col": "val1" },
       { "entry": "key2", "col": "val2" }
     ]
+    ```
 
-or a JSON object whose keys are the primary-key values:
+    or a JSON object whose keys are the primary-key values:
 
+    ```
     {
       "key1": { "col": "val1" },
       "key2": { "col": "val2" }
     }
+    ```
 
-In the object form, each key is injected into its row hash under the `id`
-column name (default `entry`), so all normal lookups work identically to
-the array form.
+    In the object form, each key is injected into its row hash under the `id`
+    column name (default `entry`), so all normal lookups work identically to
+    the array form.
 
-A zero-byte or whitespace-only file is treated as empty - all query methods
-return 0 / `undef` / `[]` without throwing.
-Requires [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS) (loaded lazily).
-```
+    A zero-byte or whitespace-only file is treated as empty - all query methods
+    return 0 / `undef` / `[]` without throwing.
+    Requires [JSON::MaybeXS](https://metacpan.org/pod/JSON%3A%3AMaybeXS) (loaded lazily).
 
 - 10. `BerkeleyDB`
 
-```perl
-Binary key-value file ending `.db`.
-```
+    Binary key-value file ending `.db`.
 
 - 11. `HTML`
 
-```perl
-HTML page fetched via a `url`.  Pass `url =` 'https://...'> instead of
-`directory`; the module fetches the page with [LWP::UserAgent::Cached](https://metacpan.org/pod/LWP%3A%3AUserAgent%3A%3ACached), parses all
-`<table>` elements with [HTML::TableExtract](https://metacpan.org/pod/HTML%3A%3ATableExtract), and slurps the first (or
-`html_table_index`-selected) table into memory.  The first row of the table
-is treated as column headers.  Both modules are loaded lazily and are not
-required for other backends.
-```
+    HTML page fetched via a `url`.  Pass `url =` 'https://...'> instead of
+    `directory`; the module fetches the page with [LWP::UserAgent::Cached](https://metacpan.org/pod/LWP%3A%3AUserAgent%3A%3ACached), parses all
+    `<table>` elements with [HTML::TableExtract](https://metacpan.org/pod/HTML%3A%3ATableExtract), and slurps the first (or
+    `html_table_index`-selected) table into memory.  The first row of the table
+    is treated as column headers.  Both modules are loaded lazily and are not
+    required for other backends.
 
 Pass `dsn` to bypass file detection entirely and connect via any DBI driver.
 Pass `url` to fetch and slurp data from a remote source without a local
@@ -331,7 +313,7 @@ my $passes = $db->selectall_arrayref(grade => 'PASS');
 All select methods (`selectall_arrayref`, `selectall_array`,
 `fetchrow_hashref`, `count`) accept the same criteria syntax.
 
-### Plain value
+### Plain Value
 
 ```perl
 status => 'active'          # status = 'active'
@@ -344,7 +326,7 @@ Values containing `%` or `_` are matched with `LIKE`:
 name => 'A%'                # name LIKE 'A%'
 ```
 
-### Comparison operator hashref
+### Comparison Operator Hashref
 
 ```perl
 score => { '>'  => 90  }   # score > 90
@@ -360,14 +342,14 @@ Multiple operators on one column are ANDed:
 score => { '>' => 60, '<' => 90 }   # 60 < score < 90
 ```
 
-### Pattern matching
+### Pattern Matching
 
 ```perl
 name => { -like     => 'A%'  }   # name LIKE 'A%'
 name => { -not_like => 'Z%'  }   # name NOT LIKE 'Z%'
 ```
 
-### Set membership
+### Set Membership
 
 ```perl
 name => { -in     => ['Alice', 'Bob'] }   # name IN (...)
@@ -380,7 +362,7 @@ name => { -not_in => ['Alice', 'Bob'] }   # name NOT IN (...)
 score => { -between => [60, 90] }   # score BETWEEN 60 AND 90
 ```
 
-### Logical groupings
+### Logical Groupings
 
 `-or` and `-and` take an arrayref of condition hashrefs:
 
@@ -435,7 +417,7 @@ join => [
 
 ## Subroutines/Methods
 
-### init
+### Init
 
 Set class-level defaults shared by all instances.
 
@@ -451,23 +433,23 @@ my $defaults = Database::Abstraction::init();
 print $defaults->{'directory'}, "\n";
 ```
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
-```perl
+```
 %params     # optional: any argument accepted by new()
 ```
 
 ##### Returns
 
-```perl
+```
 HashRef
 ```
 
 The current class-level defaults.  With no arguments nothing is changed.
 
-### import
+### Import
 
 The module can be initialised by the `use` directive.
 
@@ -481,289 +463,243 @@ or
 use Database::Abstraction { 'directory' => '/etc/data' };
 ```
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
-```perl
+```
 %params | HashRef   # optional: class defaults, as for init()
 ```
 
 ##### Returns
 
-```perl
+```
 undef
 ```
 
 Called by `use`; sets the class-level defaults.
 
-### new
+### New
 
 Create an object pointing to a read-only database.
 
 Accepts arguments as a hash, a hashref, or - as a shortcut - a single bare
 string which is taken to be `directory`.
 
-#### Connection parameters
+#### Connection Parameters
 
 - `directory`
 
-```perl
-Directory containing the data files.  The module probes this directory for
-files named after the subclass (see ["FILE FORMATS"](#file-formats)).  Required unless
-`dsn` is given.
-```
+    Directory containing the data files.  The module probes this directory for
+    files named after the subclass (see ["FILE FORMATS"](#file-formats)).  Required unless
+    `dsn` is given.
 
 - `dsn`
 
-```perl
-A DBI data-source string (e.g. `dbi:SQLite:dbname=/path/to/db`,
-`dbi:Pg:dbname=mydb;host=db.example.com`, or
-`dbi:MariaDB:database=mydb;host=db.example.com`).  When present, file
-detection is skipped entirely and the DSN is used directly.  The SQL
-dialect is inferred from the DSN prefix (`sqlite`, `postgres`,
-`mysql` - `dbi:MariaDB:` maps to the `mysql` dialect).
-```
+    A DBI data-source string (e.g. `dbi:SQLite:dbname=/path/to/db`,
+    `dbi:Pg:dbname=mydb;host=db.example.com`, or
+    `dbi:MariaDB:database=mydb;host=db.example.com`).  When present, file
+    detection is skipped entirely and the DSN is used directly.  The SQL
+    dialect is inferred from the DSN prefix (`sqlite`, `postgres`,
+    `mysql` - `dbi:MariaDB:` maps to the `mysql` dialect).
 
 - `username`
 
-```perl
-Database username.  Used only with `dsn`; ignored for file-based backends.
-```
+    Database username.  Used only with `dsn`; ignored for file-based backends.
 
 - `password`
 
-```perl
-Database password.  Used only with `dsn`; ignored for file-based backends.
-```
+    Database password.  Used only with `dsn`; ignored for file-based backends.
 
 - `dbname`
 
-```perl
-Override the filename stem searched in `directory` (default: the table
-name derived from the class name).
-```
+    Override the filename stem searched in `directory` (default: the table
+    name derived from the class name).
 
 - `column_names`
 
-```perl
-Arrayref of column names, in order, for files that carry no header of their
-own.  On a delimited text file (CSV, PSV, TSV) it overrides the names DBD::CSV
-would take from the first line.  On an AmberDB simple-mode table it names the
-fields after the key; without it they are `field1`, `field2`, ...  Each entry
-must be a non-empty string.  Ignored by the other backends.
-```
+    Arrayref of column names, in order, for files that carry no header of their
+    own.  On a delimited text file (CSV, PSV, TSV) it overrides the names DBD::CSV
+    would take from the first line.  On an AmberDB simple-mode table it names the
+    fields after the key; without it they are `field1`, `field2`, ...  Each entry
+    must be a non-empty string.  Ignored by the other backends.
 
 - `table`
 
-```perl
-Override the table (or worksheet) name used in SQL queries for this object.
-Default is the class-name-derived table name (e.g. `Database::Foo` =>
-`foo`).  Particularly useful for Excel workbooks where a single `.xlsx`
-file contains multiple worksheets: pass `table => 'Summary'` to query
-the `Summary` worksheet without creating a dedicated subclass.  Also works
-with SQLite/DSN connections to select a table other than the class-derived
-default.  The filename stem (`dbname`) continues to fall back to the class
-name, so the correct file is opened regardless of this override.  The value
-is validated against `$SAFE_QUALIFIED` at construction time.
-```
+    Override the table (or worksheet) name used in SQL queries for this object.
+    Default is the class-name-derived table name (e.g. `Database::Foo` =>
+    `foo`).  Particularly useful for Excel workbooks where a single `.xlsx`
+    file contains multiple worksheets: pass `table => 'Summary'` to query
+    the `Summary` worksheet without creating a dedicated subclass.  Also works
+    with SQLite/DSN connections to select a table other than the class-derived
+    default.  The filename stem (`dbname`) continues to fall back to the class
+    name, so the correct file is opened regardless of this override.  The value
+    is validated against `$SAFE_QUALIFIED` at construction time.
 
 - `filename`
 
-```perl
-Override the full filename (relative to `directory`).  Takes precedence
-over `dbname`.
-```
+    Override the full filename (relative to `directory`).  Takes precedence
+    over `dbname`.
 
 - `host`
 
-```perl
-Remote hostname (or `user@host`) from which to fetch the data file(s) via
-SSH/SCP.  When present, each candidate filename is fetched with
-[File::Slurp::Remote](https://metacpan.org/pod/File%3A%3ASlurp%3A%3ARemote) into a local temporary directory; the existing
-extension-based file-type detection then runs against that directory.
-`directory` is treated as the remote path (no local canonicalization is
-applied).  Using `filename` together with `host` avoids probing multiple
-extensions and is therefore more efficient.  [File::Slurp::Remote](https://metacpan.org/pod/File%3A%3ASlurp%3A%3ARemote) must be
-installed; it is loaded lazily (only when `host` is given).
+    Remote hostname (or `user@host`) from which to fetch the data file(s) via
+    SSH/SCP.  When present, each candidate filename is fetched with
+    [File::Slurp::Remote](https://metacpan.org/pod/File%3A%3ASlurp%3A%3ARemote) into a local temporary directory; the existing
+    extension-based file-type detection then runs against that directory.
+    `directory` is treated as the remote path (no local canonicalization is
+    applied).  Using `filename` together with `host` avoids probing multiple
+    extensions and is therefore more efficient.  [File::Slurp::Remote](https://metacpan.org/pod/File%3A%3ASlurp%3A%3ARemote) must be
+    installed; it is loaded lazily (only when `host` is given).
 
-As a shorthand, `host` may be omitted and `directory` given as
-`hostname:path` or `user@hostname:path` (not on Windows), which is split
-into `host` and `directory`.  A directory that exists locally is never
-split, nor is one when `host` is given.
+    As a shorthand, `host` may be omitted and `directory` given as
+    `hostname:path` or `user@hostname:path` (not on Windows), which is split
+    into `host` and `directory`.  A directory that exists locally is never
+    split, nor is one when `host` is given.
 
-`directory` must name a **directory**, never the data file itself: to read
-`vwf.log` in `/tmp` on `server` use
+    `directory` must name a **directory**, never the data file itself: to read
+    `vwf.log` in `/tmp` on `server` use
 
+    ```perl
     directory => 'user@server:/tmp', filename => 'vwf.log'
+    ```
 
-and not `directory => 'user@server:/tmp/vwf.log'` (that is how a file
-is written in a shell, as in `scp user@server:/tmp/vwf.log .`, but here
-`/tmp/vwf.log` would be treated as a directory and no file would be found).  On Windows, `\\hostname\path`
-(UNC) is read directly through the operating system, so Samba shares work
-without SSH.  The existing `/../hostname/path` form, where the remote
-filesystem is mounted, continues to work as a local directory.
-```
+    and not `directory => 'user@server:/tmp/vwf.log'` (that is how a file
+    is written in a shell, as in `scp user@server:/tmp/vwf.log .`, but here
+    `/tmp/vwf.log` would be treated as a directory and no file would be found).  On Windows, `\\hostname\path`
+    (UNC) is read directly through the operating system, so Samba shares work
+    without SSH.  The existing `/../hostname/path` form, where the remote
+    filesystem is mounted, continues to work as a local directory.
 
 - `url`
 
-```perl
-A URL (`http://` or `https://`) pointing to an HTML page that contains one
-or more `<table>` elements.  When present, `directory` is not required.
-The first row of the selected table is used as column headers.
-Requires [LWP::UserAgent::Cached](https://metacpan.org/pod/LWP%3A%3AUserAgent%3A%3ACached) and [HTML::TableExtract](https://metacpan.org/pod/HTML%3A%3ATableExtract) (both loaded lazily).
-```
+    A URL (`http://` or `https://`) pointing to an HTML page that contains one
+    or more `<table>` elements.  When present, `directory` is not required.
+    The first row of the selected table is used as column headers.
+    Requires [LWP::UserAgent::Cached](https://metacpan.org/pod/LWP%3A%3AUserAgent%3A%3ACached) and [HTML::TableExtract](https://metacpan.org/pod/HTML%3A%3ATableExtract) (both loaded lazily).
 
 - `database`
 
-```perl
-A Redis connection URL in the form `redis://[password@]host[:port][/db_index]`.
-When present, `directory`, `dsn`, and `url` are not required.  Rows are
-expected to be stored as Redis Hashes at keys of the form
-`tablename:entry_value`; fields of each Hash become column values.  The
-module slurps all matching keys via `KEYS tablename:*` + `HGETALL` into the
-same in-memory structure used by the CSV and DBM::Deep backends, so all
-existing fast-paths (`selectall_arrayref`, `selectall_array`,
-`fetchrow_hashref`, `count`, `columns`, `schema`, AUTOLOAD) work without
-modification.  `no_entry` mode is supported.
+    A Redis connection URL in the form `redis://[password@]host[:port][/db_index]`.
+    When present, `directory`, `dsn`, and `url` are not required.  Rows are
+    expected to be stored as Redis Hashes at keys of the form
+    `tablename:entry_value`; fields of each Hash become column values.  The
+    module slurps all matching keys via `KEYS tablename:*` + `HGETALL` into the
+    same in-memory structure used by the CSV and DBM::Deep backends, so all
+    existing fast-paths (`selectall_arrayref`, `selectall_array`,
+    `fetchrow_hashref`, `count`, `columns`, `schema`, AUTOLOAD) work without
+    modification.  `no_entry` mode is supported.
 
-[Redis::Fast](https://metacpan.org/pod/Redis%3A%3AFast) is tried first (XS, faster); if unavailable, [Redis](https://metacpan.org/pod/Redis)
-(pure-Perl) is used as a fallback.  Both are loaded lazily - neither is
-required when using file-based or DSN-based backends.  The URL scheme is
-validated at construction time (`redis://` only; all other schemes croak).
+    [Redis::Fast](https://metacpan.org/pod/Redis%3A%3AFast) is tried first (XS, faster); if unavailable, [Redis](https://metacpan.org/pod/Redis)
+    (pure-Perl) is used as a fallback.  Both are loaded lazily - neither is
+    required when using file-based or DSN-based backends.  The URL scheme is
+    validated at construction time (`redis://` only; all other schemes croak).
 
-Use ["select"](#select) to switch the active Redis database on an already-open
-connection.
-```
+    Use ["select"](#select) to switch the active Redis database on an already-open
+    connection.
 
-#### Behaviour parameters
+#### Behaviour Parameters
 
 - `no_entry`
 
-```perl
-Set to `1` when the table has no key column (standard CSVs, for example).
-Default is `0` (keyed on `entry`).
-```
+    Set to `1` when the table has no key column (standard CSVs, for example).
+    Default is `0` (keyed on `entry`).
 
 - `id`
 
-```perl
-Name of the key column.  Default is `entry`.
-```
+    Name of the key column.  Default is `entry`.
 
 - `sep_char`
 
-```perl
-Field separator for CSV/PSV files.
-Default is `!` - pass `sep_char => ','`
-for standard comma-separated files.
+    Field separator for CSV/PSV files.
+    Default is `!` - pass `sep_char => ','`
+    for standard comma-separated files.
 
-A quote inside a quoted field may be written as two quotes
-(`"a ""b"" c"`, as RFC 4180 and spreadsheets write it) or with a backslash
-(`"a \"b\" c"`).  Each file is read with the one it uses: a backslash when
-the file holds a backslash before a quote anywhere, otherwise the quote.
-```
+    A quote inside a quoted field may be written as two quotes
+    (`"a ""b"" c"`, as RFC 4180 and spreadsheets write it) or with a backslash
+    (`"a \"b\" c"`).  Each file is read with the one it uses: a backslash when
+    the file holds a backslash before a quote anywhere, otherwise the quote.
 
 - `max_slurp_size`
 
-```perl
-Files smaller than this (in bytes) are loaded entirely into memory for fast
-lookups.  Default is 16 KB.  Set to `0` to force SQL mode for all sizes.
-```
+    Files smaller than this (in bytes) are loaded entirely into memory for fast
+    lookups.  Default is 16 KB.  Set to `0` to force SQL mode for all sizes.
 
 - `no_fixate`
 
-```perl
-Set to `1` to return mutable arrays.  Default is `0` (arrays are made
-read-only via [Data::Reuse](https://metacpan.org/pod/Data%3A%3AReuse)).
-```
+    Set to `1` to return mutable arrays.  Default is `0` (arrays are made
+    read-only via [Data::Reuse](https://metacpan.org/pod/Data%3A%3AReuse)).
 
 - `auto_load`
 
-```perl
-Set to `0` to disable the AUTOLOAD column shortcut.  Default is `1`
-(enabled).
-```
+    Set to `0` to disable the AUTOLOAD column shortcut.  Default is `1`
+    (enabled).
 
 - `html_table_index`
 
-```perl
-Zero-based index of the HTML `<table>` to extract when the `url`
-backend is used.  Default is `0` (the first table on the page).
-```
+    Zero-based index of the HTML `<table>` to extract when the `url`
+    backend is used.  Default is `0` (the first table on the page).
 
 - `infer_types`
 
-```perl
-Set to `1` to enable heuristic type inference in `schema()` for
-slurp-backed sources (CSV, JSON, XLSX, XML, HTML URL, DBM::Deep).
-Default is `0` (off; all columns reported as `TEXT` for backward
-compatibility).
+    Set to `1` to enable heuristic type inference in `schema()` for
+    slurp-backed sources (CSV, JSON, XLSX, XML, HTML URL, DBM::Deep).
+    Default is `0` (off; all columns reported as `TEXT` for backward
+    compatibility).
 
-When enabled, `schema()` scans the first 100 rows and promotes column
-types: all-integer values => `INTEGER`; all-floating-point values =>
-`REAL`; all ISO-8601 timestamps => `TIMESTAMP`; all ISO-8601 dates =>
-`DATE`; otherwise `TEXT`.  `NULL` (`undef` or empty string) values
-are skipped during the scan.
-```
+    When enabled, `schema()` scans the first 100 rows and promotes column
+    types: all-integer values => `INTEGER`; all-floating-point values =>
+    `REAL`; all ISO-8601 timestamps => `TIMESTAMP`; all ISO-8601 dates =>
+    `DATE`; otherwise `TEXT`.  `NULL` (`undef` or empty string) values
+    are skipped during the scan.
 
 - `base_criteria`
 
-```perl
-A hashref of column-value pairs that is ANDed into **every** SELECT
-automatically.  Callers do not need to repeat these criteria on each
-call.  Common use cases:
+    A hashref of column-value pairs that is ANDed into **every** SELECT
+    automatically.  Callers do not need to repeat these criteria on each
+    call.  Common use cases:
 
-- Row-level security: `base_criteria => { tenant_id => $tid }`
-- Soft-delete filtering: `base_criteria => { deleted_at => undef }`
-- Status gates: `base_criteria => { active => 1 }`
+    - Row-level security: `base_criteria => { tenant_id => $tid }`
+    - Soft-delete filtering: `base_criteria => { deleted_at => undef }`
+    - Status gates: `base_criteria => { active => 1 }`
 
-The hashref is shallow-copied at construction time so later mutations to
-the original do not affect the object.  Column names are validated
-against the same identifier rules as the `id` parameter.  `-or` and
-`-and` groupings are allowed as keys.
+    The hashref is shallow-copied at construction time so later mutations to
+    the original do not affect the object.  Column names are validated
+    against the same identifier rules as the `id` parameter.  `-or` and
+    `-and` groupings are allowed as keys.
 
-**SQL path**: the criteria are merged into the `WHERE` clause before
-the caller-supplied criteria (caller values win on key collision).
+    **SQL path**: the criteria are merged into the `WHERE` clause before
+    the caller-supplied criteria (caller values win on key collision).
 
-**Slurp/in-memory path**: the criteria are applied as an additional
-filter.  The `fetchrow_hashref` entry-key fast path checks
-`base_criteria` against the returned row before returning it.
+    **Slurp/in-memory path**: the criteria are applied as an additional
+    filter.  The `fetchrow_hashref` entry-key fast path checks
+    `base_criteria` against the returned row before returning it.
 
-**Query builder**: `base_criteria` are merged into the `WHERE` clause
-generated by `_build_sql`, so `$db->query->where(...)->all()`
-also respects them.
-```
+    **Query builder**: `base_criteria` are merged into the `WHERE` clause
+    generated by `_build_sql`, so `$db->query->where(...)->all()`
+    also respects them.
 
-#### Caching and logging
+#### Caching and Logging
 
 - `cache`
 
-```perl
-A [CHI](https://metacpan.org/pod/CHI)-compatible cache object.  When set, query results are stored and
-retrieved from the cache.
-```
+    A [CHI](https://metacpan.org/pod/CHI)-compatible cache object.  When set, query results are stored and
+    retrieved from the cache.
 
 - `cache_duration` / `expires_in`
 
-```perl
-TTL for cached results.  Default is `'1 hour'`.  `expires_in` is a
-synonym for compatibility with [CHI](https://metacpan.org/pod/CHI).
-```
+    TTL for cached results.  Default is `'1 hour'`.  `expires_in` is a
+    synonym for compatibility with [CHI](https://metacpan.org/pod/CHI).
 
 - `logger`
 
-```perl
-An object that understands `warn()` and `trace()` (e.g.
-[Log::Log4perl](https://metacpan.org/pod/Log%3A%3ALog4perl), [Log::Any](https://metacpan.org/pod/Log%3A%3AAny)), a code reference, or a filename.
-```
+    An object that understands `warn()` and `trace()` (e.g.
+    [Log::Log4perl](https://metacpan.org/pod/Log%3A%3ALog4perl), [Log::Any](https://metacpan.org/pod/Log%3A%3AAny)), a code reference, or a filename.
 
 - `config_file`
 
-```perl
-Path to a YAML, XML, or INI configuration file whose keys are merged into
-the constructor arguments.  Loaded via [Object::Configure](https://metacpan.org/pod/Object%3A%3AConfigure).
-```
+    Path to a YAML, XML, or INI configuration file whose keys are merged into
+    the constructor arguments.  Loaded via [Object::Configure](https://metacpan.org/pod/Object%3A%3AConfigure).
 
 #### Notes
 
@@ -781,7 +717,7 @@ searches will be incomplete - disable slurp mode by setting
 - Passing an existing object as `$class` clones it, merging any new
 arguments.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -799,18 +735,18 @@ cache, logger, config_file        # optional
 
 ##### Returns
 
-```perl
+```
 Database::Abstraction subclass object
 ```
 
 Croaks on an unsafe argument value or when called on the abstract class
 itself.  `$!` is left as it was on entry.
 
-### set\_logger
+### Set\_Logger
 
 Sets the class, code reference, or file that will be used for logging.
 
-### select
+### Select
 
 Select a Redis database by number (0-15).  Clears the in-memory data cache so
 the next query re-slurps from the newly selected database.  Returns `$self`
@@ -821,7 +757,7 @@ $db->select(3);          # switch to Redis DB 3
 my $count = $db->count;  # queries the new DB
 ```
 
-### selectall\_arrayref
+### Selectall\_Arrayref
 
 Returns a reference to an array of hash references for every row that
 matches the given criteria, or `undef` when there are no matches.
@@ -895,7 +831,7 @@ reference is made read-only unless `no_fixate` was set.
 **Note:** this always returns all matching rows.  Use ["selectall\_array"](#selectall_array)
 in scalar context, or `$db->query->limit(1)->all()`, to fetch just one row.
 
-#### PSEUDOCODE
+#### Pseudocode
 
 ```perl
 1. Parse criteria; extract and build any JOIN clause.
@@ -914,7 +850,7 @@ in scalar context, or `$db->query->limit(1)->all()`, to fetch just one row.
 6. Store result in cache; fixate the array; return arrayref.
 ```
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -932,19 +868,19 @@ table       => Str                 # optional: override table name
 
 ##### Returns
 
-```perl
+```
 ArrayRef[HashRef] | undef
 ```
 
 An arrayref of row hashrefs on success.  Returns `undef` when no
 rows match.  Each hashref is read-only unless `no_fixate` was set.
 
-### selectall\_hashref
+### Selectall\_Hashref
 
 Deprecated alias for ["selectall\_arrayref"](#selectall_arrayref).  Use `selectall_arrayref` in
 new code.
 
-### each\_row
+### Each\_Row
 
 ```perl
 $db->each_row(\&callback);
@@ -977,7 +913,7 @@ is called on exception).
 are discarded after each callback invocation.  Slurp-path rows are already
 fixated from the initial load.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -992,7 +928,7 @@ offset      => Int                 # optional: rows to skip
 
 ##### Returns
 
-```perl
+```
 Int (>= 0)
 ```
 
@@ -1000,7 +936,7 @@ The number of rows visited (i.e. the number of times the callback
 was called).  Any exception thrown inside the callback is re-thrown
 after the DBI statement handle is properly finished.
 
-### selectall\_array
+### Selectall\_Array
 
 Similar to ["selectall\_arrayref"](#selectall_arrayref) but returns a list of hash references
 rather than a reference to an array.
@@ -1017,11 +953,11 @@ Accepts the same criteria, `join`, `limit`, `offset`, and `sort_by`
 parameters as ["selectall\_arrayref"](#selectall_arrayref).  When `limit` is given in scalar context
 it overrides the implicit `LIMIT 1`.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
-```perl
+```
 %criteria   # optional key-value pairs or operator hashrefs
 join, sort_by, limit, offset, distinct, columns, no_fixate, table
             # optional, as for selectall_arrayref
@@ -1029,18 +965,18 @@ join, sort_by, limit, offset, distinct, columns, no_fixate, table
 
 ##### Returns
 
-```perl
+```
 List[HashRef] (list context) | HashRef | undef (scalar context)
 ```
 
 An empty list, or `undef` in scalar context, when no row matches.
 
-### selectall\_hash
+### Selectall\_Hash
 
 Deprecated alias for ["selectall\_array"](#selectall_array).  Use `selectall_array` in new
 code.
 
-### count
+### Count
 
 Returns the number of rows matching the given criteria.
 
@@ -1052,7 +988,7 @@ my $high   = $db->count(score  => { '>' => 90 });
 
 Accepts the full criteria syntax described in ["QUERY CRITERIA"](#query-criteria).
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1064,14 +1000,14 @@ table       => Str                 # optional: override table name
 
 ##### Returns
 
-```perl
+```
 Int (>= 0)
 ```
 
 The number of rows that match the given criteria.  Returns `0`
 when no rows match -- never `undef`.
 
-### fetchrow\_hashref
+### Fetchrow\_Hashref
 
 Returns a hash reference for the first row matching the given criteria,
 or `undef` when there is no match.  Always applies `LIMIT 1`.
@@ -1101,7 +1037,7 @@ my $row = $db->fetchrow_hashref(
 Pass `table => $other_table` to query a table other than the one
 derived from the class name.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1116,7 +1052,7 @@ table       => Str                 # optional: override table name
 
 ##### Returns
 
-```perl
+```
 HashRef | undef
 ```
 
@@ -1128,7 +1064,7 @@ The hashref is read-only unless `no_fixate` was set.
 match the given criteria; it returns whichever row the backend
 delivers first (usually the first row in file/insertion order).
 
-### execute
+### Execute
 
 Execute a raw SQL query on the underlying database.
 
@@ -1151,7 +1087,7 @@ database file directly.
 
 `args` is an arrayref of bind values (see ["execute" in DBI](https://metacpan.org/pod/DBI#execute)).
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1162,14 +1098,14 @@ args  => ArrayRef       # optional bind values
 
 ##### Returns
 
-```perl
+```
 List[HashRef] (list context) | HashRef (scalar context)
 ```
 
 Not available on backends with no DBI handle (BerkeleyDB, DBM::Deep, XLSX,
 JSON, HTML, Redis, AmberDB).
 
-### updated
+### Updated
 
 Returns the Unix timestamp of the last database update.
 
@@ -1185,23 +1121,23 @@ For all other DSN-based connections (PostgreSQL, MySQL, etc.) and for
 URL-based backends, returns the Unix timestamp of the most recent
 `new()` call (connection time).
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
-```perl
+```
 (none)
 ```
 
 ##### Returns
 
-```perl
+```
 Int | undef
 ```
 
 Seconds since the epoch.
 
-### columns
+### Columns
 
 Returns an array reference of column names for the current table.
 
@@ -1222,7 +1158,7 @@ The source of column names varies by backend:
 
 The result is cached inside the object after the first call.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1231,7 +1167,7 @@ object after the first call.
 
 ##### Returns
 
-```perl
+```
 ArrayRef[Str]
 ```
 
@@ -1239,7 +1175,7 @@ A sorted (lexicographic, ascending) arrayref of column names.  The
 sort order is identical across all backends, so switching from CSV
 to SQLite does not change the returned order.
 
-### schema
+### Schema
 
 Returns a hash reference describing the schema of the current table.
 Each key is a column name; each value is a hash reference with these keys:
@@ -1277,7 +1213,7 @@ during the scan.
 
 The result is cached inside the object after the first call.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1305,7 +1241,7 @@ For slurp-mode backends all columns default to type `TEXT` unless
 `infer_types` is set.  The result is cached in the object after the
 first call.
 
-### dbi\_source
+### Dbi\_Source
 
 Returns a hashref `{ dbh => $dbh, table => $name }` when the backend
 is a live SQLite connection, or `undef` for every other backend (slurp-mode
@@ -1319,7 +1255,7 @@ as attachable sources to parent joins through the same interface.
 Subclasses may override this method to expose non-SQLite DBI connections
 if their join layer supports them.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1330,7 +1266,7 @@ None beyond the implicit invocant.
 A hashref `{ dbh => DBI::db, table => Str }` on a SQLite-backed
 instance, or `undef` on all other backends.
 
-### aggregate
+### Aggregate
 
 Groups matching rows and computes aggregate measures over each group.
 Pushes `GROUP BY` SQL to the backend when a DBI handle is available;
@@ -1359,7 +1295,7 @@ Always returns an **arrayref of hashrefs** (never `undef`); returns `[]` when
 no group qualifies.  Row keys are the `by` column names (in declaration order)
 followed by the measure aliases.
 
-#### Measure specification
+#### Measure Specification
 
 Each measure hashref:
 
@@ -1383,7 +1319,7 @@ backends the full result set is fetched first and then folded in memory.
 Empty-set normalisation: `median` and `stddev` become `undef` when no rows
 are present; `stddev` on a single-row group returns `0`.
 
-#### HAVING
+#### Having
 
 Pass `having => { alias_or_by_col => criterion }` to filter groups
 after aggregation.  Accepts the full criteria syntax.
@@ -1392,9 +1328,9 @@ after aggregation.  Accepts the full criteria syntax.
 having => { revenue => { '>' => 1000 } }
 ```
 
-#### PSEUDOCODE
+#### Pseudocode
 
-```perl
+```
 1. _open_table; croak if JOIN requested on no-DBI backend.
 2. _validate_aggregate_spec: extract/validate by/measures/having/
    sort_by/limit/offset; remainder of params is WHERE criteria.
@@ -1405,12 +1341,12 @@ having => { revenue => { '>' => 1000 } }
    HAVING via _match_criteria; sort; offset; limit; fixate; return.
 ```
 
-#### Backend notes
+#### Backend Notes
 
 On slurp-only backends all matching rows are materialised before folding.
 Use a SQL backend (SQLite DSN, PostgreSQL, MySQL) for large datasets.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
@@ -1436,7 +1372,7 @@ as   => Str    # result key name (required; valid SQL identifier)
 
 ##### Returns
 
-```perl
+```
 ArrayRef[HashRef]
 ```
 
@@ -1448,7 +1384,7 @@ Empty-set normalisation: `sum`/`count`/`count_distinct` become
 `0`; `avg`/`min`/`max`/`median`/`stddev` become `undef` when no rows
 are present.
 
-### query
+### Query
 
 Returns a new [Database::Abstraction::Query](https://metacpan.org/pod/Database%3A%3AAbstraction%3A%3AQuery) builder object bound to this
 database instance, for fluent method-chaining queries.
@@ -1471,21 +1407,21 @@ my $n = $db->query->where(status => 'active')->count();
 
 See [Database::Abstraction::Query](https://metacpan.org/pod/Database%3A%3AAbstraction%3A%3AQuery) for the full API.
 
-#### API SPECIFICATION
+#### Api Specification
 
 ##### Arguments
 
-```perl
+```
 (none)
 ```
 
 ##### Returns
 
-```perl
+```
 Database::Abstraction::Query
 ```
 
-### AUTOLOAD - column shortcut
+### AUTOLOAD - Column Shortcut
 
 Calling an unknown method whose name matches a column name performs a column
 lookup.  The method name is the column you want; the arguments are criteria.
@@ -1513,7 +1449,7 @@ Results come from the slurp cache when available.
 Throws an error if the column does not exist (slurp mode) or if AUTOLOAD
 has been disabled with `auto_load => 0`.
 
-#### PSEUDOCODE
+#### Pseudocode
 
 ```perl
 1. Extract column name from $AUTOLOAD; guard on DESTROY.
@@ -1556,186 +1492,128 @@ triggers it, and how to resolve it.
 
 - `_Class_: abstract class`
 
-```perl
-Direct instantiation of `Database::Abstraction` was attempted.
-Create a subclass and instantiate that instead.
-```
+    Direct instantiation of `Database::Abstraction` was attempted.
+    Create a subclass and instantiate that instead.
 
 - `_Class_: where are the files?`
 
-```perl
-Neither `directory` nor `dsn` was supplied to `new()`.
-```
+    Neither `directory` nor `dsn` was supplied to `new()`.
 
 - `_Class_: _/path_ is not a directory`
 
-```perl
-The `directory` argument exists on disk but is not a directory.
-```
+    The `directory` argument exists on disk but is not a directory.
 
 - `_Class_: cannot connect: _$DBI::errstr_`
 
-```perl
-DBI failed to connect to the given `dsn`.  Check credentials and host.
-```
+    DBI failed to connect to the given `dsn`.  Check credentials and host.
 
 - `Can't find a file called '_name_' for the table _T_ in _dir_`
 
-```perl
-None of the probe extensions (`.sql`, `.sqlite`, `.sqlite3`, `.psv`, `.tsv`, `.csv`, `.xlsx`, `.db`, `.xml`)
-matched in `directory`.
-```
+    None of the probe extensions (`.sql`, `.sqlite`, `.sqlite3`, `.psv`, `.tsv`, `.csv`, `.xlsx`, `.db`, `.xml`)
+    matched in `directory`.
 
 - `_Class_: prepare failed: _$errstr_`
 
-```perl
-`prepare_cached()` returned false.  Usually a syntax error in an internally
-built query; file a bug if you see this from a normal API call.
-```
+    `prepare_cached()` returned false.  Usually a syntax error in an internally
+    built query; file a bug if you see this from a normal API call.
 
 - `_build_where_conditions: unsafe column name '_name_'`
 
-```perl
-A criteria key contained characters outside `[A-Za-z0-9_.]`.
-This is a SQL-injection guard.  Use only valid SQL identifier characters.
-```
+    A criteria key contained characters outside `[A-Za-z0-9_.]`.
+    This is a SQL-injection guard.  Use only valid SQL identifier characters.
 
 - `join: missing "table"` / `join: missing "on" condition`
 
-```perl
-A join spec hashref is incomplete.  Both `table` and `on` are required.
-```
+    A join spec hashref is incomplete.  Both `table` and `on` are required.
 
 - `Invalid JOIN type: _TYPE_`
 
-```perl
-`type` in a join spec was not one of `INNER LEFT RIGHT FULL CROSS`.
-```
+    `type` in a join spec was not one of `INNER LEFT RIGHT FULL CROSS`.
 
 - `_Class_: Unknown column _col_` / `_Class_: AUTOLOAD disabled`
 
-```perl
-An AUTOLOAD call was made for a column that does not exist, or AUTOLOAD
-was disabled with `auto_load => 0`.
-```
+    An AUTOLOAD call was made for a column that does not exist, or AUTOLOAD
+    was disabled with `auto_load => 0`.
 
 - `Usage: set_logger(logger => $logger)`
 
-```perl
-`set_logger()` was called without a `logger` argument.
-```
+    `set_logger()` was called without a `logger` argument.
 
 - `Usage: execute(query => $query)`
 
-```perl
-`execute()` was called without a `query` argument.
-```
+    `execute()` was called without a `query` argument.
 
 - `XML slurp: _..._ is not yet supported`
 
-```perl
-The XML file structure is too complex for slurp mode.
-Use `max_slurp_size => 0` to force the DBI/XMLSimple SQL path.
-```
+    The XML file structure is too complex for slurp mode.
+    Use `max_slurp_size => 0` to force the DBI/XMLSimple SQL path.
 
 - `_Class_: _method_ is meaningless on a NoSQL database`
 
-```perl
-A relational method (`selectall_arrayref`, `count`, `execute`, etc.)
-was called on a BerkeleyDB backend, which only supports key-value lookup
-via `fetchrow_hashref`.
-```
+    A relational method (`selectall_arrayref`, `count`, `execute`, etc.)
+    was called on a BerkeleyDB backend, which only supports key-value lookup
+    via `fetchrow_hashref`.
 
 - `_Class_: aggregate: 'measures' must be a non-empty arrayref`
 
-```perl
-`aggregate()` was called without a `measures` arrayref, or with an empty one.
-```
+    `aggregate()` was called without a `measures` arrayref, or with an empty one.
 
 - `_Class_: aggregate: measure must be a hashref, got _ref_`
 
-```perl
-An element of the `measures` arrayref is not a hashref.
-```
+    An element of the `measures` arrayref is not a hashref.
 
 - `_Class_: aggregate: unknown measure function '_fn_'`
 
-```perl
-`fn` must be one of `sum`, `avg`, `min`, `max`, `count`, `count_distinct`,
-`median`, `stddev`.
-```
+    `fn` must be one of `sum`, `avg`, `min`, `max`, `count`, `count_distinct`,
+    `median`, `stddev`.
 
 - `_Class_: aggregate: measure column is required for function '_fn_'`
 
-```perl
-`col` was omitted for a function that requires it.  Only plain `count` (COUNT(\*)) accepts a missing `col`.
-```
+    `col` was omitted for a function that requires it.  Only plain `count` (COUNT(\*)) accepts a missing `col`.
 
 - `_Class_: aggregate: unsafe measure column '_col_'`
 
-```perl
-The `col` value is not a valid SQL identifier.
-```
+    The `col` value is not a valid SQL identifier.
 
 - `_Class_: aggregate: measure 'as' is required`
 
-```perl
-The `as` alias was missing from a measure hashref.
-```
+    The `as` alias was missing from a measure hashref.
 
 - `_Class_: aggregate: unsafe measure alias '_as_'`
 
-```perl
-The `as` value is not a valid SQL identifier.
-```
+    The `as` value is not a valid SQL identifier.
 
 - `_Class_: aggregate: duplicate measure alias '_as_'`
 
-```perl
-Two measure hashrefs share the same `as` alias.
-```
+    Two measure hashrefs share the same `as` alias.
 
 - `_Class_: aggregate: measure alias '_as_' collides with a group-by column`
 
-```perl
-A measure alias duplicates a name in the `by` list.
-```
+    A measure alias duplicates a name in the `by` list.
 
 - `_Class_: aggregate: 'by' must be an arrayref of column names`
 
-```perl
-The `by` parameter was not an arrayref.
-```
+    The `by` parameter was not an arrayref.
 
 - `_Class_: aggregate: unsafe group-by column '_col_'`
 
-```perl
-A `by` element is not a valid SQL identifier.
-```
+    A `by` element is not a valid SQL identifier.
 
 - `_Class_: aggregate: having key '_key_' is not a group-by column or measure alias`
 
-```perl
-A `having` key does not match any `by` column name or measure `as` alias.
-```
+    A `having` key does not match any `by` column name or measure `as` alias.
 
 - `_Class_: aggregate: sort_by names '_name_', which is not a group-by column or measure alias`
 
-```perl
-The `sort_by` column is not one of the `by` columns or measure aliases.
-```
+    The `sort_by` column is not one of the `by` columns or measure aliases.
 
 - `_Class_: aggregate: cannot aggregate a JOIN on the _backend_ backend`
 
-```perl
-`join` was passed to `aggregate()` on a slurp-only backend that has no DBI handle.
-```
+    `join` was passed to `aggregate()` on a slurp-only backend that has no DBI handle.
 
 - `Database::Abstraction::Query: count() is not available once measure() has been called`
 
-```perl
-`count()` was called on a query builder that has measures set.  Use `all()` and check `scalar @{$rows}`.
-```
+    `count()` was called on a query builder that has measures set.  Use `all()` and check `scalar @{$rows}`.
 
 ## Common Pitfalls
 
@@ -1744,103 +1622,89 @@ Read this section before filing a bug report.
 
 - **Default CSV separator is `!`, not `,`**
 
-```perl
-For historical reasons the module defaults to bang (`!`) as the
-field separator for CSV files.  Standard RFC 4180 comma-separated
-files require you to pass `sep_char => ','` in your subclass
-constructor.
+    For historical reasons the module defaults to bang (`!`) as the
+    field separator for CSV files.  Standard RFC 4180 comma-separated
+    files require you to pass `sep_char => ','` in your subclass
+    constructor.
 
+    ```perl
     sub new {
         my ($class, %args) = @_;
         return $class->SUPER::new(sep_char => ',', %args);
     }
-```
+    ```
 
 - **Primary key column is named `entry`, not `key`**
 
-```perl
-The default primary-key column name is `entry` because `key` is
-a reserved word in SQL.  If your data uses a different column name
-(e.g. `id`, `customer_id`), pass `id => 'customer_id'` to
-`new()`.
-```
+    The default primary-key column name is `entry` because `key` is
+    a reserved word in SQL.  If your data uses a different column name
+    (e.g. `id`, `customer_id`), pass `id => 'customer_id'` to
+    `new()`.
 
 - **Duplicate primary keys silently overwrite earlier rows**
 
-```perl
-In slurp mode the entire data file is loaded into a Perl hash keyed
-by the `entry` column.  If two rows share the same key value the
-second row replaces the first.  To keep duplicates either disable
-slurp with `max_slurp_size => 0` or switch to a `no_entry`
-schema.
-```
+    In slurp mode the entire data file is loaded into a Perl hash keyed
+    by the `entry` column.  If two rows share the same key value the
+    second row replaces the first.  To keep duplicates either disable
+    slurp with `max_slurp_size => 0` or switch to a `no_entry`
+    schema.
 
 - **Operator-hash criteria do not work on no-DBI backends**
 
-```perl
-No-DBI backends (XLSX, DBM::Deep, JSON, HTML URL, Redis) have no SQL
-engine.  Criteria that use operator hashes (e.g.
-`score => { '>=' => 80 }`) trigger the SQL path and will croak
-with a "meaningless on a NoSQL database" error.  Use simple scalar
-criteria (`score => 80`) on these backends.
-```
+    No-DBI backends (XLSX, DBM::Deep, JSON, HTML URL, Redis) have no SQL
+    engine.  Criteria that use operator hashes (e.g.
+    `score => { '>=' => 80 }`) trigger the SQL path and will croak
+    with a "meaningless on a NoSQL database" error.  Use simple scalar
+    criteria (`score => 80`) on these backends.
 
 - **Read-only results: do not modify returned hashrefs**
 
-```perl
-Unless you pass `no_fixate => 1`, every hashref returned by
-`selectall_arrayref`, `fetchrow_hashref`, and similar methods is
-made read-only by `Data::Reuse`.  Attempting to assign a value to
-a key in the returned hashref will throw an exception.  If you need
-to modify a row, either copy it first (`my %row = %{$orig_row}`) or
-construct the object with `no_fixate => 1`.
-```
+    Unless you pass `no_fixate => 1`, every hashref returned by
+    `selectall_arrayref`, `fetchrow_hashref`, and similar methods is
+    made read-only by `Data::Reuse`.  Attempting to assign a value to
+    a key in the returned hashref will throw an exception.  If you need
+    to modify a row, either copy it first (`my %row = %{$orig_row}`) or
+    construct the object with `no_fixate => 1`.
 
 - **`where()` calls in the query builder use AND semantics**
 
-```perl
-Each call to `$q->where(...)` adds an additional required
-condition.  Two separate `where()` calls do NOT produce OR
-semantics.  To express OR, pass `-or => [...]` inside a single
-`where()` call:
+    Each call to `$q->where(...)` adds an additional required
+    condition.  Two separate `where()` calls do NOT produce OR
+    semantics.  To express OR, pass `-or => [...]` inside a single
+    `where()` call:
 
+    ```perl
     # Wrong: this is AND, not OR
     $q->where(status => 'active')->where(status => 'pending');
 
     # Correct: OR grouping inside one where() call
     $q->where(-or => [{ status => 'active' }, { status => 'pending' }]);
-```
+    ```
 
 - **`aggregate()` `sort_by` must name a grouped or aliased column**
 
-```perl
-The `sort_by` parameter for `aggregate()` only accepts column names
-from the `by` list or measure `as` aliases.  You cannot sort
-aggregate results by a raw data column that is not part of the group.
-This restriction applies equally to the `->order_by()` call on a
-query builder that has `measure()` methods set.
-```
+    The `sort_by` parameter for `aggregate()` only accepts column names
+    from the `by` list or measure `as` aliases.  You cannot sort
+    aggregate results by a raw data column that is not part of the group.
+    This restriction applies equally to the `->order_by()` call on a
+    query builder that has `measure()` methods set.
 
 - **`sort_by` is not an argument to the query builder's `all()`**
 
-```perl
-When using the fluent query builder to build an aggregate query, set
-the sort column via `->order_by('col')` before calling
-`->all()`.  Passing `->all(sort_by => 'col')` has no
-effect because the `all()` terminal method ignores extra arguments.
-```
+    When using the fluent query builder to build an aggregate query, set
+    the sort column via `->order_by('col')` before calling
+    `->all()`.  Passing `->all(sort_by => 'col')` has no
+    effect because the `all()` terminal method ignores extra arguments.
 
 - **`Params::Get` positional mapping with `no_entry = 0`**
 
-```perl
-When `no_entry` is false (the default), the first positional argument
-to `selectall_arrayref` and `fetchrow_hashref` is silently mapped to
-the `entry` key.  Passing an operator-hash criteria in that position
-(e.g. `selectall_arrayref(status =` { '!=' => 'x' })>) causes
-`status` to be treated as the entry value rather than a column name,
-which will produce wrong results.  Always pass a hashref of criteria
-as a single reference, or use `no_entry =` 1> in your subclass.
-```
+    When `no_entry` is false (the default), the first positional argument
+    to `selectall_arrayref` and `fetchrow_hashref` is silently mapped to
+    the `entry` key.  Passing an operator-hash criteria in that position
+    (e.g. `selectall_arrayref(status =` { '!=' => 'x' })>) causes
+    `status` to be treated as the entry value rather than a column name,
+    which will produce wrong results.  Always pass a hashref of criteria
+    as a single reference, or use `no_entry =` 1> in your subclass.
 
 ## Encoding
 
@@ -1852,26 +1716,24 @@ in column names will cause a croak with an "unsafe column name" error.
 unchanged.  Full UTF-8 strings, emoji, and any valid Perl string are
 safe as values in criteria and are stored and returned as-is.  The
 exact encoding depends on your backend:
-```perl
-- **SQLite / DBI backends** -- DBD::SQLite stores strings as
-UTF-8 internally.  Enable `sqlite_unicode => 1` in your DSN
-or connect attributes if you want Perl to receive decoded Unicode
-scalars rather than raw UTF-8 bytes.
-- **CSV / PSV / TSV** -- Text::CSV and DBD::CSV pass bytes
-through unchanged.  If your file is UTF-8-encoded, strings are
-returned as UTF-8 byte strings.  You may need to decode them with
-`Encode::decode('UTF-8', $val)` in your application.
-- **JSON** -- JSON::MaybeXS decodes JSON strings to Perl Unicode
-scalars automatically.  UTF-8 and emoji in JSON values are fully
-supported.
-- **XML** -- XML::Simple decodes the file with the XML encoding
-declaration.  UTF-8 encoded XML (the default) produces Perl Unicode
-scalars.
-- **XLSX** -- Spreadsheet::ParseXLSX decodes strings to Perl
-Unicode scalars.  Emoji in cell values are fully supported.
-- **HTML URL** -- LWP::UserAgent fetches bytes; HTML::TableExtract
-returns them as-is.  Decode with Encode if the page is UTF-8.
-```
+    - **SQLite / DBI backends** -- DBD::SQLite stores strings as
+    UTF-8 internally.  Enable `sqlite_unicode => 1` in your DSN
+    or connect attributes if you want Perl to receive decoded Unicode
+    scalars rather than raw UTF-8 bytes.
+    - **CSV / PSV / TSV** -- Text::CSV and DBD::CSV pass bytes
+    through unchanged.  If your file is UTF-8-encoded, strings are
+    returned as UTF-8 byte strings.  You may need to decode them with
+    `Encode::decode('UTF-8', $val)` in your application.
+    - **JSON** -- JSON::MaybeXS decodes JSON strings to Perl Unicode
+    scalars automatically.  UTF-8 and emoji in JSON values are fully
+    supported.
+    - **XML** -- XML::Simple decodes the file with the XML encoding
+    declaration.  UTF-8 encoded XML (the default) produces Perl Unicode
+    scalars.
+    - **XLSX** -- Spreadsheet::ParseXLSX decodes strings to Perl
+    Unicode scalars.  Emoji in cell values are fully supported.
+    - **HTML URL** -- LWP::UserAgent fetches bytes; HTML::TableExtract
+    returns them as-is.  Decode with Encode if the page is UTF-8.
 - **File paths** are handled by `File::Spec::catfile` and work
 on any platform.  On Linux and macOS, UTF-8 directory and file names
 are fully supported.
@@ -1928,9 +1790,9 @@ transitions and invariants for the module.  Z is a formal
 specification language based on set theory and predicate logic.
 Unicode is used here as permitted by the documentation skill.
 
-### Database object state
+### Database Object State
 
-```perl
+```
 State == [
     data       : TABLE_NAME --> (ENTRY --> ROW) | seq ROW | undef,
     dbh        : TABLE_NAME --> DBI_HANDLE | undef,
@@ -1952,9 +1814,9 @@ Initial state S0 == [
 ]
 ```
 
-### \_open\_table
+### \_Open\_Table
 
-```perl
+```
 _open_table ___________________________________________
 DeltaState
 class? : CLASS
@@ -1967,9 +1829,9 @@ post: (EXISTS f : FILE_FORMATS WITH f.probe(dir) = true
             AND (f.dbi?  IMPLIES dbh'(table)  != undef))
 ```
 
-### selectall\_arrayref
+### Selectall\_Arrayref
 
-```perl
+```
 selectall_arrayref __________________________________
 XiState  (read-only; state unchanged except cache)
 criteria? : CRITERIA
@@ -1982,9 +1844,9 @@ result == (data != undef AND simple(criteria)
 post: result : seq ROW UNION {undef}
 ```
 
-### aggregate
+### Aggregate
 
-```perl
+```
 aggregate ____________________________________________
 XiState
 by?       : seq COLNAME
@@ -2003,9 +1865,9 @@ post: FORALL r : result WITH
         AND r.sum = undef IMPLIES no rows in that group
 ```
 
-### DESTROY
+### Destroy
 
-```perl
+```
 DESTROY ______________________________________________
 DeltaState
 ────────────────────────────────────────────────────
@@ -2023,7 +1885,7 @@ occupy and the transitions between them.  Transitions are labelled
 with the method call or event that triggers them.  Actions are shown
 in parentheses.
 
-```perl
+```
 .-----------------------------------------------------------.
 |                  S1: CONSTRUCTED                          |
 |  dbh=undef, data=undef, type=undef                        |
@@ -2087,11 +1949,10 @@ Blocked transitions (croak before state changes):
   S8 -> S*   join() on DBM::Deep
 ```
 
-## License And Copyright
+## License and Copyright
 
 Copyright 2015-2026 Nigel Horne.
 
 Usage is subject to the GPL2 licence terms.
 If you use it,
 please let me know.
-
