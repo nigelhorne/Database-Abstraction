@@ -25,6 +25,7 @@ t/comment-spelling.t
 t/connection_cache.t
 t/csv.t
 t/amberdb.t
+t/column_names.t
 t/csv_case.t
 t/csv_id.t
 t/csv_quotes.t

@@ -9,6 +9,7 @@ requires 'DBD::CSV', '0.64';   # CSV/PSV/TSV, the default format; 0.64+ (SQL::St
 requires 'DBD::SQLite::Constants';
 requires 'DBI', '1.6';
 requires 'Data::Reuse';   # Required for result-set memory deduplication; see also RT#100461
+requires 'Fcntl';
 requires 'File::Spec';
 requires 'File::Temp';
 requires 'List::Util', '1.33';
@@ -27,6 +28,7 @@ requires 'warnings';
 recommends 'DBD::Excel';   # .xls (old binary Excel) backend
 recommends 'DBD::MariaDB';   # MariaDB/MySQL backend (preferred over DBD::mysql for MariaDB)
 recommends 'AmberDB';   # AmberDB simple-mode .db backend
+recommends 'DB_File';   # BerkeleyDB backend
 recommends 'DBM::Deep';   # .dbm/.deep/magic-byte .db backend
 recommends 'File::Slurp::Remote';   # remote host backend (SSH/SCP)
 recommends 'Gzip::Faster';   # gzip CSV backend
@@ -56,7 +58,8 @@ on 'test' => sub {
 	requires 'Gzip::Faster';
 	requires 'HTML::TableExtract';
 	requires 'HTTP::Response';
-	requires 'IPC::Run';
+	requires 'DBD::SQLite';
+	requires 'IPC::Run3';
 	requires 'IPC::System::Simple';
 	requires 'JSON::MaybeXS';
 	requires 'LWP::UserAgent';

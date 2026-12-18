@@ -1,6 +1,6 @@
 Revision history for Database-Abstraction
 
-0.59	UNRELEASED
+0.59	Fri Dec 18 04:42:52 PM EST 2026
 	[ Enhancements ]
 	- New AmberDB backend (simple mode).  A Berkeley DB Hash .db file whose
 	  values start with the AmberDB record magic is recognised before the
@@ -32,6 +32,20 @@ Revision history for Database-Abstraction
 	  Sub::Protected was first loaded by its runtime string eval.  It now
 	  loads Database::Abstraction at compile time.  See
 	  https://www.cpantesters.org/cpan/report/01e517ea-f380-11f1-82c3-87f8f8dd881d
+	- The column_names constructor argument was ignored for delimited files
+	  (CSV, PSV, TSV): only a per-call value reached the reader, so a file
+	  with no header row had its first data row taken as the column names.
+	  It now supplies the names.  It is now documented, and shared with the
+	  AmberDB backend.  Entries must be non-empty strings; names are not
+	  restricted to SQL identifiers, so names such as "Ip Address" are
+	  accepted.  New test t/column_names.t.
+	[ Security ]
+	- A remote directory (host given) may not contain control characters.
+	[ Distribution ]
+	- Optional backends are now recommended runtime prerequisites in the
+	  generated META files (including DB_File).  Fcntl is declared as a
+	  runtime dependency; DBD::SQLite and IPC::Run3 as test dependencies.
+	- POD: API SPECIFICATION added to every public method that lacked one.
 
 0.58	Mon Dec  7 09:13:53 PM EST 2026
 	[ Enhancements ]

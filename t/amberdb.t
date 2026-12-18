@@ -73,7 +73,7 @@ is($ne->selectall_arrayref(name => 'Carol')->[0]{'age'}, 19, 'no_entry criteria'
 }
 
 # Constructor validation
-throws_ok { Database::amberpeople->new(directory => $dir, column_names => ['a b']) } qr/unsafe column name/, 'unsafe column name';
+throws_ok { Database::amberpeople->new(directory => $dir, column_names => ['a', '']) } qr/non-empty strings/, 'empty column name rejected';
 throws_ok { Database::amberpeople->new(directory => $dir, column_names => 'x') } qr/must be an arrayref/, 'column_names must be an arrayref';
 
 done_testing();

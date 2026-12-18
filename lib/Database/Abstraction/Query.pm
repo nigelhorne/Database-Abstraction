@@ -19,11 +19,11 @@ Database::Abstraction::Query - Fluent, chainable query builder for Database::Abs
 
 =head1 VERSION
 
-Version 0.58
+Version 0.59
 
 =cut
 
-our $VERSION = '0.58';
+our $VERSION = '0.59';
 
 =head1 SYNOPSIS
 
@@ -121,6 +121,17 @@ supported on BerkeleyDB and will raise an error.
 Construct a new, empty query builder bound to C<$db_object>.  In practice
 you almost always call this via C<< $db->query() >> instead.
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    _db => Database::Abstraction   # required
+
+=head4 Returns
+
+    Database::Abstraction::Query
+
 =cut
 
 sub new
@@ -155,6 +166,17 @@ sub new
 Set the column expression for the C<SELECT> clause.  Default is C<*> (all
 columns).  Returns C<$self>.
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    $columns => Str   # column expression, default '*'
+
+=head4 Returns
+
+    $self
+
 =cut
 
 sub select
@@ -180,6 +202,17 @@ hashrefs (C<< { '>' => n } >>), C<-in>, C<-not_in>, C<-between>,
 C<-like>, C<-not_like>, C<-or>, and C<-and>.
 
 Returns C<$self>.
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    %criteria | HashRef   # as for selectall_arrayref
+
+=head4 Returns
+
+    $self
 
 =cut
 
@@ -217,6 +250,17 @@ Append one or more JOIN specs.  Each spec is a hashref with:
 
 Multiple calls accumulate joins.  Returns C<$self>.
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    HashRef | ArrayRef[HashRef]   # table, on, type
+
+=head4 Returns
+
+    $self
+
 =cut
 
 sub join	## no critic(ProhibitBuiltinHomonyms)
@@ -234,6 +278,17 @@ sub join	## no critic(ProhibitBuiltinHomonyms)
 
 Set the C<ORDER BY> expression.  Replaces any previously set ordering.
 Returns C<$self>.
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    $expr => Str
+
+=head4 Returns
+
+    $self
 
 =cut
 
@@ -260,6 +315,17 @@ sub order_by
 
 Set the maximum number of rows to return.  Returns C<$self>.
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    $n => Int   # non-negative
+
+=head4 Returns
+
+    $self
+
 =cut
 
 sub limit
@@ -279,6 +345,17 @@ sub limit
     $q->offset(40);
 
 Skip the first N rows (for pagination with L</limit>).  Returns C<$self>.
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    $n => Int   # non-negative
+
+=head4 Returns
+
+    $self
 
 =cut
 

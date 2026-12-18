@@ -34,4 +34,7 @@ is($db->{'directory'}, '/no/such/dir', 'directory extracted');
 $db = Database::shorthand->new(directory => 'x:/y', host => 'otherhost.invalid');
 is($db->{'directory'}, 'x:/y', 'explicit host: directory untouched');
 
+throws_ok { Database::shorthand->new(directory => "/tmp/x\ny", host => 'otherhost.invalid') }
+	qr/unsafe remote directory/, 'control character in a remote directory is refused';
+
 done_testing();

@@ -113,11 +113,11 @@ Database::Abstraction - Read-only Database Abstraction Layer (ORM)
 
 =head1 VERSION
 
-Version 0.58
+Version 0.59
 
 =cut
 
-our $VERSION = '0.58';
+our $VERSION = '0.59';
 
 =head1 DESCRIPTION
 
@@ -511,13 +511,13 @@ hashrefs) describing the join:
 The C<on> condition can also be expressed in Perl-native forms that avoid
 writing raw SQL:
 
-    # Hashref: { left_col => right_col }  — equality, SQL-injection-safe
+    # Hashref: { left_col => right_col }  - equality, SQL-injection-safe
     join => { table => 'dept', on => { 'employees.dept_id' => 'dept.id' } }
 
     # Multi-column equality join (hash pairs AND-ed together)
     join => { table => 'dept', on => { 'e.dept_id' => 'd.id', 'e.region' => 'd.region' } }
 
-    # Arrayref 2-element: [ left_col, right_col ]  — implies '='
+    # Arrayref 2-element: [ left_col, right_col ]  - implies '='
     join => { table => 'dept', on => [ 'employees.dept_id', 'dept.id' ] }
 
     # Arrayref 3-element: [ left_col, operator, right_col ]
@@ -543,6 +543,19 @@ current defaults hash, so you can read them back:
 
     my $defaults = Database::Abstraction::init();
     print $defaults->{'directory'}, "\n";
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    %params     # optional: any argument accepted by new()
+
+=head4 Returns
+
+    HashRef
+
+The current class-level defaults.  With no arguments nothing is changed.
 
 =cut
 
@@ -571,6 +584,19 @@ The module can be initialised by the C<use> directive.
 or
 
     use Database::Abstraction { 'directory' => '/etc/data' };
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    %params | HashRef   # optional: class defaults, as for init()
+
+=head4 Returns
+
+    undef
+
+Called by C<use>; sets the class-level defaults.
 
 =cut
 
@@ -614,7 +640,7 @@ C<dbi:Pg:dbname=mydb;host=db.example.com>, or
 C<dbi:MariaDB:database=mydb;host=db.example.com>).  When present, file
 detection is skipped entirely and the DSN is used directly.  The SQL
 dialect is inferred from the DSN prefix (C<sqlite>, C<postgres>,
-C<mysql> — C<dbi:MariaDB:> maps to the C<mysql> dialect).
+C<mysql> - C<dbi:MariaDB:> maps to the C<mysql> dialect).
 
 =item * C<username>
 
@@ -631,9 +657,11 @@ name derived from the class name).
 
 =item * C<column_names>
 
-Arrayref of names for the fields of an AmberDB simple-mode table, in order,
-after the key.  Each must be a safe identifier.  Without it the fields are
-C<field1>, C<field2>, ...  Ignored by the other backends.
+Arrayref of column names, in order, for files that carry no header of their
+own.  On a delimited text file (CSV, PSV, TSV) it overrides the names DBD::CSV
+would take from the first line.  On an AmberDB simple-mode table it names the
+fields after the key; without it they are C<field1>, C<field2>, ...  Each entry
+must be a non-empty string.  Ignored by the other backends.
 
 =item * C<table>
 
@@ -857,6 +885,28 @@ arguments.
 
 =back
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    %params | HashRef | Str   # a bare string is taken to be 'directory'
+    directory      => Str     # data directory, 'host:path' or 'user@host:path'
+    host           => Str     # optional: fetch the files over SSH
+    dsn | url | database => Str   # alternatives to directory
+    filename, id, table, sep_char, max_slurp_size, no_entry, no_fixate,
+    auto_load, infer_types => Bool | Str | Int   # optional
+    base_criteria  => HashRef # optional: filter ANDed into every query
+    column_names   => ArrayRef[Str]   # optional
+    cache, logger, config_file        # optional
+
+=head4 Returns
+
+    Database::Abstraction subclass object
+
+Croaks on an unsafe argument value or when called on the abstract class
+itself.  C<$!> is left as it was on entry.
+
 =cut
 
 sub new {
@@ -959,6 +1009,11 @@ sub new {
 					[a-zA-Z0-9._:-]*      # rest: hostname, dotted IPv4, or IPv6 hex groups
 				\z/x;
 		}
+		# A remote directory is handed to SSH, so refuse control characters
+		if(defined($src->{'host'}) && defined($src->{'directory'}) && !ref($src->{'directory'})) {
+			croak("$class: unsafe remote directory")
+				if($src->{'directory'} =~ /[\x00-\x1f\x7f]/);
+		}
 		if(defined $src->{'url'}) {
 			croak("$class: unsafe url '$src->{url}'")
 				unless $src->{'url'} =~ m{\Ahttps?://}i;
@@ -971,8 +1026,8 @@ sub new {
 			croak("$class: column_names must be an arrayref")
 				unless ref($src->{'column_names'}) eq 'ARRAY';
 			for my $cn (@{$src->{'column_names'}}) {
-				croak("$class: unsafe column name '" . ($cn // '') . "'")
-					unless defined($cn) && $cn =~ $SAFE_IDENTIFIER;
+				croak("$class: column_names entries must be non-empty strings")
+					unless defined($cn) && !ref($cn) && length($cn);
 			}
 		}
 		if(defined $src->{'table'}) {
@@ -1091,7 +1146,7 @@ sub _shared_connection
 # closes it, so opening and closing a table still releases its connection.
 sub _release_connection
 {
-	my $self = shift;
+	shift;	# invocant, unused
 	my $key = shift;
 
 	my $entry = $_connection_cache{$key} or return;
@@ -1119,6 +1174,7 @@ sub _open :Protected
 	my $params = Params::Get::get_params(undef, \@_);
 
 	$params->{'sep_char'} ||= $self->{'sep_char'} ? $self->{'sep_char'} : '!';
+	$params->{'column_names'} ||= $self->{'column_names'} if($self->{'column_names'});
 	# // rather than ||, so that 0 ("never slurp") isn't replaced by the default
 	my $max_slurp_size = $params->{'max_slurp_size'} // $self->{'max_slurp_size'};
 
@@ -2600,6 +2656,21 @@ Accepts the same criteria, C<join>, C<limit>, C<offset>, and C<sort_by>
 parameters as L</selectall_arrayref>.  When C<limit> is given in scalar context
 it overrides the implicit C<LIMIT 1>.
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    %criteria   # optional key-value pairs or operator hashrefs
+    join, sort_by, limit, offset, distinct, columns, no_fixate, table
+                # optional, as for selectall_arrayref
+
+=head4 Returns
+
+    List[HashRef] (list context) | HashRef | undef (scalar context)
+
+An empty list, or C<undef> in scalar context, when no row matches.
+
 =cut
 
 sub selectall_array
@@ -3177,6 +3248,21 @@ database file directly.
 
 C<args> is an arrayref of bind values (see L<DBI/execute>).
 
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    query => Str            # SQL; FROM <table> is added if omitted
+    args  => ArrayRef       # optional bind values
+
+=head4 Returns
+
+    List[HashRef] (list context) | HashRef (scalar context)
+
+Not available on backends with no DBI handle (BerkeleyDB, DBM::Deep, XLSX,
+JSON, HTML, Redis, AmberDB).
+
 =cut
 
 sub execute
@@ -3245,6 +3331,19 @@ was opened via a DSN rather than a C<directory>.
 For all other DSN-based connections (PostgreSQL, MySQL, etc.) and for
 URL-based backends, returns the Unix timestamp of the most recent
 C<new()> call (connection time).
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    (none)
+
+=head4 Returns
+
+    Int | undef
+
+Seconds since the epoch.
 
 =cut
 
@@ -4276,6 +4375,17 @@ database instance, for fluent method-chaining queries.
     my $n = $db->query->where(status => 'active')->count();
 
 See L<Database::Abstraction::Query> for the full API.
+
+
+=head3 API SPECIFICATION
+
+=head4 Arguments
+
+    (none)
+
+=head4 Returns
+
+    Database::Abstraction::Query
 
 =cut
 
@@ -5746,7 +5856,7 @@ Pass C<< sep_char => ',' >> for standard RFC 4180 files.
 
 B<Column-name case.>  Column names keep the case of the file's header (C<IP>)
 whether the file is slurped or read through DBD::CSV.  (SQL::Statement lower-cases
-the names that C<SELECT *> expands to, so since 0.58 the module restores the
+the names that C<SELECT *> expands to, so since 0.59 the module restores the
 header's case on the rows it returns.)  SQL you write yourself and pass to C<execute()>
 is not rewritten, so C<SELECT *> there still returns lower-case keys.
 
