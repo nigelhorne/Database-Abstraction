@@ -68,6 +68,7 @@ jobs:
         run: |
           cpanm --skip-satisfied --notest --installdeps --verbose .
           cpanm -iqn --skip-satisfied \
+              Test::Returns \
               Test::Most \
               Test::Mockingbird \
               'Devel::Cover@1.51' \
@@ -110,7 +111,7 @@ jobs:
             perl Makefile.PL && make install
           else
             echo "Install ATG"
-            cpanm -iqn App::Test::Generator@0.52
+            cpanm -iqn App::Test::Generator@0.54
           fi
 
       - name: Generate dashboard
