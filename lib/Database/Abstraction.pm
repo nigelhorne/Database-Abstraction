@@ -14,7 +14,7 @@ package Database::Abstraction;
 # TODO:	The maximum number to return should be tuneable (as a LIMIT)
 # TODO:	Add full CRUD support
 # TODO:	It would be better for the default sep_char to be ',' rather than '!'
-# TODO:	Other noSQL databases e.g., MongoDB, Cassandra
+# TODO:	Other noSQL databases e.g., MongoDB, Cassandra, AmberDB
 # TODO: The no_entry/entry terminology is confusing.  Replace with no_id/id_column
 # TODO: Log queries and the time that they took to execute per database
 # TODO: Use DBD::JSON if one is ever written
