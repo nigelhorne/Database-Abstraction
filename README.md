@@ -25,6 +25,7 @@ operators (`-like`, `-not_like`), set operators (`-in`, `-not_in`,
 `-between`), and logical groupings (`-or`, `-and`).
 - **Automatic joins.**  Add a `join` parameter to any select method to
 combine tables with INNER, LEFT, RIGHT, FULL, or CROSS joins.
+But see also [Database::Join](https://metacpan.org/pod/Database%3A%3AJoin).
 - **Chained query builder.**  The `query()` method returns a
 [Database::Abstraction::Query](https://metacpan.org/pod/Database%3A%3AAbstraction%3A%3AQuery) object for fluent, composable queries:
 `$db->query->where(...)->order_by(...)->limit(...)->all()`.
@@ -498,6 +499,25 @@ string which is taken to be `directory`.
     applied).  Using `filename` together with `host` avoids probing multiple
     extensions and is therefore more efficient.  [File::Slurp::Remote](https://metacpan.org/pod/File%3A%3ASlurp%3A%3ARemote) must be
     installed; it is loaded lazily (only when `host` is given).
+
+    As a shorthand, `host` may be omitted and `directory` given as
+    `hostname:path` or `user@hostname:path` (not on Windows), which is split
+    into `host` and `directory`.  A directory that exists locally is never
+    split, nor is one when `host` is given.
+
+    `directory` must name a **directory**, never the data file itself: to read
+    `vwf.log` in `/tmp` on `server` use
+
+    ```perl
+    directory => 'user@server:/tmp', filename => 'vwf.log'
+    ```
+
+    and not `directory => 'user@server:/tmp/vwf.log'` (that is how a file
+    is written in a shell, as in `scp user@server:/tmp/vwf.log .`, but here
+    `/tmp/vwf.log` would be treated as a directory and no file would be found).  On Windows, `\\hostname\path`
+    (UNC) is read directly through the operating system, so Samba shares work
+    without SSH.  The existing `/../hostname/path` form, where the remote
+    filesystem is mounted, continues to work as a local directory.
 
 - `url`
 
@@ -1581,6 +1601,11 @@ are fully supported.
 runs raw read-only SQL.
 - **Default CSV separator is `!`**, not `,`, for historical reasons.
 Pass `sep_char => ','` for standard RFC 4180 files.
+- **Column-name case differs between slurp and SQL.**  A CSV file that is
+slurped keeps its header case (`IP`); one read through DBD::CSV (large files,
+`no_entry`, `max_slurp_size => 0`) has its column names folded to lower
+case by SQL::Statement (`ip`).  Use lower-case names in criteria, `columns`
+and `sort_by`, and in the row hashes, if the file may take either path.
 - **Primary-key column is named `entry`**, not `key`, because `key`
 is a SQL reserved word.  Override with the `id` parameter.
 - **XML slurp is limited.**  Only simple flat XML structures are supported

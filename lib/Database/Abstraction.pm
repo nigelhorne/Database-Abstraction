@@ -644,6 +644,23 @@ applied).  Using C<filename> together with C<host> avoids probing multiple
 extensions and is therefore more efficient.  L<File::Slurp::Remote> must be
 installed; it is loaded lazily (only when C<host> is given).
 
+As a shorthand, C<host> may be omitted and C<directory> given as
+C<hostname:path> or C<user@hostname:path> (not on Windows), which is split
+into C<host> and C<directory>.  A directory that exists locally is never
+split, nor is one when C<host> is given.
+
+C<directory> must name a B<directory>, never the data file itself: to read
+C<vwf.log> in C</tmp> on C<server> use
+
+    directory => 'user@server:/tmp', filename => 'vwf.log'
+
+and not C<< directory => 'user@server:/tmp/vwf.log' >> (that is how a file
+is written in a shell, as in C<scp user@server:/tmp/vwf.log .>, but here
+C</tmp/vwf.log> would be treated as a directory and no file would be found).  On Windows, C<\\hostname\path>
+(UNC) is read directly through the operating system, so Samba shares work
+without SSH.  The existing C</../hostname/path> form, where the remote
+filesystem is mounted, continues to work as a local directory.
+
 =item * C<url>
 
 A URL (C<http://> or C<https://>) pointing to an HTML page that contains one
@@ -882,6 +899,19 @@ sub new {
 	}
 
 	unless($args{'dsn'} || $defaults{'dsn'} || $args{'url'} || $defaults{'url'} || $args{'database'} || $defaults{'database'}) {
+		# "hostname:path" / "user@hostname:path" is shorthand for host + directory.
+		# (On Windows "\\hostname\path" is a UNC path the OS reads directly, so
+		# it needs no splitting.)  An explicit host, or a directory that exists
+		# locally, always wins.
+		unless($args{'host'} || $defaults{'host'}) {
+			my $src = defined($args{'directory'}) ? \%args : \%defaults;
+			if(defined(my $dir = $src->{'directory'})) {
+				if(my ($rhost, $rpath) = _split_remote_directory($dir)) {
+					$src->{'host'} = $rhost;
+					$src->{'directory'} = $rpath;
+				}
+			}
+		}
 		croak("$class: where are the files?") unless($args{'directory'} || $defaults{'directory'});
 
 		# Skip the local -d check only for genuinely remote hosts.
@@ -2170,8 +2200,7 @@ sub selectall_arrayref {
 		$query .= ' ORDER BY ' . $self->{'id'};
 	}
 	if(defined($limit)) {
-		$query .= ' LIMIT ?';
-		push @query_args, $limit;
+		$query .= ' LIMIT ' . _bound_int($self->{'_dbh'}{$table}, $limit, \@query_args);
 	} elsif(defined($offset)) {
 		# SQLite requires a LIMIT clause when OFFSET is present; -1 means no limit
 		my $dbh = $self->{'_dbh'}{$table};
@@ -2180,8 +2209,7 @@ sub selectall_arrayref {
 			|| (($self->{'_dialect'} // '') eq 'sqlite');
 	}
 	if(defined($offset)) {
-		$query .= ' OFFSET ?';
-		push @query_args, $offset;
+		$query .= ' OFFSET ' . _bound_int($self->{'_dbh'}{$table}, $offset, \@query_args);
 	}
 
 	if(defined($query_args[0])) {
@@ -2447,8 +2475,7 @@ sub each_row
 		$query .= ' ORDER BY ' . $self->{'id'};
 	}
 	if(defined($limit)) {
-		$query .= ' LIMIT ?';
-		push @query_args, $limit;
+		$query .= ' LIMIT ' . _bound_int($self->{'_dbh'}{$table}, $limit, \@query_args);
 	} elsif(defined($offset)) {
 		my $dbh = $self->{'_dbh'}{$table};
 		$query .= ' LIMIT -1'
@@ -2456,8 +2483,7 @@ sub each_row
 			|| (($self->{'_dialect'} // '') eq 'sqlite');
 	}
 	if(defined($offset)) {
-		$query .= ' OFFSET ?';
-		push @query_args, $offset;
+		$query .= ' OFFSET ' . _bound_int($self->{'_dbh'}{$table}, $offset, \@query_args);
 	}
 
 	if(defined($query_args[0])) {
@@ -2671,16 +2697,13 @@ sub selectall_array
 		$query .= ' ORDER BY ' . $self->{'id'};
 	}
 	if(defined($limit)) {
-		$query .= ' LIMIT ?';
-		push @query_args, $limit;
+		$query .= ' LIMIT ' . _bound_int($self->{'_dbh'}{$table}, $limit, \@query_args);
 		if(defined($offset)) {
-			$query .= ' OFFSET ?';
-			push @query_args, $offset;
+			$query .= ' OFFSET ' . _bound_int($self->{'_dbh'}{$table}, $offset, \@query_args);
 		}
 	} elsif(!wantarray) {
 		if(defined($offset)) {
-			$query .= ' LIMIT 1 OFFSET ?';
-			push @query_args, $offset;
+			$query .= ' LIMIT 1 OFFSET ' . _bound_int($self->{'_dbh'}{$table}, $offset, \@query_args);
 		} else {
 			$query .= ' LIMIT 1';
 		}
@@ -2690,8 +2713,7 @@ sub selectall_array
 		$query .= ' LIMIT -1'
 			if ($dbh && (($dbh->{Driver}{Name} // '') eq 'SQLite'))
 			|| (($self->{'_dialect'} // '') eq 'sqlite');
-		$query .= ' OFFSET ?';
-		push @query_args, $offset;
+		$query .= ' OFFSET ' . _bound_int($self->{'_dbh'}{$table}, $offset, \@query_args);
 	}
 
 	if(defined($query_args[0])) {
@@ -3850,8 +3872,7 @@ sub _build_aggregate_sql
 
 	# LIMIT / OFFSET.
 	if(defined $spec->{'limit'}) {
-		$sql .= ' LIMIT ?';
-		push @args, $spec->{'limit'};
+		$sql .= ' LIMIT ' . _bound_int($dbh, $spec->{'limit'}, \@args);
 	} elsif(defined $spec->{'offset'}) {
 		# SQLite requires a LIMIT clause before OFFSET; -1 means no upper bound.
 		$sql .= ' LIMIT -1'
@@ -3859,8 +3880,7 @@ sub _build_aggregate_sql
 			|| (($self->{'_dialect'} // '') eq 'sqlite');
 	}
 	if(defined $spec->{'offset'}) {
-		$sql .= ' OFFSET ?';
-		push @args, $spec->{'offset'};
+		$sql .= ' OFFSET ' . _bound_int($dbh, $spec->{'offset'}, \@args);
 	}
 
 	return ($sql, \@args);
@@ -5163,6 +5183,33 @@ sub _has_bdb_magic {
 	return($hex12 eq '6115' || $hex12 eq '1561');
 }
 
+# Return the text for a LIMIT/OFFSET operand.  The value is validated as a
+# non-negative integer by the callers.  DBD::CSV (SQL::Statement) and
+# DBD::Excel reject "LIMIT ?" ("Bad limit clause!:?"), so for those drivers the
+# integer is inlined as a literal; every other driver gets a bind placeholder.
+sub _bound_int {
+	my ($dbh, $n, $args) = @_;
+
+	my $driver = ($dbh && ref($dbh) && $dbh->{'Driver'}) ? ($dbh->{'Driver'}{'Name'} // '') : '';
+	return int($n) if $driver =~ /\A(?:CSV|Excel|File)\z/;
+	push @{$args}, $n;
+	return '?';
+}
+
+# Split "host:path" or "user@host:path" into (host, path); () if $dir is not
+# of that form.  Not used on Windows (drive letters, UNC paths), and never
+# applied to a directory that exists locally.
+sub _split_remote_directory {
+	my $dir = $_[0];
+
+	return () if $^O eq 'MSWin32' || $^O eq 'cygwin';
+	return () if -d $dir;
+	if($dir =~ /\A((?:[a-zA-Z0-9][a-zA-Z0-9._-]*\@)?[a-zA-Z0-9][a-zA-Z0-9._-]*):([^:\n].*)\z/s) {
+		return ($1, $2);
+	}
+	return ();
+}
+
 # Return true if $host refers to the current machine (localhost, loopback, or
 # the machine's own hostname).  Strips an optional user@ prefix first.
 # Used by new() and _open() to decide whether to use local file access instead
@@ -5547,6 +5594,14 @@ runs raw read-only SQL.
 
 B<Default CSV separator is C<!>>, not C<,>, for historical reasons.
 Pass C<< sep_char => ',' >> for standard RFC 4180 files.
+
+=item *
+
+B<Column-name case differs between slurp and SQL.>  A CSV file that is
+slurped keeps its header case (C<IP>); one read through DBD::CSV (large files,
+C<no_entry>, C<< max_slurp_size => 0 >>) has its column names folded to lower
+case by SQL::Statement (C<ip>).  Use lower-case names in criteria, C<columns>
+and C<sort_by>, and in the row hashes, if the file may take either path.
 
 =item *
 
