@@ -15,6 +15,11 @@ use File::Spec;
 use File::Temp qw(tempdir);
 use Test::Most;
 
+# Load at compile time: the subclasses below are made with a runtime string
+# eval, and loading Sub::Protected (via Log::Abstraction) that late warns "Too
+# late to run CHECK block".
+use Database::Abstraction;
+
 eval { require DBI; require DBD::SQLite; 1 }
 	or plan skip_all => 'DBD::SQLite not available';
 

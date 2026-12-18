@@ -190,7 +190,24 @@ jobs:
       - name: Show cpanm build log on failure (Windows)
         if: runner.os == 'Windows' && failure()
         shell: pwsh
-        run: Get-Content "$env:USERPROFILE\.cpanm\work\*\build.log" -Tail 100
+        run: |
+          # The work directory holds one build.log; "Get-Content ... -Tail"
+          # over a glob only showed the last distribution built, which hid why
+          # "Configure failed" (no MYMETA) happened for DBD::SQLite, DBD::CSV
+          # and DateTime::Locale on Perl 5.42.
+          $ErrorActionPreference = 'Continue'
+          Get-Content "$env:USERPROFILE\.cpanm\build.log" -Tail 400
+          Get-ChildItem "$env:USERPROFILE\.cpanm\work" -Directory | ForEach-Object {
+            Write-Host "=== $($_.FullName)"
+            Get-ChildItem $_.FullName -Directory | ForEach-Object {
+              Write-Host "--- $($_.Name)"
+              Get-ChildItem $_.FullName -Filter MYMETA.json | ForEach-Object { Write-Host "has $($_.Name)" }
+            }
+          }
+          # Does an XS module built in this run load at all?
+          perl -MDBI -e 'print "DBI $DBI::VERSION loads\n"'
+          Write-Host "exit code: $LASTEXITCODE"
+          perl -MExtUtils::MakeMaker -e 'print "MakeMaker $ExtUtils::MakeMaker::VERSION\n"'
 
       - name: Show cpanm build log on failure (non-Windows)
         if: runner.os != 'Windows' && failure()
