@@ -1601,11 +1601,11 @@ are fully supported.
 runs raw read-only SQL.
 - **Default CSV separator is `!`**, not `,`, for historical reasons.
 Pass `sep_char => ','` for standard RFC 4180 files.
-- **Column-name case differs between slurp and SQL.**  A CSV file that is
-slurped keeps its header case (`IP`); one read through DBD::CSV (large files,
-`no_entry`, `max_slurp_size => 0`) has its column names folded to lower
-case by SQL::Statement (`ip`).  Use lower-case names in criteria, `columns`
-and `sort_by`, and in the row hashes, if the file may take either path.
+- **Column-name case.**  Column names keep the case of the file's header (`IP`)
+whether the file is slurped or read through DBD::CSV.  (SQL::Statement lower-cases
+the names that `SELECT *` expands to, so since 0.58 the module restores the
+header's case on the rows it returns.)  SQL you write yourself and pass to `execute()`
+is not rewritten, so `SELECT *` there still returns lower-case keys.
 - **Primary-key column is named `entry`**, not `key`, because `key`
 is a SQL reserved word.  Override with the `id` parameter.
 - **XML slurp is limited.**  Only simple flat XML structures are supported

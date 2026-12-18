@@ -26,8 +26,11 @@ Revision history for Database-Abstraction
 	- limit and offset on a DBD::CSV (or DBD::Excel) query failed with
 	  "Bad limit clause!:?" because SQL::Statement cannot bind LIMIT ?.  The
 	  validated integer is now inlined for those drivers.
-	- Documented that column names are lower-cased on the DBD::CSV path but keep
-	  their case when slurped.
+	- Column names from a CSV file now keep the header's case on the DBD::CSV
+	  path, as they already did when slurped.  SQL::Statement lower-cased the
+	  names "SELECT *" expands to, so "IP" came back as "ip" for large files.
+	  This may break code that relied on lower-case keys; execute() with your
+	  own SELECT * is unchanged.
 	- new() no longer changes $!.  Its internal file probes left errno set on
 	  Haiku, which failed t/unit.t test 2.15 in
 	  https://www.cpantesters.org/cpan/report/2ef12b1a-e1ed-11f1-bed0-b8fbbe8be43b

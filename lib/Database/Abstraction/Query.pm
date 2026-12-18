@@ -556,6 +556,7 @@ sub all
 
 	my @rows;
 	while(my $row = $sth->fetchrow_hashref()) {
+		$db->_recase($table, $row, scalar @{$self->{'_joins'}});
 		push @rows, $row;
 	}
 	return \@rows;
@@ -624,6 +625,7 @@ sub first
 
 	my $row = $sth->fetchrow_hashref();
 	$sth->finish();
+	$db->_recase($table, $row, scalar @{$self->{'_joins'}});
 	return $row;
 }
 
@@ -761,6 +763,7 @@ sub each
 	my $n = 0;
 	eval {
 		while(my $row = $sth->fetchrow_hashref()) {
+			$db->_recase($table, $row, scalar @{$self->{'_joins'}});
 			local $_;
 			$callback->($row);
 			$n++;

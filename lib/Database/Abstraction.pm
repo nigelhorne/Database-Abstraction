@@ -2249,6 +2249,7 @@ sub selectall_arrayref {
 		# empty arrayref where the loop left $rc undef.
 		my $rc = $sth->fetchall_arrayref({});
 		undef $rc unless $rc && @{$rc};
+		if($rc) { $self->_recase($table, $_, $join_clause) for @{$rc} }
 
 		$c->set($key, $rc, $self->{'cache_duration'}) if $c;
 
@@ -2502,6 +2503,7 @@ sub each_row
 	my $n = 0;
 	eval {
 		while(my $row = $sth->fetchrow_hashref()) {
+			$self->_recase($table, $row, $join_clause);
 			local $_;
 			$callback->($row);
 			$n++;
@@ -2759,12 +2761,14 @@ sub selectall_array
 		if(!wantarray) {
 			# Scalar context: return just the first row; cache it too
 			my $href = $rc ? $rc->[0] : undef;
+			$self->_recase($table, $href, $join_clause);
 			$sth->finish();
 			$c->set($key, [$href], $self->{'cache_duration'}) if $c;
 			return $href;
 		}
 
 		undef $rc unless $rc && @{$rc};
+		if($rc) { $self->_recase($table, $_, $join_clause) for @{$rc} }
 		$c->set($key, $rc, $self->{'cache_duration'}) if $c;
 
 		if($rc) {
@@ -3070,6 +3074,7 @@ sub fetchrow_hashref {
 	$sth->execute(@query_args) || croak("$query: @query_args");
 	my $rc = $sth->fetchrow_hashref();
 	$sth->finish();
+	$self->_recase($target, $rc, $join_clause);
 	if($c) {
 		if($rc) {
 			$self->_debug("stash $key=>$rc in the cache for ", $self->{'cache_duration'});
@@ -3254,7 +3259,8 @@ sub columns {
 	} else {
 		my $sth = $self->{'_dbh'}{$table}->prepare_cached("SELECT * FROM $table WHERE 1=0");
 		$sth->execute();
-		@cols = sort @{$sth->{NAME}};
+		my $case = $self->_case_map($table);
+		@cols = sort map { $case ? ($case->{$_} // $_) : $_ } @{$sth->{NAME}};
 		$sth->finish();
 	}
 
@@ -5183,6 +5189,40 @@ sub _has_bdb_magic {
 	return($hex12 eq '6115' || $hex12 eq '1561');
 }
 
+# SQL::Statement (DBD::CSV) expands "SELECT *" to lower-cased column names, so
+# the same file gave "ip" through SQL but "IP" when slurped.  (Naming the
+# columns instead does not work: a header such as "error" or "time" is a SQL
+# reserved word.)  _case_map returns { lower => header case } for the names that
+# differ, or undef when there is nothing to do; _recase applies it to a fetched
+# row.  Call after a statement has executed, when the table's header is known.
+sub _case_map {
+	my ($self, $table) = @_;
+
+	return $self->{'_case_map'}{$table} || undef if exists $self->{'_case_map'}{$table};
+	my $dbh = $self->{'_dbh'}{$table};
+	my %map;
+	if($dbh && ref($dbh) && ($dbh->{'Driver'}{'Name'} // '') eq 'CSV') {
+		my $names = eval { $dbh->csv_get_meta($table, 'col_names') };
+		if(ref($names) eq 'ARRAY') {
+			%map = map { lc($_) => $_ } grep { defined($_) && $_ ne lc($_) } @{$names};
+		}
+	}
+	return ($self->{'_case_map'}{$table} = %map ? \%map : 0) || undef;
+}
+
+sub _recase {
+	my ($self, $table, $row, $has_join) = @_;
+
+	return $row if $has_join || !$row;
+	my $map = $self->_case_map($table) or return $row;
+	for my $k (keys %{$row}) {
+		if(defined(my $orig = $map->{$k})) {
+			$row->{$orig} = delete $row->{$k} unless exists $row->{$orig};
+		}
+	}
+	return $row;
+}
+
 # Return the text for a LIMIT/OFFSET operand.  The value is validated as a
 # non-negative integer by the callers.  DBD::CSV (SQL::Statement) and
 # DBD::Excel reject "LIMIT ?" ("Bad limit clause!:?"), so for those drivers the
@@ -5597,11 +5637,11 @@ Pass C<< sep_char => ',' >> for standard RFC 4180 files.
 
 =item *
 
-B<Column-name case differs between slurp and SQL.>  A CSV file that is
-slurped keeps its header case (C<IP>); one read through DBD::CSV (large files,
-C<no_entry>, C<< max_slurp_size => 0 >>) has its column names folded to lower
-case by SQL::Statement (C<ip>).  Use lower-case names in criteria, C<columns>
-and C<sort_by>, and in the row hashes, if the file may take either path.
+B<Column-name case.>  Column names keep the case of the file's header (C<IP>)
+whether the file is slurped or read through DBD::CSV.  (SQL::Statement lower-cases
+the names that C<SELECT *> expands to, so since 0.58 the module restores the
+header's case on the rows it returns.)  SQL you write yourself and pass to C<execute()>
+is not rewritten, so C<SELECT *> there still returns lower-case keys.
 
 =item *
 
