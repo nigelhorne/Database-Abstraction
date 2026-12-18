@@ -147,6 +147,7 @@ C<-between>), and logical groupings (C<-or>, C<-and>).
 
 B<Automatic joins.>  Add a C<join> parameter to any select method to
 combine tables with INNER, LEFT, RIGHT, FULL, or CROSS joins.
+But see also L<Database::Join>.
 
 =item *
 
@@ -824,6 +825,10 @@ arguments.
 
 sub new {
 	my $class = shift;
+
+	# Internal probes (stat, -d, config lookups) can set $! on some platforms
+	# (e.g. Haiku); callers must not see it change.
+	local $!;
 	my %args;
 
 	Class::Abstract::check_abstract($class);	# enforces abstract contract

@@ -19,6 +19,10 @@ Revision history for Database-Abstraction
 	  objects on one SQLite file made 100 connections and spent 43.9 ms in
 	  their first queries; they now make 1 connection and spend 9.4 ms.
 	[ Bug Fixes ]
+	- new() no longer changes $!.  Its internal file probes left errno set on
+	  Haiku, which failed t/unit.t test 2.15 in
+	  https://www.cpantesters.org/cpan/report/2ef12b1a-e1ed-11f1-bed0-b8fbbe8be43b
+	  new() now localises $!.
 	- each_row now prepares its statement uncached.  It streams rows through
 	  a handle that stays active while the callback runs; a query for the
 	  same SQL through prepare_cached was handed that live handle, finished
