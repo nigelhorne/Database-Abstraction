@@ -83,7 +83,6 @@ WriteMakefile(
 		'Test::Carp' => 0,
 		'Test::Compile' => 0,
 		'Test::DescribeMe' => 0,
-		'Test::Log::Abstraction' => 0,
 		'Test::Memory::Cycle' => 0,
 		'Test::Most' => 0,
 		'Test::Needs' => 0,
@@ -105,6 +104,11 @@ WriteMakefile(
 	META_MERGE => {	# https://perldoc.perl.org/CPAN::Meta::Spec
 		'meta-spec' => { version => 2 },
 		prereqs => {
+			test => {
+				recommends => {
+					'Test::Log::Abstraction' => 0,	# needs Perl 5.26; t/chi.t, t/logger.t and t/passwd.t skip without it
+				},
+			},
 			runtime => {
 				recommends => {
 					# Optional runtime backends — lazy-loaded; install for full functionality

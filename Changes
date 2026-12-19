@@ -46,6 +46,10 @@ Revision history for Database-Abstraction
 	  generated META files (including DB_File).  Fcntl is declared as a
 	  runtime dependency; DBD::SQLite and IPC::Run3 as test dependencies.
 	- POD: API SPECIFICATION added to every public method that lacked one.
+	- Test::Log::Abstraction is no longer a hard test prerequisite.  Its
+	  current release needs Perl 5.26, so installing the dependencies failed
+	  on Perl 5.22.  It is a recommended test module, and t/chi.t,
+	  t/logger.t and t/passwd.t skip without it.
 
 0.58	Mon Dec  7 09:13:53 PM EST 2026
 	[ Enhancements ]

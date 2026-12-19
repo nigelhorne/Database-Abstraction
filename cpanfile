@@ -44,6 +44,7 @@ on 'configure' => sub {
 };
 
 on 'test' => sub {
+	recommends 'Test::Log::Abstraction';   # needs Perl 5.26; the tests using it skip without it
 	requires 'CHI';
 	requires 'DBD::XMLSimple', '0.07';
 	requires 'DBM::Deep';
@@ -71,7 +72,6 @@ on 'test' => sub {
 	requires 'Test::Carp';
 	requires 'Test::Compile';
 	requires 'Test::DescribeMe';
-	requires 'Test::Log::Abstraction';
 	requires 'Test::Memory::Cycle';
 	requires 'Test::Mockingbird', '0.14';
 	requires 'Test::Most';
