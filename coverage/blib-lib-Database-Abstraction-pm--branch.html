@@ -20,7 +20,7 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">blib/lib/Database/Abstraction.pm</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">79.3%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">79.1%</td></tr>
 </table>
 <div><br/></div>
 <table>
@@ -506,7 +506,7 @@ https://pjcj.net
 <tr><td class="h"><a id="L4263">4263</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (defined $val)</td></tr>
 <tr><td class="h"><a id="L4264">4264</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">$numeric ? :</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (not defined $$acc{&#39;val&#39;}) { }</td></tr>
-<tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">elsif ($numeric ? $val &gt; $$acc{&#39;val&#39;} : $val gt $$acc{&#39;val&#39;}) { }</td></tr>
+<tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($numeric ? $val &gt; $$acc{&#39;val&#39;} : $val gt $$acc{&#39;val&#39;}) { }</td></tr>
 <tr><td class="h"><a id="L4271">4271</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $col) { }</td></tr>
 <tr><td class="h"><a id="L4272">4272</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if defined $val</td></tr>
 <tr><td class="h"><a id="L4277">4277</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if defined $val</td></tr>
@@ -565,13 +565,13 @@ https://pjcj.net
 <tr><td class="h"><a id="L4577">4577</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (wantarray) { }</td></tr>
 <tr><td class="h"><a id="L4582">4582</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (scalar @args and $args[0]) { }</td></tr>
 <tr><td class="h"><a id="L4589">4589</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($cache = $$self{&#39;cache&#39;}) { }</td></tr>
-<tr><td class="h"><a id="L4590">4590</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (wantarray)</td></tr>
-<tr><td class="h"><a id="L4593">4593</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $args[0]) { }</td></tr>
+<tr><td class="h"><a id="L4590">4590</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (wantarray)</td></tr>
+<tr><td class="h"><a id="L4593">4593</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (defined $args[0]) { }</td></tr>
 <tr><td class="h"><a id="L4598">4598</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $rc = $cache-&gt;get($key))</td></tr>
-<tr><td class="h"><a id="L4600">4600</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">wantarray ? :</td></tr>
+<tr><td class="h"><a id="L4600">4600</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">wantarray ? :</td></tr>
 <tr><td class="h"><a id="L4607">4607</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $sth-&gt;execute(@args)</td></tr>
 <tr><td class="h"><a id="L4609">4609</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (wantarray)</td></tr>
-<tr><td class="h"><a id="L4613">4613</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($cache)</td></tr>
+<tr><td class="h"><a id="L4613">4613</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($cache)</td></tr>
 <tr><td class="h"><a id="L4616">4616</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if scalar @rc and not $$self{&quot;no_fixate&quot;}</td></tr>
 <tr><td class="h"><a id="L4621">4621</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($cache)</td></tr>
 <tr><td class="h"><a id="L4630">4630</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (defined $^V and $^V ge &quot;v5.14.0&quot;)</td></tr>
@@ -709,8 +709,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5292">5292</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $dbh = $$self{&quot;_dbh&quot;}{$table})</td></tr>
 <tr><td class="h"><a id="L5311">5311</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard11&#39;} = &#39;autodie::Scope::Guard=CODE(0x55ef732f28b0)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55ef73061af0)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard11&#39;} = &#39;autodie::Scope::Guard=CODE(0x55c7dd6b9da8)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55c7dd4292d0)&#39;;
 }
 &#11;open $fh, &quot;&lt;:raw&quot;, $file
 }</td></tr>
@@ -718,8 +718,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5321">5321</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$doubled ? :</td></tr>
 <tr><td class="h"><a id="L5333">5333</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard12&#39;} = &#39;autodie::Scope::Guard=CODE(0x55ef732f2cd0)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55ef732f2c70)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard12&#39;} = &#39;autodie::Scope::Guard=CODE(0x55c7dd6ba1c8)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55c7dd6ba168)&#39;;
 }
 &#11;open $fh, &quot;&lt;&quot;, $file
 }</td></tr>
@@ -746,8 +746,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5448">5448</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $lc_bare eq $me</td></tr>
 <tr><td class="h"><a id="L5463">5463</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard13&#39;} = &#39;autodie::Scope::Guard=CODE(0x55ef73313260)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55ef73313200)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard13&#39;} = &#39;autodie::Scope::Guard=CODE(0x55c7dd6da7c0)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55c7dd6cba78)&#39;;
 }
 &#11;open $fh, &quot;&lt;&quot;, $file
 }</td></tr>
@@ -757,8 +757,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5474">5474</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">substr($bdb{$k} // &#39;&#39;, 0, 4) eq &quot;\000ABR&quot; ? :</td></tr>
 <tr><td class="h"><a id="L5488">5488</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard14&#39;} = &#39;autodie::Scope::Guard=CODE(0x55ef73313770)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55ef73313710)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard14&#39;} = &#39;autodie::Scope::Guard=CODE(0x55c7dd6dacd0)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x55c7dd6dac70)&#39;;
 }
 &#11;open $fh, &quot;&lt;&quot;, $file
 }</td></tr>
