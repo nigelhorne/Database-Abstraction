@@ -1,6 +1,6 @@
 Revision history for Database-Abstraction
 
-0.59	Fri Dec 18 04:42:52 PM EST 2026
+0.59	Fri Dec 18 09:26:04 PM EST 2026
 	[ Enhancements ]
 	- New AmberDB backend (simple mode).  A Berkeley DB Hash .db file whose
 	  values start with the AmberDB record magic is recognised before the
