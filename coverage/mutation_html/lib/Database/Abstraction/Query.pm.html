@@ -474,8 +474,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  133:     Database::Abstraction::Query
 </span><span class="">  134: 
 </span><span class="">  135: =cut
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  136: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  137: sub new
+</span><span class="">  136: 
+</span><span class="">  137: sub new
 </span><span class="">  138: {
 </span><span class="">  139: 	my ($class, %args) = @_;
 </span><span class="">  140: 
@@ -485,8 +485,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  144: 	croak(&#39;Database::Abstraction::Query: _db must be a Database::Abstraction object&#39;)
 </span><span class="">  145: 		unless blessed($db) &amp;&amp; $db-&gt;isa(&#39;Database::Abstraction&#39;);
 </span><span class="">  146: 
-</span><span class="">  147: 	return bless {
-</span><span class="">  148: 		_db       =&gt; $db,
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  147: 	return bless {
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  148: 		_db       =&gt; $db,
 </span><span class="">  149: 		_select   =&gt; &#39;*&#39;,
 </span><span class="">  150: 		_where    =&gt; {},
 </span><span class="">  151: 		_joins    =&gt; [],
@@ -502,8 +502,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  161: =head2 select
 </span><span class="">  162: 
 </span><span class="">  163:     $q-&gt;select(&#39;name, score&#39;);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  164:     $q-&gt;select(&#39;COUNT(*) AS n, status&#39;);
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  165: 
+</span><span class="">  164:     $q-&gt;select(&#39;COUNT(*) AS n, status&#39;);
+</span><span class="">  165: 
 </span><span class="">  166: Set the column expression for the C&lt;SELECT&gt; clause.  Default is C&lt;*&gt; (all
 </span><span class="">  167: columns).  Returns C&lt;$self&gt;.
 </span><span class="">  168: 
@@ -524,15 +524,15 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  183: {
 </span><span class="">  184: 	my ($self, $cols) = @_;
 </span><span class="">  185: 	$self-&gt;{&#39;_select&#39;} = defined($cols) ? $cols : &#39;*&#39;;
-</span><span class="">  186: 	return $self;
-</span><span class="">  187: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  186: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  187: }
 </span><span class="">  188: 
 </span><span class="">  189: =head2 where
 </span><span class="">  190: 
 </span><span class="">  191:     $q-&gt;where(status =&gt; &#39;active&#39;);
 </span><span class="">  192:     $q-&gt;where(score  =&gt; { &#39;&gt;&#39;  =&gt; 8     });
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  193:     $q-&gt;where(name   =&gt; { -in  =&gt; [...] });
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  194:     $q-&gt;where(-or    =&gt; [ {...}, {...}     ]);
+</span><span class="">  193:     $q-&gt;where(name   =&gt; { -in  =&gt; [...] });
+</span><span class="">  194:     $q-&gt;where(-or    =&gt; [ {...}, {...}     ]);
 </span><span class="">  195: 
 </span><span class="">  196: Add one or more criteria to the query.  Multiple calls are merged with
 </span><span class="">  197: AND semantics.  Accepts a flat list of key/value pairs or a single hashref.
@@ -564,9 +564,9 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  223: 	for my $k (keys %criteria) {
 </span><span class="">  224: 		$self-&gt;{&#39;_where&#39;}{$k} = $criteria{$k};
 </span><span class="">  225: 	}
-</span><span class="">  226: 	return $self;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  227: }
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  228: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  226: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  227: }
+</span><span class="">  228: 
 </span><span class="">  229: =head2 join
 </span><span class="">  230: 
 </span><span class="">  231:     $q-&gt;join({ table =&gt; &#39;dept&#39;, on =&gt; &#39;e.dept_id = dept.id&#39;, type =&gt; &#39;LEFT&#39; });
@@ -585,15 +585,15 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  244: 
 </span><span class="">  245: =item * C&lt;on&gt; - the join condition, verbatim SQL (required)
 </span><span class="">  246: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  247: =item * C&lt;type&gt; - join type: C&lt;INNER&gt; (default), C&lt;LEFT&gt;, C&lt;RIGHT&gt;, C&lt;FULL&gt;, C&lt;CROSS&gt;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  248: 
+</span><span class="">  247: =item * C&lt;type&gt; - join type: C&lt;INNER&gt; (default), C&lt;LEFT&gt;, C&lt;RIGHT&gt;, C&lt;FULL&gt;, C&lt;CROSS&gt;
+</span><span class="">  248: 
 </span><span class="">  249: =back
 </span><span class="">  250: 
 </span><span class="">  251: Multiple calls accumulate joins.  Returns C&lt;$self&gt;.
 </span><span class="">  252: 
 </span><span class="">  253: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  254: =head3 API SPECIFICATION
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  255: 
+</span><span class="">  254: =head3 API SPECIFICATION
+</span><span class="">  255: 
 </span><span class="">  256: =head4 Arguments
 </span><span class="">  257: 
 </span><span class="">  258:     HashRef | ArrayRef[HashRef]   # table, on, type
@@ -609,11 +609,11 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  268: 	my ($self, $spec) = @_;
 </span><span class="">  269: 	my @specs = ref($spec) eq &#39;ARRAY&#39; ? @{$spec} : ($spec);
 </span><span class="">  270: 	push @{$self-&gt;{&#39;_joins&#39;}}, @specs;
-</span><span class="">  271: 	return $self;
-</span><span class="">  272: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  271: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  272: }
 </span><span class="">  273: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  274: =head2 order_by
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  275: 
+</span><span class="">  274: =head2 order_by
+</span><span class="">  275: 
 </span><span class="">  276:     $q-&gt;order_by(&#39;name DESC&#39;);
 </span><span class="">  277:     $q-&gt;order_by(&#39;score DESC, name ASC&#39;);
 </span><span class="">  278: 
@@ -630,8 +630,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  289: =head4 Returns
 </span><span class="">  290: 
 </span><span class="">  291:     $self
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  292: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  293: =cut
+</span><span class="">  292: 
+</span><span class="">  293: =cut
 </span><span class="">  294: 
 </span><span class="">  295: sub order_by
 </span><span class="">  296: {
@@ -640,15 +640,15 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  299: 	# interpolated verbatim into ORDER BY $col (see _build_sql).  The check
 </span><span class="">  300: 	# is deliberately permissive so it does not break legitimate multi-column
 </span><span class="">  301: 	# expressions (&quot;score DESC, name ASC&quot;) or SQL functions (&quot;ABS(score) DESC&quot;).
-</span><span class="">  302: 	if(defined $col) {
-</span><span class="">  303: 		# Block the three primary SQL injection vectors that can appear inside
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  302: 	if(defined $col) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  303: 		# Block the three primary SQL injection vectors that can appear inside
 </span><span class="">  304: 		# an ORDER BY expression.  Use m{} to avoid escaping &#39;/&#39; and &#39;\*&#39;.
 </span><span class="">  305: 		croak(&quot;order_by: unsafe ORDER BY expression &#39;$col&#39;&quot;)
 </span><span class="">  306: 			if $col =~ m{; | -- | /\*}x;
 </span><span class="">  307: 	}
 </span><span class="">  308: 	$self-&gt;{&#39;_order_by&#39;} = $col;
-</span><span class="">  309: 	return $self;
-</span><span class="">  310: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  309: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  310: }
 </span><span class="">  311: 
 </span><span class="">  312: =head2 limit
 </span><span class="">  313: 
@@ -658,10 +658,10 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  317: 
 </span><span class="">  318: 
 </span><span class="">  319: =head3 API SPECIFICATION
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  320: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  321: =head4 Arguments
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  322: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  323:     $n =&gt; Int   # non-negative
+</span><span class="">  320: 
+</span><span class="">  321: =head4 Arguments
+</span><span class="">  322: 
+</span><span class="">  323:     $n =&gt; Int   # non-negative
 </span><span class="">  324: 
 </span><span class="">  325: =head4 Returns
 </span><span class="">  326: 
@@ -678,8 +678,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  337: 	croak(&quot;limit: value must be a non-negative integer&quot;)
 </span><span class="">  338: 		if !defined($n) || $n !~ /\A\d+\z/;
 </span><span class="">  339: 	$self-&gt;{&#39;_limit&#39;} = int($n);
-</span><span class="">  340: 	return $self;
-</span><span class="">  341: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  340: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  341: }
 </span><span class="">  342: 
 </span><span class="">  343: =head2 offset
 </span><span class="">  344: 
@@ -703,12 +703,12 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  362: sub offset
 </span><span class="">  363: {
 </span><span class="">  364: 	my ($self, $n) = @_;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  365: 	# Same guard as limit(): OFFSET is interpolated directly into SQL.
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  366: 	croak(&quot;offset: value must be a non-negative integer&quot;)
+</span><span class="">  365: 	# Same guard as limit(): OFFSET is interpolated directly into SQL.
+</span><span class="">  366: 	croak(&quot;offset: value must be a non-negative integer&quot;)
 </span><span class="">  367: 		if !defined($n) || $n !~ /\A\d+\z/;
 </span><span class="">  368: 	$self-&gt;{&#39;_offset&#39;} = int($n);
-</span><span class="">  369: 	return $self;
-</span><span class="">  370: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  369: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  370: }
 </span><span class="">  371: 
 </span><span class="">  372: =head2 group_by
 </span><span class="">  373: 
@@ -735,14 +735,14 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  394: sub group_by
 </span><span class="">  395: {
 </span><span class="">  396: 	my $self = shift;
-</span><span class="">  397: 	my @cols = (@_ == 1 &amp;&amp; ref($_[0]) eq &#39;ARRAY&#39;) ? @{$_[0]} : @_;
-</span><span class="">  398: 	$self-&gt;{&#39;_group_by&#39;} = \@cols;
-</span><span class="">  399: 	return $self;
-</span><span class="">  400: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  397: 	my @cols = (@_ == 1 &amp;&amp; ref($_[0]) eq &#39;ARRAY&#39;) ? @{$_[0]} : @_;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  398: 	$self-&gt;{&#39;_group_by&#39;} = \@cols;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  399: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  400: }
 </span><span class="">  401: 
 </span><span class="">  402: =head2 measure
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  403: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  404:     $q-&gt;measure(&#39;amount&#39;, &#39;sum&#39;, &#39;revenue&#39;);
+</span><span class="">  403: 
+</span><span class="">  404:     $q-&gt;measure(&#39;amount&#39;, &#39;sum&#39;, &#39;revenue&#39;);
 </span><span class="">  405:     $q-&gt;measure(undef, &#39;count&#39;, &#39;orders&#39;);       # COUNT(*)
 </span><span class="">  406:     $q-&gt;measure({ col =&gt; &#39;c&#39;, fn =&gt; &#39;avg&#39;, as =&gt; &#39;mean&#39; });
 </span><span class="">  407: 
@@ -751,8 +751,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  410: (C&lt;col&gt;, C&lt;fn&gt;, C&lt;as&gt;) or a single hashref with those keys.
 </span><span class="">  411: 
 </span><span class="">  412: C&lt;fn&gt; must be one of C&lt;sum&gt;, C&lt;avg&gt;, C&lt;min&gt;, C&lt;max&gt;, C&lt;count&gt;,
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  413: C&lt;count_distinct&gt;.  C&lt;col&gt; is optional only for C&lt;count&gt; (COUNT(*)).
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  414: 
+</span><span class="">  413: C&lt;count_distinct&gt;.  C&lt;col&gt; is optional only for C&lt;count&gt; (COUNT(*)).
+</span><span class="">  414: 
 </span><span class="">  415: Returns C&lt;$self&gt;.
 </span><span class="">  416: 
 </span><span class="">  417: =head3 API SPECIFICATION
@@ -780,8 +780,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  439: 		? $col_or_spec
 </span><span class="">  440: 		: { col =&gt; $col_or_spec, fn =&gt; $fn, as =&gt; $as };
 </span><span class="">  441: 	push @{$self-&gt;{&#39;_measures&#39;}}, $spec;
-</span><span class="">  442: 	return $self;
-</span><span class="">  443: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  442: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  443: }
 </span><span class="">  444: 
 </span><span class="">  445: =head2 having
 </span><span class="">  446: 
@@ -792,8 +792,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  451: semantics, exactly like C&lt;where()&gt;.  Keys must be C&lt;by&gt; column names or
 </span><span class="">  452: measure aliases (validated by C&lt;aggregate()&gt;).
 </span><span class="">  453: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  454: Returns C&lt;$self&gt;.
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  455: 
+</span><span class="">  454: Returns C&lt;$self&gt;.
+</span><span class="">  455: 
 </span><span class="">  456: =head3 API SPECIFICATION
 </span><span class="">  457: 
 </span><span class="">  458: =head4 Arguments
@@ -802,8 +802,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  461:                 # a measure alias, and each value is a scalar or an
 </span><span class="">  462:                 # operator hashref (same syntax as selectall_arrayref)
 </span><span class="">  463: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  464: =head4 Returns
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  465: 
+</span><span class="">  464: =head4 Returns
+</span><span class="">  465: 
 </span><span class="">  466:     $self   (the same Query object, for chaining)
 </span><span class="">  467: 
 </span><span class="">  468: Multiple calls to C&lt;having()&gt; are merged with AND semantics, exactly
@@ -812,14 +812,14 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  471: =cut
 </span><span class="">  472: 
 </span><span class="">  473: sub having
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  474: {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">475 → 477 → 480</span></span>  475: 	my $self = shift;
+</span><span class="">  474: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">475 → 477 → 480</span></span>  475: 	my $self = shift;
 </span><span class="">  476: 	my %criteria = ref($_[0]) eq &#39;HASH&#39; ? %{$_[0]} : @_;
 </span><span class="">  477: 	for my $k (keys %criteria) {
 </span><span class="">  478: 		$self-&gt;{&#39;_having&#39;}{$k} = $criteria{$k};
 </span><span class="">  479: 	}
-</span><span class="">  480: 	return $self;
-</span><span class="">  481: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  480: 	return $self;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  481: }
 </span><span class="">  482: 
 </span><span class="">  483: # Apply Perl-side sort, offset, and limit to an arrayref of rows in place.
 </span><span class="">  484: # Used by the BerkeleyDB execution paths in all() and first().
@@ -828,8 +828,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  487: {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">488 → 490 → 512</span></span>  488: 	my ($rows, $order_by, $offset, $limit) = @_;
 </span><span class="">  489: 
-</span><span class="">  490: 	if(defined $order_by) {
-</span><span class="">  491: 		# Use \z (true end-of-string) not $ (matches before a trailing newline).
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  490: 	if(defined $order_by) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  491: 		# Use \z (true end-of-string) not $ (matches before a trailing newline).
 </span><span class="">  492: 		# (ASC|DESC) is already a non-regex check after capture; $dir is either
 </span><span class="">  493: 		# &#39;ASC&#39;, &#39;DESC&#39;, or undef &acirc;&#128;&#148; hoist the direction decision out of the sort
 </span><span class="">  494: 		# comparator so it is not evaluated O(N log N) times for an N-row result.
@@ -858,39 +858,39 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  517: sub _build_sql
 </span><span class="">  518: {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">519 → 531 → 535</span></span>  519: 	my ($self, $count_only) = @_;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  520: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  521: 	my $db = $self-&gt;{&#39;_db&#39;};
+</span><span class="">  520: 
+</span><span class="">  521: 	my $db = $self-&gt;{&#39;_db&#39;};
 </span><span class="">  522: 
 </span><span class="">  523: 	# _open_table populates $db-&gt;{&#39;_table_name&#39;} as a side-effect, so call it
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  524: 	# first and then read the cache directly &acirc;&#128;&#148; avoids a second ref()+regex.
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  525: 	$db-&gt;_open_table({});
+</span><span class="">  524: 	# first and then read the cache directly &acirc;&#128;&#148; avoids a second ref()+regex.
+</span><span class="">  525: 	$db-&gt;_open_table({});
 </span><span class="">  526: 	my $table = $db-&gt;{&#39;_table_name&#39;};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  527: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  528: 	my $select = $count_only ? &#39;COUNT(*)&#39; : $self-&gt;{&#39;_select&#39;};
+</span><span class="">  527: 
+</span><span class="">  528: 	my $select = $count_only ? &#39;COUNT(*)&#39; : $self-&gt;{&#39;_select&#39;};
 </span><span class="">  529: 	my $query  = &quot;SELECT $select FROM $table&quot;;
 </span><span class="">  530: 
-</span><span class="">  531: 	if(@{$self-&gt;{&#39;_joins&#39;}}) {
-</span><span class="">  532: 		$query .= &#39; &#39; . $db-&gt;_build_joins($self-&gt;{&#39;_joins&#39;});
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  531: 	if(@{$self-&gt;{&#39;_joins&#39;}}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  532: 		$query .= &#39; &#39; . $db-&gt;_build_joins($self-&gt;{&#39;_joins&#39;});
 </span><span class="">  533: 	}
 </span><span class="">  534: 
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">535 → 541 → 551</span></span>  535: 	my $qwhere = $db-&gt;{&#39;base_criteria&#39;}
 </span><span class="">  536: 		? { %{$db-&gt;{&#39;base_criteria&#39;}}, %{$self-&gt;{&#39;_where&#39;}} }
 </span><span class="">  537: 		: $self-&gt;{&#39;_where&#39;};
 </span><span class="">  538: 	my ($where, $wargs) = $db-&gt;_build_where($qwhere);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  539: 	my @args = @{$wargs};
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  540: 
-</span><span class="">  541: 	if(@{$self-&gt;{&#39;_joins&#39;}}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  542: 		$query .= &quot; WHERE $where&quot; if $where;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  543: 	} elsif(($db-&gt;{&#39;type&#39;} eq &#39;CSV&#39;) &amp;&amp; !$db-&gt;{&#39;no_entry&#39;}) {
+</span><span class="">  539: 	my @args = @{$wargs};
+</span><span class="">  540: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  541: 	if(@{$self-&gt;{&#39;_joins&#39;}}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  542: 		$query .= &quot; WHERE $where&quot; if $where;
+</span><span class="">  543: 	} elsif(($db-&gt;{&#39;type&#39;} eq &#39;CSV&#39;) &amp;&amp; !$db-&gt;{&#39;no_entry&#39;}) {
 </span><span class="">  544: 		my $id = $db-&gt;{&#39;id&#39;};
 </span><span class="">  545: 		$query .= &quot; WHERE $id IS NOT NULL AND $id NOT LIKE &#39;#%&#39;&quot;;
 </span><span class="">  546: 		$query .= &quot; AND ($where)&quot; if $where;
 </span><span class="">  547: 	} else {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  548: 		$query .= &quot; WHERE $where&quot; if $where;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  549: 	}
+</span><span class="">  548: 		$query .= &quot; WHERE $where&quot; if $where;
+</span><span class="">  549: 	}
 </span><span class="">  550: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">551 → 551 → 557</span></span>  551: 	unless($count_only) {
-</span><span class="">  552: 		$query .= &quot; ORDER BY $self-&gt;{&#39;_order_by&#39;}&quot; if defined $self-&gt;{&#39;_order_by&#39;};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">551 → 551 → 557</span></span>  551: 	unless($count_only) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  552: 		$query .= &quot; ORDER BY $self-&gt;{&#39;_order_by&#39;}&quot; if defined $self-&gt;{&#39;_order_by&#39;};
 </span><span class="">  553: 		$query .= &quot; LIMIT $self-&gt;{&#39;_limit&#39;}&quot;       if defined $self-&gt;{&#39;_limit&#39;};
 </span><span class="">  554: 		$query .= &quot; OFFSET $self-&gt;{&#39;_offset&#39;}&quot;     if defined $self-&gt;{&#39;_offset&#39;};
 </span><span class="">  555: 	}
@@ -899,8 +899,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  558: }
 </span><span class="">  559: 
 </span><span class="">  560: =head2 all
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  561: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  562:     my $rows = $q-&gt;all();
+</span><span class="">  561: 
+</span><span class="">  562:     my $rows = $q-&gt;all();
 </span><span class="">  563: 
 </span><span class="">  564: B&lt;Terminal method.&gt;  Executes the assembled query and returns an array
 </span><span class="">  565: reference of hash references, one per matching row.  Returns an empty
@@ -935,38 +935,38 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  594: 	$db-&gt;_open_table({});
 </span><span class="">  595: 
 </span><span class="">  596: 	# Aggregate path: delegate to $db-&gt;aggregate when measures have been set.
-</span><span class="">  597: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
-</span><span class="">  598: 		my %ap = (%{$self-&gt;{&#39;_where&#39;}}, measures =&gt; $self-&gt;{&#39;_measures&#39;});
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  599: 		$ap{&#39;by&#39;}     = $self-&gt;{&#39;_group_by&#39;} if @{$self-&gt;{&#39;_group_by&#39;}};
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  600: 		$ap{&#39;having&#39;} = $self-&gt;{&#39;_having&#39;}   if %{$self-&gt;{&#39;_having&#39;}};
-</span><span class="">  601: 		if(@{$self-&gt;{&#39;_joins&#39;}}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  602: 			$ap{&#39;join&#39;} = $self-&gt;{&#39;_joins&#39;};
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  603: 		}
-</span><span class="">  604: 		if(defined $self-&gt;{&#39;_order_by&#39;}) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  605: 			# Parse &quot;col [ASC|DESC]&quot; from order_by into sort_by format.
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  606: 			# Multi-column order_by expressions are not supported for aggregates;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  597: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  598: 		my %ap = (%{$self-&gt;{&#39;_where&#39;}}, measures =&gt; $self-&gt;{&#39;_measures&#39;});
+</span><span class="">  599: 		$ap{&#39;by&#39;}     = $self-&gt;{&#39;_group_by&#39;} if @{$self-&gt;{&#39;_group_by&#39;}};
+</span><span class="">  600: 		$ap{&#39;having&#39;} = $self-&gt;{&#39;_having&#39;}   if %{$self-&gt;{&#39;_having&#39;}};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  601: 		if(@{$self-&gt;{&#39;_joins&#39;}}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  602: 			$ap{&#39;join&#39;} = $self-&gt;{&#39;_joins&#39;};
+</span><span class="">  603: 		}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  604: 		if(defined $self-&gt;{&#39;_order_by&#39;}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  605: 			# Parse &quot;col [ASC|DESC]&quot; from order_by into sort_by format.
+</span><span class="">  606: 			# Multi-column order_by expressions are not supported for aggregates;
 </span><span class="">  607: 			# only the first token is used.
 </span><span class="">  608: 			my ($col, $dir) = ($self-&gt;{&#39;_order_by&#39;} =~ /\A(\S+)(?:\s+(ASC|DESC))?\z/i);
 </span><span class="">  609: 			$ap{&#39;sort_by&#39;} = defined($col)
 </span><span class="">  610: 				? (defined($dir) ? [$col, uc($dir)] : $col)
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  611: 				: undef;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  612: 			delete $ap{&#39;sort_by&#39;} unless defined $ap{&#39;sort_by&#39;};
+</span><span class="">  611: 				: undef;
+</span><span class="">  612: 			delete $ap{&#39;sort_by&#39;} unless defined $ap{&#39;sort_by&#39;};
 </span><span class="">  613: 		}
 </span><span class="">  614: 		$ap{&#39;limit&#39;}  = $self-&gt;{&#39;_limit&#39;}  if defined $self-&gt;{&#39;_limit&#39;};
 </span><span class="">  615: 		$ap{&#39;offset&#39;} = $self-&gt;{&#39;_offset&#39;} if defined $self-&gt;{&#39;_offset&#39;};
-</span><span class="">  616: 		return $db-&gt;aggregate(%ap);
-</span><span class="">  617: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  616: 		return $db-&gt;aggregate(%ap);
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  617: 	}
 </span><span class="">  618: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">619 → 619 → 628</span></span>  619: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
-</span><span class="">  620: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">619 → 619 → 628</span></span>  619: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  620: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
 </span><span class="">  621: 		croak(ref($db), &quot;: query-&gt;all() with JOINs is not supported on $backend&quot;)
 </span><span class="">  622: 			if @{$self-&gt;{&#39;_joins&#39;}};
 </span><span class="">  623: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
 </span><span class="">  624: 		_apply_perl_sort_limit($rows, $self-&gt;{&#39;_order_by&#39;}, $self-&gt;{&#39;_offset&#39;}, $self-&gt;{&#39;_limit&#39;});
-</span><span class="">  625: 		return $rows;
-</span><span class="">  626: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  627: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">628 → 635 → 639</span></span>  628: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  625: 		return $rows;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  626: 	}
+</span><span class="">  627: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">628 → 635 → 639</span></span>  628: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
 </span><span class="">  629: 	$db-&gt;_debug(&quot;Query-&gt;all: $query&quot;);
 </span><span class="">  630: 
 </span><span class="">  631: 	my $sth = $db-&gt;{&#39;_dbh&#39;}{$table}-&gt;prepare_cached($query);
@@ -977,8 +977,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  636: 		$db-&gt;_recase($table, $row, scalar @{$self-&gt;{&#39;_joins&#39;}});
 </span><span class="">  637: 		push @rows, $row;
 </span><span class="">  638: 	}
-</span><span class="">  639: 	return \@rows;
-</span><span class="">  640: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  639: 	return \@rows;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  640: }
 </span><span class="">  641: 
 </span><span class="">  642: =head2 first
 </span><span class="">  643: 
@@ -1006,29 +1006,29 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  665: When C&lt;measure()&gt; has been called, returns the first aggregate group
 </span><span class="">  666: row (the same as C&lt;&lt; -&gt;all()-&gt;[0] &gt;&gt;).
 </span><span class="">  667: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  668: =cut
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  669: 
+</span><span class="">  668: =cut
+</span><span class="">  669: 
 </span><span class="">  670: sub first
 </span><span class="">  671: {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">672 → 677 → 683</span></span>  672: 	my $self = shift;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  673: 	my $db = $self-&gt;{&#39;_db&#39;};
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">672 → 677 → 683</span></span>  672: 	my $self = shift;
+</span><span class="">  673: 	my $db = $self-&gt;{&#39;_db&#39;};
 </span><span class="">  674: 
 </span><span class="">  675: 	$db-&gt;_open_table({});
 </span><span class="">  676: 
-</span><span class="">  677: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
-</span><span class="">  678: 		local $self-&gt;{&#39;_limit&#39;} = 1;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  677: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  678: 		local $self-&gt;{&#39;_limit&#39;} = 1;
 </span><span class="">  679: 		my $rows = $self-&gt;all();
-</span><span class="">  680: 		return ref($rows) eq &#39;ARRAY&#39; ? $rows-&gt;[0] : undef;
-</span><span class="">  681: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  680: 		return ref($rows) eq &#39;ARRAY&#39; ? $rows-&gt;[0] : undef;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  681: 	}
 </span><span class="">  682: 
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">683 → 683 → 695</span></span>  683: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  684: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  684: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
 </span><span class="">  685: 		croak(ref($db), &quot;: query-&gt;first() with JOINs is not supported on $backend&quot;)
 </span><span class="">  686: 			if @{$self-&gt;{&#39;_joins&#39;}};
 </span><span class="">  687: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
 </span><span class="">  688: 		_apply_perl_sort_limit($rows, $self-&gt;{&#39;_order_by&#39;}, $self-&gt;{&#39;_offset&#39;}, undef);
-</span><span class="">  689: 		return $rows-&gt;[0];
-</span><span class="">  690: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  689: 		return $rows-&gt;[0];
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  690: 	}
 </span><span class="">  691: 
 </span><span class="">  692: 	# local on a hash element (supported since Perl 5.8.1) is exception-safe:
 </span><span class="">  693: 	# even if _build_sql() croaks, _limit is automatically restored on unwind.
@@ -1044,8 +1044,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  703: 	my $row = $sth-&gt;fetchrow_hashref();
 </span><span class="">  704: 	$sth-&gt;finish();
 </span><span class="">  705: 	$db-&gt;_recase($table, $row, scalar @{$self-&gt;{&#39;_joins&#39;}});
-</span><span class="">  706: 	return $row;
-</span><span class="">  707: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  706: 	return $row;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  707: }
 </span><span class="">  708: 
 </span><span class="">  709: =head2 count
 </span><span class="">  710: 
@@ -1067,31 +1067,31 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  726: 
 </span><span class="">  727: The number of matching rows.  Returns C&lt;0&gt; when nothing matches --
 </span><span class="">  728: never C&lt;undef&gt;.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  729: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  730: B&lt;Restriction:&gt; croaks with
+</span><span class="">  729: 
+</span><span class="">  730: B&lt;Restriction:&gt; croaks with
 </span><span class="">  731: C&lt;&quot;count() is not available once measure() has been called&quot;&gt;
 </span><span class="">  732: if any C&lt;measure()&gt; call has been made on this query builder.  Use
 </span><span class="">  733: C&lt;all()&gt; and examine C&lt;scalar @{$rows}&gt; instead.
 </span><span class="">  734: 
 </span><span class="">  735: =cut
 </span><span class="">  736: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  737: sub count
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  738: {
+</span><span class="">  737: sub count
+</span><span class="">  738: {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">739 → 747 → 754</span></span>  739: 	my $self = shift;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  740: 	my $db   = $self-&gt;{&#39;_db&#39;};
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  741: 
+</span><span class="">  740: 	my $db   = $self-&gt;{&#39;_db&#39;};
+</span><span class="">  741: 
 </span><span class="">  742: 	$db-&gt;_open_table({});
 </span><span class="">  743: 
 </span><span class="">  744: 	croak(&#39;Database::Abstraction::Query: count() is not available once measure() has been called&#39;)
 </span><span class="">  745: 		if @{$self-&gt;{&#39;_measures&#39;}};
 </span><span class="">  746: 
-</span><span class="">  747: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
-</span><span class="">  748: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  747: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  748: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
 </span><span class="">  749: 		croak(ref($db), &quot;: query-&gt;count() with JOINs is not supported on $backend&quot;)
 </span><span class="">  750: 			if @{$self-&gt;{&#39;_joins&#39;}};
-</span><span class="">  751: 		return $db-&gt;count({%{$self-&gt;{&#39;_where&#39;}}});
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  752: 	}
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  753: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  751: 		return $db-&gt;count({%{$self-&gt;{&#39;_where&#39;}}});
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  752: 	}
+</span><span class="">  753: 
 </span><span class="">  754: 	my ($query, $args, $table) = $self-&gt;_build_sql(1);
 </span><span class="">  755: 	$db-&gt;_debug(&quot;Query-&gt;count: $query&quot;);
 </span><span class="">  756: 
@@ -1100,19 +1100,19 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  759: 
 </span><span class="">  760: 	my $row = $sth-&gt;fetchrow_arrayref();
 </span><span class="">  761: 	$sth-&gt;finish();
-</span><span class="">  762: 	return $row ? $row-&gt;[0] : 0;
-</span><span class="">  763: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  762: 	return $row ? $row-&gt;[0] : 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  763: }
 </span><span class="">  764: 
 </span><span class="">  765: =head2 each
 </span><span class="">  766: 
 </span><span class="">  767:     $q-&gt;each(\&amp;callback);
 </span><span class="">  768:     $q-&gt;each(sub { my $row = shift; print $row-&gt;{&#39;name&#39;}, &quot;\n&quot; });
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  769: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  770: B&lt;Terminal method.&gt;  Iterates over matching rows one at a time, calling
+</span><span class="">  769: 
+</span><span class="">  770: B&lt;Terminal method.&gt;  Iterates over matching rows one at a time, calling
 </span><span class="">  771: C&lt;\&amp;callback&gt; once per row with the row hashref as the sole argument.
 </span><span class="">  772: Uses constant memory on the SQL path (see L&lt;Database::Abstraction/each_row&gt;).
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  773: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  774: Applies any C&lt;where()&gt;, C&lt;join()&gt;, C&lt;order_by()&gt;, C&lt;limit()&gt;, and C&lt;offset()&gt;
+</span><span class="">  773: 
+</span><span class="">  774: Applies any C&lt;where()&gt;, C&lt;join()&gt;, C&lt;order_by()&gt;, C&lt;limit()&gt;, and C&lt;offset()&gt;
 </span><span class="">  775: set on the builder.
 </span><span class="">  776: 
 </span><span class="">  777: Returns the number of rows passed to C&lt;\&amp;callback&gt;.
@@ -1146,19 +1146,19 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  805: 	$db-&gt;_open_table({});
 </span><span class="">  806: 
 </span><span class="">  807: 	# Aggregate path: collect all rows then iterate.  Not constant-memory.
-</span><span class="">  808: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
-</span><span class="">  809: 		my $rows = $self-&gt;all();
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  808: 	if(@{$self-&gt;{&#39;_measures&#39;}}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  809: 		my $rows = $self-&gt;all();
 </span><span class="">  810: 		my $n = 0;
 </span><span class="">  811: 		for my $row (@{$rows}) {
 </span><span class="">  812: 			local $_;
 </span><span class="">  813: 			$callback-&gt;($row);
 </span><span class="">  814: 			$n++;
 </span><span class="">  815: 		}
-</span><span class="">  816: 		return $n;
-</span><span class="">  817: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  816: 		return $n;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  817: 	}
 </span><span class="">  818: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">819 → 819 → 834</span></span>  819: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
-</span><span class="">  820: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">819 → 819 → 834</span></span>  819: 	if($db-&gt;{&#39;berkeley&#39;} || ($db-&gt;{&#39;type&#39;} // &#39;&#39;) =~ /\A(?:Deep|XLSX|AmberDB)\z/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  820: 		my $backend = $db-&gt;{&#39;berkeley&#39;} ? &#39;BerkeleyDB&#39; : ($db-&gt;{&#39;type&#39;} // &#39;&#39;);
 </span><span class="">  821: 		croak(ref($db), &quot;: query-&gt;each() with JOINs is not supported on $backend&quot;)
 </span><span class="">  822: 			if @{$self-&gt;{&#39;_joins&#39;}};
 </span><span class="">  823: 		my $rows = $db-&gt;selectall_arrayref({%{$self-&gt;{&#39;_where&#39;}}});
@@ -1169,8 +1169,8 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  828: 			$callback-&gt;($row);
 </span><span class="">  829: 			$n++;
 </span><span class="">  830: 		}
-</span><span class="">  831: 		return $n;
-</span><span class="">  832: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  831: 		return $n;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  832: 	}
 </span><span class="">  833: 
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">834 → 849 → 853</span></span>  834: 	my ($query, $args, $table) = $self-&gt;_build_sql(0);
 </span><span class="">  835: 	$db-&gt;_debug(&quot;Query-&gt;each: $query&quot;);
@@ -1187,12 +1187,12 @@ Approximate LCSAJ segments: 123<br>
 </span><span class="">  846: 			$n++;
 </span><span class="">  847: 		}
 </span><span class="">  848: 	};
-</span><span class="">  849: 	if(my $err = $@) {
-</span><span class="">  850: 		$sth-&gt;finish();
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  849: 	if(my $err = $@) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  850: 		$sth-&gt;finish();
 </span><span class="">  851: 		die $err;
 </span><span class="">  852: 	}
-</span><span class="">  853: 	return $n;
-</span><span class="">  854: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  853: 	return $n;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  854: }
 </span><span class="">  855: 
 </span><span class="">  856: =head1 SEE ALSO
 </span><span class="">  857: 

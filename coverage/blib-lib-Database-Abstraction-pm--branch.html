@@ -20,7 +20,7 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">blib/lib/Database/Abstraction.pm</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">79.1%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">79.0%</td></tr>
 </table>
 <div><br/></div>
 <table>
@@ -506,7 +506,7 @@ https://pjcj.net
 <tr><td class="h"><a id="L4263">4263</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (defined $val)</td></tr>
 <tr><td class="h"><a id="L4264">4264</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">$numeric ? :</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (not defined $$acc{&#39;val&#39;}) { }</td></tr>
-<tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($numeric ? $val &gt; $$acc{&#39;val&#39;} : $val gt $$acc{&#39;val&#39;}) { }</td></tr>
+<tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">elsif ($numeric ? $val &gt; $$acc{&#39;val&#39;} : $val gt $$acc{&#39;val&#39;}) { }</td></tr>
 <tr><td class="h"><a id="L4271">4271</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $col) { }</td></tr>
 <tr><td class="h"><a id="L4272">4272</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if defined $val</td></tr>
 <tr><td class="h"><a id="L4277">4277</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if defined $val</td></tr>
@@ -709,8 +709,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5292">5292</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $dbh = $$self{&quot;_dbh&quot;}{$table})</td></tr>
 <tr><td class="h"><a id="L5311">5311</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard11&#39;} = &#39;autodie::Scope::Guard=CODE(0x5623a8871260)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x5623a85e09f0)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard11&#39;} = &#39;autodie::Scope::Guard=CODE(0x555894f6b898)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x555894cdaed0)&#39;;
 }
 &#11;open $fh, &quot;&lt;:raw&quot;, $file
 }</td></tr>
@@ -718,8 +718,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5321">5321</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$doubled ? :</td></tr>
 <tr><td class="h"><a id="L5333">5333</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard12&#39;} = &#39;autodie::Scope::Guard=CODE(0x5623a8871698)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x5623a8871638)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard12&#39;} = &#39;autodie::Scope::Guard=CODE(0x555894f6bcb8)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x555894f6bc58)&#39;;
 }
 &#11;open $fh, &quot;&lt;&quot;, $file
 }</td></tr>
@@ -746,8 +746,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5448">5448</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $lc_bare eq $me</td></tr>
 <tr><td class="h"><a id="L5463">5463</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard13&#39;} = &#39;autodie::Scope::Guard=CODE(0x5623a8891be0)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x5623a8882ee8)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard13&#39;} = &#39;autodie::Scope::Guard=CODE(0x555894f8bc30)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x555894f8bbd0)&#39;;
 }
 &#11;open $fh, &quot;&lt;&quot;, $file
 }</td></tr>
@@ -757,8 +757,8 @@ https://pjcj.net
 <tr><td class="h"><a id="L5474">5474</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">substr($bdb{$k} // &#39;&#39;, 0, 4) eq &quot;\000ABR&quot; ? :</td></tr>
 <tr><td class="h"><a id="L5488">5488</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN {
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard14&#39;} = &#39;autodie::Scope::Guard=CODE(0x5623a88920f0)&#39;;
-&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x5623a8892090)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;autodie::Scope::GuardStack/guard14&#39;} = &#39;autodie::Scope::Guard=CODE(0x555894f8c140)&#39;;
+&nbsp;&nbsp;&nbsp;&nbsp;$^H{&#39;no Fatal&#39;} = &#39;HASH(0x555894f8c0e0)&#39;;
 }
 &#11;open $fh, &quot;&lt;&quot;, $file
 }</td></tr>
