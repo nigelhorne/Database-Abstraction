@@ -1,6 +1,6 @@
 Revision history for Database-Abstraction
 
-0.60	Mon Dec 28 10:50:06 AM EST 2026
+0.60	Mon Dec 28 04:23:51 PM EST 2026
 	[ Bug Fixes ]
 	- t/amberdb.t and t/optional_deps.t (E2) failed with AmberDB 5.26.5 or
 	  older, which writes simple-mode tables to table/<name>.db and rejects
