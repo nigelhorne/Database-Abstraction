@@ -5561,6 +5561,10 @@ sub _unzip_member :Private {
 			$found = $use;
 			last;
 		}
+		# Older IO::Uncompress::Unzip (core Perl <= 5.30) does not skip the rest
+		# of an unread member on nextStream(), so its bytes would be read as the
+		# start of the next one.  Drain it first.
+		{ my $discard; 1 while $z->read($discard) > 0; }
 		$status = $z->nextStream();
 	}
 	$z->close();
