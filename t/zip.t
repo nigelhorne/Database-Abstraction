@@ -28,10 +28,10 @@ for my $ext (qw(csv.zip db.zip)) {
 		is($db->count(), 2, 'count');
 		is($db->fetchrow_hashref(entry => 'two')->{'name'}, 'Bob', 'fetchrow_hashref');
 		is(scalar(@{$db->selectall_arrayref()}), 2, 'selectall_arrayref');
-		ok(defined($db->{'_temp_fh'}), 'temp file held while open');
-		my $tmp = $db->{'_temp_fh'}->filename();
+		my $tmp = $db->{'_zip_tmpdir'}->dirname();
+		ok(-d $tmp, 'temp dir held while open');
 		undef $db;
-		ok(!-e $tmp, 'temp file removed on DESTROY');
+		ok(!-d $tmp, 'temp dir removed on DESTROY');
 	};
 }
 
@@ -63,9 +63,9 @@ subtest 'xlsx.zip' => sub {
 	is($db->count(), 2, 'count');
 	is($db->fetchrow_hashref(entry => 'two')->{'name'}, 'Bob', 'fetchrow_hashref');
 	is($db->{'type'}, 'XLSX', 'type');
-	my $tmp = $db->{'_temp_fh'}->filename();
+	my $tmp = $db->{'_zip_tmpdir'}->dirname();
 	undef $db;
-	ok(!-e $tmp, 'temp file removed on DESTROY');
+	ok(!-d $tmp, 'temp dir removed on DESTROY');
 
 	my $nodir = tempdir(CLEANUP => 1);
 	IO::Compress::Zip::zip(\'x' => File::Spec->catfile($nodir, 'zipped.xlsx.zip'), Name => 'a.txt');
@@ -98,6 +98,70 @@ subtest 'plain .zip, any stem' => sub {
 	my $dir3 = tempdir(CLEANUP => 1);
 	IO::Compress::Zip::zip(\'x' => File::Spec->catfile($dir3, 'zipped.zip'), Name => 'a.txt');
 	dies_ok { Database::zipped->new(directory => $dir3)->count() } 'no usable member croaks';
+};
+
+subtest 'max_zip_size' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+	IO::Compress::Zip::zip(\$csv => File::Spec->catfile($dir, 'zipped.csv.zip'), Name => 'a.csv');
+
+	my $db = Database::zipped->new(directory => $dir, sep_char => ',', max_zip_size => 10);
+	throws_ok { $db->count() } qr/expands to more than 10 bytes/, 'member over the limit croaks';
+
+	$db = Database::zipped->new(directory => $dir, sep_char => ',', max_zip_size => length($csv));
+	is($db->count(), 2, 'member exactly at the limit is read');
+
+	$db = Database::zipped->new(directory => $dir, sep_char => ',', max_zip_size => 'lots');
+	throws_ok { $db->count() } qr/max_zip_size must be a non-negative integer/, 'invalid limit croaks';
+};
+
+subtest 'an un-zipped file wins over a zip' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+	IO::Compress::Zip::zip(\$csv => File::Spec->catfile($dir, 'zipped.zip'), Name => 'a.csv');
+	open(my $fh, '>', File::Spec->catfile($dir, 'zipped.csv'));
+	print $fh "entry,name\nonly,One\n";
+	close $fh;
+	my $db = Database::zipped->new(directory => $dir, sep_char => ',');
+	is($db->count(), 1, 'zipped.csv read, zipped.zip ignored');
+	ok(!defined($db->{'_zip_tmpdir'}), 'nothing extracted');
+};
+
+subtest 'archives made by the zip command' => sub {
+	my ($zip) = grep { -x $_ } map { File::Spec->catfile($_, 'zip') } File::Spec->path();
+	plan skip_all => 'zip command not available' unless $zip;
+
+	my $work = tempdir(CLEANUP => 1);
+	my $data = File::Spec->catfile($work, 'data.csv');
+	open(my $fh, '>', $data);
+	print $fh $csv;
+	close $fh;
+
+	my %cases = (
+		'plain' => [$zip, '-q', '-j'],
+		'zip64' => [$zip, '-q', '-j', '-fz'],
+	);
+	for my $case (sort keys %cases) {
+		my $dir = tempdir(CLEANUP => 1);
+		my $out = File::Spec->catfile($dir, 'zipped.zip');
+		system(@{$cases{$case}}, $out, $data) == 0 or BAIL_OUT("zip failed for $case");
+		my $db = Database::zipped->new(directory => $dir, sep_char => ',');
+		is($db->count(), 2, "$case archive");
+	}
+
+	# Streamed archive: sizes follow the data (data descriptor), as from "zip - file"
+	my $dir = tempdir(CLEANUP => 1);
+	my $out = File::Spec->catfile($dir, 'zipped.zip');
+	system("cd '$work' && '$zip' -q - data.csv > '$out'") == 0 or BAIL_OUT('streamed zip failed');
+	my $db = Database::zipped->new(directory => $dir, sep_char => ',');
+	is($db->count(), 2, 'streamed archive (data descriptor)');
+
+	# A directory entry before the member must not be taken as the data
+	my $dir2 = tempdir(CLEANUP => 1);
+	mkdir(File::Spec->catdir($work, 'sub'));
+	rename($data, File::Spec->catfile($work, 'sub', 'data.csv'));
+	my $out2 = File::Spec->catfile($dir2, 'zipped.csv.zip');
+	system("cd '$work' && '$zip' -q -r '$out2' sub") == 0 or BAIL_OUT('zip -r failed');
+	$db = Database::zipped->new(directory => $dir2, sep_char => ',');
+	is($db->count(), 2, 'directory entry skipped in .csv.zip');
 };
 
 subtest 'corrupt zip croaks' => sub {

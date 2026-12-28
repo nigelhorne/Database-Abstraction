@@ -75,7 +75,7 @@ on 'test' => sub {
 	requires 'Test::Memory::Cycle';
 	requires 'Test::Mockingbird', '0.14';
 	requires 'Test::Most';
-	requires 'Test::Needs';
+	requires 'Test::Needs', '0.002010';   # { Module => version } form
 	requires 'Test::NoWarnings';
 	requires 'Test::Permissions';
 	requires 'Test::Returns', '0.05';
