@@ -352,7 +352,15 @@ Tab-separated file, ending C<.tsv>.
 =item 6. C<CSV>
 
 Comma (or custom) separated file, ending C<.csv> or C<.db>; can be
-gzipped (C<.csv.gz> or C<.db.gz>).
+gzipped (C<.csv.gz> or C<.db.gz>) or zipped (C<.csv.zip> or C<.db.zip>;
+the first member of the archive is read, using the core module
+L<IO::Uncompress::Unzip>).  A zip holding a workbook, C<.xlsx.zip>, is
+handled by the C<XLSX> backend below.  Any other zip, C<< <name>.zip >> or
+one named with C<< filename => 'anything.zip' >>, is searched for its first
+member ending C<.xlsx>, C<.xls>, C<.csv>, C<.psv>, C<.tsv>, C<.xml>, C<.json>,
+C<.sql>, C<.sqlite>, C<.sqlite3>, C<.dbm>, C<.deep> or C<.db>, which is
+extracted to a private temporary directory and opened as if it had been
+there all along.
 B<Note:> the default separator is C<!> not C<,> for historical
 reasons - pass C<< sep_char => ',' >> for standard CSVs.
 Requires L<Text::xSV::Slurp> for the slurp fast-path (loaded lazily).
@@ -1439,7 +1447,7 @@ sub _open :Protected
 			my $tmpdir_obj = File::Temp->newdir(CLEANUP => 1);
 			$self->{'_remote_tmpdir'} = $tmpdir_obj;	# auto-cleans on DESTROY
 			my $tmpdir = $tmpdir_obj->dirname();
-			my @probe_exts = qw(sql sqlite sqlite3 dbm deep db csv.gz db.gz psv tsv xls xlsx csv xml json);
+			my @probe_exts = qw(sql sqlite sqlite3 dbm deep db csv.gz db.gz csv.zip db.zip psv tsv xls xlsx xlsx.zip csv xml json);
 
 			if(my $filename = $self->{'filename'} || $defaults{'filename'}) {
 				# Explicit filename given — one SSH fetch, no extension probing needed.
@@ -1510,6 +1518,57 @@ sub _open :Protected
 		Carp::croak(ref($self), ': no directory specified') unless $raw_dir;
 		$dir = Cwd::abs_path($raw_dir);
 	}
+	# A plain .zip (explicit filename ending .zip, or <dbname>.zip): extract the
+	# first member with a recognised extension into a private temp directory,
+	# named <dbname>.<ext>, and let the normal probe below run on that directory.
+	my $zip_extracted;
+	{
+		my $zip_src;
+		my $fn = $self->{'filename'} || $defaults{'filename'};
+		if(defined($fn) && $fn =~ /\.zip\z/i) {
+			Carp::croak(ref($self), ": unsafe filename '$fn'")
+				unless $fn =~ /\A[a-zA-Z0-9_.-]+\z/ && $fn !~ /\.\./;
+			my $c = File::Spec->catfile($dir, $fn);
+			$zip_src = $c if -r $c;
+		} elsif(!defined($fn)) {
+			my $c = File::Spec->catfile($dir, "$dbname.zip");
+			$zip_src = $c if -r $c;
+		}
+		if($zip_src) {
+			require IO::Uncompress::Unzip;
+
+			my %wanted = map { $_ => 1 } qw(xlsx xls csv psv tsv xml json sql sqlite sqlite3 dbm deep db);
+			my $z = IO::Uncompress::Unzip->new($zip_src, Transparent => 0, MultiStream => 0)
+				or Carp::croak(ref($self), ": cannot read $zip_src: $IO::Uncompress::Unzip::UnzipError");
+			my $tmpdir = File::Temp->newdir(CLEANUP => 1);
+			my ($status, $max) = (1, 1_073_741_824);	# 1 GiB decompression cap
+			while($status > 0) {
+				my $name = $z->getHeaderInfo()->{'Name'} // '';
+				my ($ext) = $name =~ /\.([A-Za-z0-9]+)\z/;
+				if(defined($ext) && $wanted{lc $ext}) {
+					$ext = lc $ext;
+					my $out = File::Spec->catfile($tmpdir->dirname(), "$dbname.$ext");
+					open(my $fh, '>:raw', $out);
+					my ($buf, $total) = ('', 0);
+					while((my $n = $z->read($buf)) > 0) {
+						$total += $n;
+						Carp::croak(ref($self), ": $zip_src expands to more than 1GiB") if $total > $max;
+						print $fh $buf;
+					}
+					close($fh);
+					$zip_extracted = $ext;
+					last;
+				}
+				$status = $z->nextStream();
+			}
+			$z->close();
+			Carp::croak(ref($self), ": no usable data file in $zip_src") unless $zip_extracted;
+			$self->{'_zip_tmpdir'} = $tmpdir;	# removed on DESTROY
+			$dir = $tmpdir->dirname();
+			$self->_debug("extracted $zip_extracted member of $zip_src to $dir");
+		}
+	}
+
 	# Probe for SQLite files (.sql, .sqlite, .sqlite3)
 	my $slurp_file;
 	for my $ext (qw(sql sqlite sqlite3)) {
@@ -1648,7 +1707,32 @@ sub _open :Protected
 			$gz_file = $candidate;
 			last;
 		}
-		if($gz_file) {
+		my $zip_file;
+		if(!$gz_file) {
+			for my $ext (qw(csv.zip db.zip)) {
+				my $candidate = File::Spec->catfile($dir, "$dbname.$ext");
+				next unless -r $candidate;
+				close($fin) if(defined($fin));
+				$zip_file = $candidate;
+				last;
+			}
+		}
+		if($zip_file) {
+			require IO::Uncompress::Unzip;
+
+			my $z = IO::Uncompress::Unzip->new($zip_file, Transparent => 0)
+				or Carp::croak(ref($self), ": cannot read $zip_file: $IO::Uncompress::Unzip::UnzipError");
+			$fin = File::Temp->new(SUFFIX => '.csv', UNLINK => 1, CLEANUP => 1);
+			binmode($fin);
+			my $buf;
+			while((my $n = $z->read($buf)) > 0) {
+				print $fin $buf;
+			}
+			$z->close();
+			$fin->flush();
+			$slurp_file = $fin->filename();
+			$self->{'_temp_fh'} = $fin;	# Keep object alive; auto-unlinks at DESTROY
+		} elsif($gz_file) {
 			require Gzip::Faster;
 
 			close($fin);
@@ -1683,7 +1767,7 @@ sub _open :Protected
 				}
 			}
 		}
-		if(my $filename = $self->{'filename'} || $defaults{'filename'}) {
+		if(!$zip_extracted && (my $filename = $self->{'filename'} || $defaults{'filename'})) {
 			Carp::croak(ref($self), ": unsafe filename '$filename'")
 				unless $filename =~ /\A[a-zA-Z0-9_.-]+\z/ && $filename !~ /\.\./;
 			$self->_debug("Looking for $filename in $dir");
@@ -1805,6 +1889,33 @@ sub _open :Protected
 				$slurp_file = $xls_file;
 			} else {
 			my $xlsx_file = File::Spec->catfile($dir, "$dbname.xlsx");
+			my $xlsx_zip = File::Spec->catfile($dir, "$dbname.xlsx.zip");
+			if(!-r $xlsx_file && -r $xlsx_zip) {
+				# A zip archive holding an .xlsx workbook: extract the first
+				# member named *.xlsx (else the first member) to a temp file.
+				require IO::Uncompress::Unzip;
+
+				my $z = IO::Uncompress::Unzip->new($xlsx_zip, Transparent => 0, MultiStream => 0)
+					or Carp::croak(ref($self), ": cannot read $xlsx_zip: $IO::Uncompress::Unzip::UnzipError");
+				my $fh = File::Temp->new(SUFFIX => '.xlsx', UNLINK => 1, CLEANUP => 1);
+				binmode($fh);
+				my ($found, $status);
+				do {
+					my $name = $z->getHeaderInfo()->{'Name'} // '';
+					if($name =~ /\.xlsx\z/i) {
+						my $buf;
+						while((my $n = $z->read($buf)) > 0) {
+							print $fh $buf;
+						}
+						$found = 1;
+					}
+				} while(!$found && ($status = $z->nextStream()) > 0);
+				$z->close();
+				Carp::croak(ref($self), ": no .xlsx member in $xlsx_zip") unless $found;
+				$fh->flush();
+				$xlsx_file = $fh->filename();
+				$self->{'_temp_fh'} = $fh;	# auto-unlinks at DESTROY
+			}
 			if(-r $xlsx_file) {
 				# Modern OOXML format via Spreadsheet::ParseXLSX — slurped into
 				# an in-memory hash (keyed) or array (no_entry).  No DBI handle.
@@ -4644,6 +4755,7 @@ sub DESTROY
 		unlink($temp_path) if defined($temp_path) && -f $temp_path;
 	}
 	delete $self->{'_remote_tmpdir'};
+	delete $self->{'_zip_tmpdir'};
 
 	# Disconnect Redis
 	if(my $redis = delete $self->{'_redis'}) {
