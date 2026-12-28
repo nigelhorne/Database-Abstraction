@@ -1310,7 +1310,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class="">  927:     column_names   =&gt; ArrayRef[Str]   # optional
 </span><span class="">  928:     cache, logger, config_file        # optional
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  929: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one). Mutation survived. Add targeted tests to validate this branch.">  930: =head4 Returns
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="survived-3 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch. Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  930: =head4 Returns
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 4, Killed: 0, Survived: 4)</summary>
@@ -1532,7 +1532,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1119: =head2	select
 </span><span class=""> 1120: 
 </span><span class=""> 1121: Select a Redis database by number (0-15).  Clears the in-memory data cache so
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 1122: the next query re-slurps from the newly selected database.  Returns C&lt;$self&gt;
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 1122: the next query re-slurps from the newly selected database.  Returns C&lt;$self&gt;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -1667,7 +1667,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class=""> 1227: 		# Every object opening this DSN shares one connection, so a caller
 </span><span class=""> 1228: 		# with one object per table dials once.  The PRAGMAs run on the
 </span><span class=""> 1229: 		# connection that is made, not on every object that reuses it.
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 1230: 		my $key = join &quot;\0&quot;, &#39;dsn&#39;, $dsn,
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 1230: 		my $key = join &quot;\0&quot;, &#39;dsn&#39;, $dsn,
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -1949,7 +1949,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1408: 				unless @rows;
 </span><span class=""> 1409: 
 </span><span class=""> 1410: 			my @headers = map { defined($_) ? &quot;$_&quot; : &#39;&#39; } @{$rows[0]};
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 1411: 			my $id = $self-&gt;{&#39;id&#39;};
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 1411: 			my $id = $self-&gt;{&#39;id&#39;};
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -2045,7 +2045,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class=""> 1471: 			if(my $filename = $self-&gt;{&#39;filename&#39;} || $defaults{&#39;filename&#39;}) {
 </span><span class=""> 1472: 				# Explicit filename given &acirc;&#128;&#148; one SSH fetch, no extension probing needed.
 </span><span class=""> 1473: 				# Validate the same way _open() will when it processes the filename later.
-</span><span class="survived-2 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch. Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one)."> 1474: 				Carp::croak(ref($self), &quot;: unsafe filename &#39;$filename&#39;&quot;)
+</span><span class="survived-2 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one). Mutation survived. Add targeted tests to validate this branch."> 1474: 				Carp::croak(ref($self), &quot;: unsafe filename &#39;$filename&#39;&quot;)
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -2589,7 +2589,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1954: 					} else {
 </span><span class=""> 1955: 						$dbh = DBI-&gt;connect(&#39;dbi:XMLSimple(RaiseError=&gt;1):&#39;);
 </span><span class=""> 1956: 						$dbh-&gt;{&#39;RaiseError&#39;} = 1;
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 1957: 						$self-&gt;_debug(&quot;read in $table from XML $slurp_file&quot;);
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 1957: 						$self-&gt;_debug(&quot;read in $table from XML $slurp_file&quot;);
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -2642,7 +2642,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 1968: 							open(my $jfh, &#39;&lt;&#39;, $json_file);
+<span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 1968: 							open(my $jfh, &#39;&lt;&#39;, $json_file);
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -3689,7 +3689,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 2768: 			}
 </span><span class=""> 2769: 		}
 </span><span class=""> 2770: 		if(defined($bl) || defined($bo)) {
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 2771: 			splice(@{$rows}, 0, int($bo)) if $bo;
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 2771: 			splice(@{$rows}, 0, int($bo)) if $bo;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -3793,7 +3793,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 <span class=""> 2815: 			if(defined $sort_col) {
 </span><span class=""> 2816: 				if($sort_dir eq &#39;DESC&#39;) {
 </span><span class=""> 2817: 					@rc = sort { ($b-&gt;{$sort_col} // &#39;&#39;) cmp ($a-&gt;{$sort_col} // &#39;&#39;) } @rc;
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 2818: 				} else {
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 2818: 				} else {
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -4292,7 +4292,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 					<ul>
 				<li><b>COND_INV_3203_5: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 3204: 	}
+<span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 3204: 	}
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -4981,7 +4981,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 				<li><b>COND_INV_3788_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
 <span class=""> 3789: =head4 Returns
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 3790: 
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 3790: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -5769,7 +5769,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 					<ul>
 				<li><b>COND_INV_4480_3: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 4481: B&lt;In list context&gt; the full column is returned (all rows), ordered by the
+<span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 4481: B&lt;In list context&gt; the full column is returned (all rows), ordered by the
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -5792,7 +5792,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 								</div>
 							</li></ul></details>
 <span class=""> 4482: column value.  B&lt;In scalar context&gt; only the first match is returned
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 4483: (C&lt;LIMIT 1&gt;).
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 4483: (C&lt;LIMIT 1&gt;).
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -6858,7 +6858,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </li></ul></details>
 <span class=""> 5346: 
 </span><span class=""> 5347: 	return $table;
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 5348: }
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 5348: }
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -6926,7 +6926,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class=""> 5392: # It looks for the magic number at both byte 0 and byte 12.
 </span><span class=""> 5393: sub _is_berkeley_db {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5394 → 5405 → 5417</span></span> 5394: 	my ($self, $file) = @_;
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 5395: 
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 5395: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -6954,7 +6954,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 5399: 	do { no autodie qw(open); open $fh, &#39;&lt;&#39;, $file } or return 0;
 </span><span class=""> 5400: 	binmode $fh;
 </span><span class=""> 5401: 
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 5402: 	my $is_db = $self-&gt;_has_bdb_magic($fh);
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 5402: 	my $is_db = $self-&gt;_has_bdb_magic($fh);
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -7040,7 +7040,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class=""> 5464: 		if(defined(my $orig = $map-&gt;{$k})) {
 </span><span class=""> 5465: 			$row-&gt;{$orig} = delete $row-&gt;{$k} unless exists $row-&gt;{$orig};
 </span><span class=""> 5466: 		}
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 5467: 	}
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 5467: 	}
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -7077,7 +7077,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 <span class=""> 5474: # integer is inlined as a literal; every other driver gets a bind placeholder.
 </span><span class=""> 5475: sub _bound_int {
 </span><span class=""> 5476: 	my ($dbh, $n, $args) = @_;
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values."> 5477: 
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths."> 5477: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -7151,7 +7151,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class=""> 5527: # name is only inspected for its extension - it is never used as a path.
 </span><span class=""> 5528: # At most $max bytes are written; more croaks.
 </span><span class=""> 5529: sub _unzip_member :Private {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5530 → 5541 → 5566</span></span> 5530: 	my ($self, $zip_file, $outdir, $stem, $force, $max) = @_;
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5530 → 5541 → 5570</span></span> 5530: 	my ($self, $zip_file, $outdir, $stem, $force, $max) = @_;
 </span><span class=""> 5531: 
 </span><span class=""> 5532: 	require IO::Uncompress::Unzip;
 </span><span class=""> 5533: 
@@ -7185,652 +7185,656 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </span><span class=""> 5561: 			$found = $use;
 </span><span class=""> 5562: 			last;
 </span><span class=""> 5563: 		}
-</span><span class=""> 5564: 		$status = $z-&gt;nextStream();
-</span><span class=""> 5565: 	}
-</span><span class=""> 5566: 	$z-&gt;close();
-</span><span class=""> 5567: 	return $found;
-</span><span class=""> 5568: }
-</span><span class=""> 5569: 
-</span><span class=""> 5570: # Determine whether a file is an AmberDB simple-mode table: a Berkeley DB Hash
-</span><span class=""> 5571: # file whose record values begin with the AmberDB record magic &quot;\0ABR&quot;.  A plain
-</span><span class=""> 5572: # BerkeleyDB or CSV .db file returns 0.  Does not set $self-&gt;{&#39;berkeley&#39;}.
-</span><span class=""> 5573: sub _is_amber_db {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5574 → 5587 → 5590</span></span> 5574: 	my ($self, $file) = @_;
-</span><span class=""> 5575: 
-</span><span class=""> 5576: 	my $fh;
-</span><span class=""> 5577: 	do { no autodie qw(open); open $fh, &#39;&lt;&#39;, $file } or return 0;
-</span><span class=""> 5578: 	binmode $fh;
-</span><span class=""> 5579: 	my $is_db = $self-&gt;_has_bdb_magic($fh);
-</span><span class=""> 5580: 	close $fh;
-</span><span class=""> 5581: 	return 0 unless $is_db;
-</span><span class=""> 5582: 
-</span><span class=""> 5583: 	require DB_File;
-</span><span class=""> 5584: 	my %bdb;
-</span><span class=""> 5585: 	tie(%bdb, &#39;DB_File&#39;, $file, O_RDONLY, 0644, $DB_File::DB_HASH) or return 0;
-</span><span class=""> 5586: 	my $found = 0;
-</span><span class=""> 5587: 	if(my ($k) = each %bdb) {
-</span><span class=""> 5588: 		$found = (substr($bdb{$k} // &#39;&#39;, 0, 4) eq &quot;\0ABR&quot;) ? 1 : 0;
-</span><span class=""> 5589: 	}
-</span><span class=""> 5590: 	untie %bdb;
-</span><span class=""> 5591: 	return $found;
-</span><span class=""> 5592: }
-</span><span class=""> 5593: 
-</span><span class=""> 5594: # Determine whether a given file is a DBM::Deep file by checking its magic bytes.
-</span><span class=""> 5595: # The standard DBM::Deep magic is &#39;DPDB&#39; (0x44 0x50 0x44 0x42); &#39;DPDP&#39; (0x44 0x50 0x44 0x50)
-</span><span class=""> 5596: # is also accepted for compatibility with files created by alternative tooling.
-</span><span class=""> 5597: # Returns 1 if the first 4 bytes match a known DBM::Deep signature, 0 otherwise.
-</span><span class=""> 5598: sub _is_deep_db {
-</span><span class=""> 5599: 	my ($self, $file) = @_;
-</span><span class=""> 5600: 
-</span><span class=""> 5601: 	my $fh;
-</span><span class=""> 5602: 	do { no autodie qw(open); open $fh, &#39;&lt;&#39;, $file } or return 0;
-</span><span class=""> 5603: 	binmode $fh;
-</span><span class=""> 5604: 	my $n = read($fh, my $magic, 4);
-</span><span class=""> 5605: 	close $fh;
-</span><span class=""> 5606: 	return 0 unless defined($n) &amp;&amp; $n == 4;
-</span><span class=""> 5607: 
-</span><span class=""> 5608: 	return($magic eq &#39;DPDB&#39; || $magic eq &#39;DPDP&#39;);
-</span><span class=""> 5609: }
-</span><span class=""> 5610: 
-</span><span class=""> 5611: # Log and remember a message
-</span><span class=""> 5612: sub _log
-</span><span class=""> 5613: {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5614 → 5621 → 0</span></span> 5614: 	my ($self, $level, @messages) = @_;
-</span><span class=""> 5615: 
-</span><span class=""> 5616: 	# FIXME: add caller&#39;s function
-</span><span class=""> 5617: 	# if(($level eq &#39;warn&#39;) || ($level eq &#39;notice&#39;)) {
-</span><span class=""> 5618: 		push @{$self-&gt;{&#39;messages&#39;}}, { level =&gt; $level, message =&gt; join(&#39;&#39;, grep defined, @messages) };
-</span><span class=""> 5619: 	# }
-</span><span class=""> 5620: 
-</span><span class=""> 5621: 	if(scalar(@messages) &amp;&amp; (my $logger = $self-&gt;{&#39;logger&#39;})) {
-</span><span class=""> 5622: 		$self-&gt;{&#39;logger&#39;}-&gt;$level(join(&#39;&#39;, grep defined, @messages));
-</span><span class=""> 5623: 	}
-</span><span class=""> 5624: }
-</span><span class=""> 5625: 
-</span><span class=""> 5626: sub _debug {
-</span><span class=""> 5627: 	my $self = shift;
-</span><span class=""> 5628: 	$self-&gt;_log(&#39;debug&#39;, @_);
-</span><span class=""> 5629: }
-</span><span class=""> 5630: 
-</span><span class=""> 5631: sub _trace {
-</span><span class=""> 5632: 	my $self = shift;
-</span><span class=""> 5633: 	$self-&gt;_log(&#39;trace&#39;, @_);
-</span><span class=""> 5634: }
-</span><span class=""> 5635: 
-</span><span class=""> 5636: # Emit a warning message somewhere
-</span><span class=""> 5637: sub _warn {
-</span><span class=""> 5638: 	my $self = shift;
-</span><span class=""> 5639: 	my $params = Params::Get::get_params(&#39;warning&#39;, \@_);
-</span><span class=""> 5640: 
-</span><span class=""> 5641: 	$self-&gt;_log(&#39;warn&#39;, $params-&gt;{&#39;warning&#39;});
-</span><span class=""> 5642: 	Carp::carp(join(&#39;&#39;, grep defined, $params-&gt;{&#39;warning&#39;}));
-</span><span class=""> 5643: }
+</span><span class=""> 5564: 		# Older IO::Uncompress::Unzip (core Perl &lt;= 5.30) does not skip the rest
+</span><span class=""> 5565: 		# of an unread member on nextStream(), so its bytes would be read as the
+</span><span class=""> 5566: 		# start of the next one.  Drain it first.
+</span><span class=""> 5567: 		{ my $discard; 1 while $z-&gt;read($discard) &gt; 0; }
+</span><span class=""> 5568: 		$status = $z-&gt;nextStream();
+</span><span class=""> 5569: 	}
+</span><span class=""> 5570: 	$z-&gt;close();
+</span><span class=""> 5571: 	return $found;
+</span><span class=""> 5572: }
+</span><span class=""> 5573: 
+</span><span class=""> 5574: # Determine whether a file is an AmberDB simple-mode table: a Berkeley DB Hash
+</span><span class=""> 5575: # file whose record values begin with the AmberDB record magic &quot;\0ABR&quot;.  A plain
+</span><span class=""> 5576: # BerkeleyDB or CSV .db file returns 0.  Does not set $self-&gt;{&#39;berkeley&#39;}.
+</span><span class=""> 5577: sub _is_amber_db {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5578 → 5591 → 5594</span></span> 5578: 	my ($self, $file) = @_;
+</span><span class=""> 5579: 
+</span><span class=""> 5580: 	my $fh;
+</span><span class=""> 5581: 	do { no autodie qw(open); open $fh, &#39;&lt;&#39;, $file } or return 0;
+</span><span class=""> 5582: 	binmode $fh;
+</span><span class=""> 5583: 	my $is_db = $self-&gt;_has_bdb_magic($fh);
+</span><span class=""> 5584: 	close $fh;
+</span><span class=""> 5585: 	return 0 unless $is_db;
+</span><span class=""> 5586: 
+</span><span class=""> 5587: 	require DB_File;
+</span><span class=""> 5588: 	my %bdb;
+</span><span class=""> 5589: 	tie(%bdb, &#39;DB_File&#39;, $file, O_RDONLY, 0644, $DB_File::DB_HASH) or return 0;
+</span><span class=""> 5590: 	my $found = 0;
+</span><span class=""> 5591: 	if(my ($k) = each %bdb) {
+</span><span class=""> 5592: 		$found = (substr($bdb{$k} // &#39;&#39;, 0, 4) eq &quot;\0ABR&quot;) ? 1 : 0;
+</span><span class=""> 5593: 	}
+</span><span class=""> 5594: 	untie %bdb;
+</span><span class=""> 5595: 	return $found;
+</span><span class=""> 5596: }
+</span><span class=""> 5597: 
+</span><span class=""> 5598: # Determine whether a given file is a DBM::Deep file by checking its magic bytes.
+</span><span class=""> 5599: # The standard DBM::Deep magic is &#39;DPDB&#39; (0x44 0x50 0x44 0x42); &#39;DPDP&#39; (0x44 0x50 0x44 0x50)
+</span><span class=""> 5600: # is also accepted for compatibility with files created by alternative tooling.
+</span><span class=""> 5601: # Returns 1 if the first 4 bytes match a known DBM::Deep signature, 0 otherwise.
+</span><span class=""> 5602: sub _is_deep_db {
+</span><span class=""> 5603: 	my ($self, $file) = @_;
+</span><span class=""> 5604: 
+</span><span class=""> 5605: 	my $fh;
+</span><span class=""> 5606: 	do { no autodie qw(open); open $fh, &#39;&lt;&#39;, $file } or return 0;
+</span><span class=""> 5607: 	binmode $fh;
+</span><span class=""> 5608: 	my $n = read($fh, my $magic, 4);
+</span><span class=""> 5609: 	close $fh;
+</span><span class=""> 5610: 	return 0 unless defined($n) &amp;&amp; $n == 4;
+</span><span class=""> 5611: 
+</span><span class=""> 5612: 	return($magic eq &#39;DPDB&#39; || $magic eq &#39;DPDP&#39;);
+</span><span class=""> 5613: }
+</span><span class=""> 5614: 
+</span><span class=""> 5615: # Log and remember a message
+</span><span class=""> 5616: sub _log
+</span><span class=""> 5617: {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">5618 → 5625 → 0</span></span> 5618: 	my ($self, $level, @messages) = @_;
+</span><span class=""> 5619: 
+</span><span class=""> 5620: 	# FIXME: add caller&#39;s function
+</span><span class=""> 5621: 	# if(($level eq &#39;warn&#39;) || ($level eq &#39;notice&#39;)) {
+</span><span class=""> 5622: 		push @{$self-&gt;{&#39;messages&#39;}}, { level =&gt; $level, message =&gt; join(&#39;&#39;, grep defined, @messages) };
+</span><span class=""> 5623: 	# }
+</span><span class=""> 5624: 
+</span><span class=""> 5625: 	if(scalar(@messages) &amp;&amp; (my $logger = $self-&gt;{&#39;logger&#39;})) {
+</span><span class=""> 5626: 		$self-&gt;{&#39;logger&#39;}-&gt;$level(join(&#39;&#39;, grep defined, @messages));
+</span><span class=""> 5627: 	}
+</span><span class=""> 5628: }
+</span><span class=""> 5629: 
+</span><span class=""> 5630: sub _debug {
+</span><span class=""> 5631: 	my $self = shift;
+</span><span class=""> 5632: 	$self-&gt;_log(&#39;debug&#39;, @_);
+</span><span class=""> 5633: }
+</span><span class=""> 5634: 
+</span><span class=""> 5635: sub _trace {
+</span><span class=""> 5636: 	my $self = shift;
+</span><span class=""> 5637: 	$self-&gt;_log(&#39;trace&#39;, @_);
+</span><span class=""> 5638: }
+</span><span class=""> 5639: 
+</span><span class=""> 5640: # Emit a warning message somewhere
+</span><span class=""> 5641: sub _warn {
+</span><span class=""> 5642: 	my $self = shift;
+</span><span class=""> 5643: 	my $params = Params::Get::get_params(&#39;warning&#39;, \@_);
 </span><span class=""> 5644: 
-</span><span class=""> 5645: # Die
-</span><span class=""> 5646: sub _fatal {
-</span><span class=""> 5647: 	my $self = shift;
-</span><span class=""> 5648: 	my $params = Params::Get::get_params(&#39;warning&#39;, \@_);
-</span><span class=""> 5649: 
-</span><span class=""> 5650: 	$self-&gt;_log(&#39;error&#39;, $params-&gt;{&#39;warning&#39;});
-</span><span class=""> 5651: 	Carp::croak(join(&#39;&#39;, grep defined, $params-&gt;{&#39;warning&#39;}));
-</span><span class=""> 5652: }
+</span><span class=""> 5645: 	$self-&gt;_log(&#39;warn&#39;, $params-&gt;{&#39;warning&#39;});
+</span><span class=""> 5646: 	Carp::carp(join(&#39;&#39;, grep defined, $params-&gt;{&#39;warning&#39;}));
+</span><span class=""> 5647: }
+</span><span class=""> 5648: 
+</span><span class=""> 5649: # Die
+</span><span class=""> 5650: sub _fatal {
+</span><span class=""> 5651: 	my $self = shift;
+</span><span class=""> 5652: 	my $params = Params::Get::get_params(&#39;warning&#39;, \@_);
 </span><span class=""> 5653: 
-</span><span class=""> 5654: =head1 AUTHOR
-</span><span class=""> 5655: 
-</span><span class=""> 5656: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
+</span><span class=""> 5654: 	$self-&gt;_log(&#39;error&#39;, $params-&gt;{&#39;warning&#39;});
+</span><span class=""> 5655: 	Carp::croak(join(&#39;&#39;, grep defined, $params-&gt;{&#39;warning&#39;}));
+</span><span class=""> 5656: }
 </span><span class=""> 5657: 
-</span><span class=""> 5658: =head1 SUPPORT
+</span><span class=""> 5658: =head1 AUTHOR
 </span><span class=""> 5659: 
-</span><span class=""> 5660: This module is provided as-is without any warranty.
+</span><span class=""> 5660: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
 </span><span class=""> 5661: 
-</span><span class=""> 5662: Please report any bugs or feature requests to C&lt;bug-database-abstraction at rt.cpan.org&gt;,
-</span><span class=""> 5663: or through the web interface at
-</span><span class=""> 5664: L&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Database-Abstraction&gt;.
-</span><span class=""> 5665: I will be notified, and then you&#39;ll
-</span><span class=""> 5666: automatically be notified of progress on your bug as I make changes.
-</span><span class=""> 5667: 
-</span><span class=""> 5668: =head1 MESSAGES
-</span><span class=""> 5669: 
-</span><span class=""> 5670: The table below lists every error that the module can croak or carp, what
-</span><span class=""> 5671: triggers it, and how to resolve it.
-</span><span class=""> 5672: 
-</span><span class=""> 5673: =over 4
-</span><span class=""> 5674: 
-</span><span class=""> 5675: =item C&lt;&lt; I&lt;Class&gt;: abstract class &gt;&gt;
+</span><span class=""> 5662: =head1 SUPPORT
+</span><span class=""> 5663: 
+</span><span class=""> 5664: This module is provided as-is without any warranty.
+</span><span class=""> 5665: 
+</span><span class=""> 5666: Please report any bugs or feature requests to C&lt;bug-database-abstraction at rt.cpan.org&gt;,
+</span><span class=""> 5667: or through the web interface at
+</span><span class=""> 5668: L&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Database-Abstraction&gt;.
+</span><span class=""> 5669: I will be notified, and then you&#39;ll
+</span><span class=""> 5670: automatically be notified of progress on your bug as I make changes.
+</span><span class=""> 5671: 
+</span><span class=""> 5672: =head1 MESSAGES
+</span><span class=""> 5673: 
+</span><span class=""> 5674: The table below lists every error that the module can croak or carp, what
+</span><span class=""> 5675: triggers it, and how to resolve it.
 </span><span class=""> 5676: 
-</span><span class=""> 5677: Direct instantiation of C&lt;Database::Abstraction&gt; was attempted.
-</span><span class=""> 5678: Create a subclass and instantiate that instead.
-</span><span class=""> 5679: 
-</span><span class=""> 5680: =item C&lt;&lt; I&lt;Class&gt;: where are the files? &gt;&gt;
-</span><span class=""> 5681: 
-</span><span class=""> 5682: Neither C&lt;directory&gt; nor C&lt;dsn&gt; was supplied to C&lt;new()&gt;.
+</span><span class=""> 5677: =over 4
+</span><span class=""> 5678: 
+</span><span class=""> 5679: =item C&lt;&lt; I&lt;Class&gt;: abstract class &gt;&gt;
+</span><span class=""> 5680: 
+</span><span class=""> 5681: Direct instantiation of C&lt;Database::Abstraction&gt; was attempted.
+</span><span class=""> 5682: Create a subclass and instantiate that instead.
 </span><span class=""> 5683: 
-</span><span class=""> 5684: =item C&lt;&lt; I&lt;Class&gt;: I&lt;/path&gt; is not a directory &gt;&gt;
+</span><span class=""> 5684: =item C&lt;&lt; I&lt;Class&gt;: where are the files? &gt;&gt;
 </span><span class=""> 5685: 
-</span><span class=""> 5686: The C&lt;directory&gt; argument exists on disk but is not a directory.
+</span><span class=""> 5686: Neither C&lt;directory&gt; nor C&lt;dsn&gt; was supplied to C&lt;new()&gt;.
 </span><span class=""> 5687: 
-</span><span class=""> 5688: =item C&lt;&lt; I&lt;Class&gt;: cannot connect: I&lt;$DBI::errstr&gt; &gt;&gt;
+</span><span class=""> 5688: =item C&lt;&lt; I&lt;Class&gt;: I&lt;/path&gt; is not a directory &gt;&gt;
 </span><span class=""> 5689: 
-</span><span class=""> 5690: DBI failed to connect to the given C&lt;dsn&gt;.  Check credentials and host.
+</span><span class=""> 5690: The C&lt;directory&gt; argument exists on disk but is not a directory.
 </span><span class=""> 5691: 
-</span><span class=""> 5692: =item C&lt;&lt; I&lt;Class&gt;: cannot read I&lt;file.zip&gt;: I&lt;reason&gt; &gt;&gt;
+</span><span class=""> 5692: =item C&lt;&lt; I&lt;Class&gt;: cannot connect: I&lt;$DBI::errstr&gt; &gt;&gt;
 </span><span class=""> 5693: 
-</span><span class=""> 5694: The file is not a readable zip archive (for example it is corrupt or
-</span><span class=""> 5695: truncated).  A non-zip file is never read as plain text.
-</span><span class=""> 5696: 
-</span><span class=""> 5697: =item C&lt;&lt; I&lt;Class&gt;: no usable data file in I&lt;file.zip&gt; &gt;&gt;
-</span><span class=""> 5698: 
-</span><span class=""> 5699: The archive has no member this module can read (see L&lt;/FILE FORMATS&gt; for the
-</span><span class=""> 5700: extensions), or, for C&lt;.xlsx.zip&gt;, no member ending C&lt;.xlsx&gt;.
-</span><span class=""> 5701: 
-</span><span class=""> 5702: =item C&lt;&lt; I&lt;Class&gt;: I&lt;file.zip&gt; expands to more than I&lt;N&gt; bytes &gt;&gt;
-</span><span class=""> 5703: 
-</span><span class=""> 5704: A member is larger than C&lt;max_zip_size&gt;.  Raise the limit if the file is
-</span><span class=""> 5705: trusted.
-</span><span class=""> 5706: 
-</span><span class=""> 5707: =item C&lt;&lt; I&lt;Class&gt;: max_zip_size must be a non-negative integer, not &#39;I&lt;x&gt;&#39; &gt;&gt;
-</span><span class=""> 5708: 
-</span><span class=""> 5709: C&lt;max_zip_size&gt; was given something other than digits.
+</span><span class=""> 5694: DBI failed to connect to the given C&lt;dsn&gt;.  Check credentials and host.
+</span><span class=""> 5695: 
+</span><span class=""> 5696: =item C&lt;&lt; I&lt;Class&gt;: cannot read I&lt;file.zip&gt;: I&lt;reason&gt; &gt;&gt;
+</span><span class=""> 5697: 
+</span><span class=""> 5698: The file is not a readable zip archive (for example it is corrupt or
+</span><span class=""> 5699: truncated).  A non-zip file is never read as plain text.
+</span><span class=""> 5700: 
+</span><span class=""> 5701: =item C&lt;&lt; I&lt;Class&gt;: no usable data file in I&lt;file.zip&gt; &gt;&gt;
+</span><span class=""> 5702: 
+</span><span class=""> 5703: The archive has no member this module can read (see L&lt;/FILE FORMATS&gt; for the
+</span><span class=""> 5704: extensions), or, for C&lt;.xlsx.zip&gt;, no member ending C&lt;.xlsx&gt;.
+</span><span class=""> 5705: 
+</span><span class=""> 5706: =item C&lt;&lt; I&lt;Class&gt;: I&lt;file.zip&gt; expands to more than I&lt;N&gt; bytes &gt;&gt;
+</span><span class=""> 5707: 
+</span><span class=""> 5708: A member is larger than C&lt;max_zip_size&gt;.  Raise the limit if the file is
+</span><span class=""> 5709: trusted.
 </span><span class=""> 5710: 
-</span><span class=""> 5711: =item C&lt;&lt; Can&#39;t find a file called &#39;I&lt;name&gt;&#39; for the table I&lt;T&gt; in I&lt;dir&gt; &gt;&gt;
+</span><span class=""> 5711: =item C&lt;&lt; I&lt;Class&gt;: max_zip_size must be a non-negative integer, not &#39;I&lt;x&gt;&#39; &gt;&gt;
 </span><span class=""> 5712: 
-</span><span class=""> 5713: None of the probe extensions (C&lt;.sql&gt;, C&lt;.sqlite&gt;, C&lt;.sqlite3&gt;, C&lt;.psv&gt;, C&lt;.tsv&gt;, C&lt;.csv&gt;, C&lt;.xlsx&gt;, C&lt;.db&gt;, C&lt;.xml&gt;)
-</span><span class=""> 5714: matched in C&lt;directory&gt;.
-</span><span class=""> 5715: 
-</span><span class=""> 5716: =item C&lt;&lt; I&lt;Class&gt;: prepare failed: I&lt;$errstr&gt; &gt;&gt;
-</span><span class=""> 5717: 
-</span><span class=""> 5718: C&lt;prepare_cached()&gt; returned false.  Usually a syntax error in an internally
-</span><span class=""> 5719: built query; file a bug if you see this from a normal API call.
-</span><span class=""> 5720: 
-</span><span class=""> 5721: =item C&lt;&lt; _build_where_conditions: unsafe column name &#39;I&lt;name&gt;&#39; &gt;&gt;
-</span><span class=""> 5722: 
-</span><span class=""> 5723: A criteria key contained characters outside C&lt;[A-Za-z0-9_.]&gt;.
-</span><span class=""> 5724: This is a SQL-injection guard.  Use only valid SQL identifier characters.
-</span><span class=""> 5725: 
-</span><span class=""> 5726: =item C&lt;&lt; join: missing &quot;table&quot; &gt;&gt; / C&lt;&lt; join: missing &quot;on&quot; condition &gt;&gt;
-</span><span class=""> 5727: 
-</span><span class=""> 5728: A join spec hashref is incomplete.  Both C&lt;table&gt; and C&lt;on&gt; are required.
+</span><span class=""> 5713: C&lt;max_zip_size&gt; was given something other than digits.
+</span><span class=""> 5714: 
+</span><span class=""> 5715: =item C&lt;&lt; Can&#39;t find a file called &#39;I&lt;name&gt;&#39; for the table I&lt;T&gt; in I&lt;dir&gt; &gt;&gt;
+</span><span class=""> 5716: 
+</span><span class=""> 5717: None of the probe extensions (C&lt;.sql&gt;, C&lt;.sqlite&gt;, C&lt;.sqlite3&gt;, C&lt;.psv&gt;, C&lt;.tsv&gt;, C&lt;.csv&gt;, C&lt;.xlsx&gt;, C&lt;.db&gt;, C&lt;.xml&gt;)
+</span><span class=""> 5718: matched in C&lt;directory&gt;.
+</span><span class=""> 5719: 
+</span><span class=""> 5720: =item C&lt;&lt; I&lt;Class&gt;: prepare failed: I&lt;$errstr&gt; &gt;&gt;
+</span><span class=""> 5721: 
+</span><span class=""> 5722: C&lt;prepare_cached()&gt; returned false.  Usually a syntax error in an internally
+</span><span class=""> 5723: built query; file a bug if you see this from a normal API call.
+</span><span class=""> 5724: 
+</span><span class=""> 5725: =item C&lt;&lt; _build_where_conditions: unsafe column name &#39;I&lt;name&gt;&#39; &gt;&gt;
+</span><span class=""> 5726: 
+</span><span class=""> 5727: A criteria key contained characters outside C&lt;[A-Za-z0-9_.]&gt;.
+</span><span class=""> 5728: This is a SQL-injection guard.  Use only valid SQL identifier characters.
 </span><span class=""> 5729: 
-</span><span class=""> 5730: =item C&lt;&lt; Invalid JOIN type: I&lt;TYPE&gt; &gt;&gt;
+</span><span class=""> 5730: =item C&lt;&lt; join: missing &quot;table&quot; &gt;&gt; / C&lt;&lt; join: missing &quot;on&quot; condition &gt;&gt;
 </span><span class=""> 5731: 
-</span><span class=""> 5732: C&lt;type&gt; in a join spec was not one of C&lt;INNER LEFT RIGHT FULL CROSS&gt;.
+</span><span class=""> 5732: A join spec hashref is incomplete.  Both C&lt;table&gt; and C&lt;on&gt; are required.
 </span><span class=""> 5733: 
-</span><span class=""> 5734: =item C&lt;&lt; I&lt;Class&gt;: Unknown column I&lt;col&gt; &gt;&gt; / C&lt;&lt; I&lt;Class&gt;: AUTOLOAD disabled &gt;&gt;
+</span><span class=""> 5734: =item C&lt;&lt; Invalid JOIN type: I&lt;TYPE&gt; &gt;&gt;
 </span><span class=""> 5735: 
-</span><span class=""> 5736: An AUTOLOAD call was made for a column that does not exist, or AUTOLOAD
-</span><span class=""> 5737: was disabled with C&lt;&lt; auto_load =&gt; 0 &gt;&gt;.
-</span><span class=""> 5738: 
-</span><span class=""> 5739: =item C&lt;&lt; Usage: set_logger(logger =&gt; $logger) &gt;&gt;
-</span><span class=""> 5740: 
-</span><span class=""> 5741: C&lt;set_logger()&gt; was called without a C&lt;logger&gt; argument.
+</span><span class=""> 5736: C&lt;type&gt; in a join spec was not one of C&lt;INNER LEFT RIGHT FULL CROSS&gt;.
+</span><span class=""> 5737: 
+</span><span class=""> 5738: =item C&lt;&lt; I&lt;Class&gt;: Unknown column I&lt;col&gt; &gt;&gt; / C&lt;&lt; I&lt;Class&gt;: AUTOLOAD disabled &gt;&gt;
+</span><span class=""> 5739: 
+</span><span class=""> 5740: An AUTOLOAD call was made for a column that does not exist, or AUTOLOAD
+</span><span class=""> 5741: was disabled with C&lt;&lt; auto_load =&gt; 0 &gt;&gt;.
 </span><span class=""> 5742: 
-</span><span class=""> 5743: =item C&lt;&lt; Usage: execute(query =&gt; $query) &gt;&gt;
+</span><span class=""> 5743: =item C&lt;&lt; Usage: set_logger(logger =&gt; $logger) &gt;&gt;
 </span><span class=""> 5744: 
-</span><span class=""> 5745: C&lt;execute()&gt; was called without a C&lt;query&gt; argument.
+</span><span class=""> 5745: C&lt;set_logger()&gt; was called without a C&lt;logger&gt; argument.
 </span><span class=""> 5746: 
-</span><span class=""> 5747: =item C&lt;&lt; XML slurp: I&lt;...&gt; is not yet supported &gt;&gt;
+</span><span class=""> 5747: =item C&lt;&lt; Usage: execute(query =&gt; $query) &gt;&gt;
 </span><span class=""> 5748: 
-</span><span class=""> 5749: The XML file structure is too complex for slurp mode.
-</span><span class=""> 5750: Use C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; to force the DBI/XMLSimple SQL path.
-</span><span class=""> 5751: 
-</span><span class=""> 5752: =item C&lt;&lt; I&lt;Class&gt;: I&lt;method&gt; is meaningless on a NoSQL database &gt;&gt;
-</span><span class=""> 5753: 
-</span><span class=""> 5754: A relational method (C&lt;selectall_arrayref&gt;, C&lt;count&gt;, C&lt;execute&gt;, etc.)
-</span><span class=""> 5755: was called on a BerkeleyDB backend, which only supports key-value lookup
-</span><span class=""> 5756: via C&lt;fetchrow_hashref&gt;.
+</span><span class=""> 5749: C&lt;execute()&gt; was called without a C&lt;query&gt; argument.
+</span><span class=""> 5750: 
+</span><span class=""> 5751: =item C&lt;&lt; XML slurp: I&lt;...&gt; is not yet supported &gt;&gt;
+</span><span class=""> 5752: 
+</span><span class=""> 5753: The XML file structure is too complex for slurp mode.
+</span><span class=""> 5754: Use C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; to force the DBI/XMLSimple SQL path.
+</span><span class=""> 5755: 
+</span><span class=""> 5756: =item C&lt;&lt; I&lt;Class&gt;: I&lt;method&gt; is meaningless on a NoSQL database &gt;&gt;
 </span><span class=""> 5757: 
-</span><span class=""> 5758: =item C&lt;&lt; I&lt;Class&gt;: aggregate: &#39;measures&#39; must be a non-empty arrayref &gt;&gt;
-</span><span class=""> 5759: 
-</span><span class=""> 5760: C&lt;aggregate()&gt; was called without a C&lt;measures&gt; arrayref, or with an empty one.
+</span><span class=""> 5758: A relational method (C&lt;selectall_arrayref&gt;, C&lt;count&gt;, C&lt;execute&gt;, etc.)
+</span><span class=""> 5759: was called on a BerkeleyDB backend, which only supports key-value lookup
+</span><span class=""> 5760: via C&lt;fetchrow_hashref&gt;.
 </span><span class=""> 5761: 
-</span><span class=""> 5762: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure must be a hashref, got I&lt;ref&gt; &gt;&gt;
+</span><span class=""> 5762: =item C&lt;&lt; I&lt;Class&gt;: aggregate: &#39;measures&#39; must be a non-empty arrayref &gt;&gt;
 </span><span class=""> 5763: 
-</span><span class=""> 5764: An element of the C&lt;measures&gt; arrayref is not a hashref.
+</span><span class=""> 5764: C&lt;aggregate()&gt; was called without a C&lt;measures&gt; arrayref, or with an empty one.
 </span><span class=""> 5765: 
-</span><span class=""> 5766: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unknown measure function &#39;I&lt;fn&gt;&#39; &gt;&gt;
+</span><span class=""> 5766: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure must be a hashref, got I&lt;ref&gt; &gt;&gt;
 </span><span class=""> 5767: 
-</span><span class=""> 5768: C&lt;fn&gt; must be one of C&lt;sum&gt;, C&lt;avg&gt;, C&lt;min&gt;, C&lt;max&gt;, C&lt;count&gt;, C&lt;count_distinct&gt;,
-</span><span class=""> 5769: C&lt;median&gt;, C&lt;stddev&gt;.
-</span><span class=""> 5770: 
-</span><span class=""> 5771: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure column is required for function &#39;I&lt;fn&gt;&#39; &gt;&gt;
-</span><span class=""> 5772: 
-</span><span class=""> 5773: C&lt;col&gt; was omitted for a function that requires it.  Only plain C&lt;count&gt; (COUNT(*)) accepts a missing C&lt;col&gt;.
+</span><span class=""> 5768: An element of the C&lt;measures&gt; arrayref is not a hashref.
+</span><span class=""> 5769: 
+</span><span class=""> 5770: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unknown measure function &#39;I&lt;fn&gt;&#39; &gt;&gt;
+</span><span class=""> 5771: 
+</span><span class=""> 5772: C&lt;fn&gt; must be one of C&lt;sum&gt;, C&lt;avg&gt;, C&lt;min&gt;, C&lt;max&gt;, C&lt;count&gt;, C&lt;count_distinct&gt;,
+</span><span class=""> 5773: C&lt;median&gt;, C&lt;stddev&gt;.
 </span><span class=""> 5774: 
-</span><span class=""> 5775: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unsafe measure column &#39;I&lt;col&gt;&#39; &gt;&gt;
+</span><span class=""> 5775: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure column is required for function &#39;I&lt;fn&gt;&#39; &gt;&gt;
 </span><span class=""> 5776: 
-</span><span class=""> 5777: The C&lt;col&gt; value is not a valid SQL identifier.
+</span><span class=""> 5777: C&lt;col&gt; was omitted for a function that requires it.  Only plain C&lt;count&gt; (COUNT(*)) accepts a missing C&lt;col&gt;.
 </span><span class=""> 5778: 
-</span><span class=""> 5779: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure &#39;as&#39; is required &gt;&gt;
+</span><span class=""> 5779: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unsafe measure column &#39;I&lt;col&gt;&#39; &gt;&gt;
 </span><span class=""> 5780: 
-</span><span class=""> 5781: The C&lt;as&gt; alias was missing from a measure hashref.
+</span><span class=""> 5781: The C&lt;col&gt; value is not a valid SQL identifier.
 </span><span class=""> 5782: 
-</span><span class=""> 5783: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unsafe measure alias &#39;I&lt;as&gt;&#39; &gt;&gt;
+</span><span class=""> 5783: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure &#39;as&#39; is required &gt;&gt;
 </span><span class=""> 5784: 
-</span><span class=""> 5785: The C&lt;as&gt; value is not a valid SQL identifier.
+</span><span class=""> 5785: The C&lt;as&gt; alias was missing from a measure hashref.
 </span><span class=""> 5786: 
-</span><span class=""> 5787: =item C&lt;&lt; I&lt;Class&gt;: aggregate: duplicate measure alias &#39;I&lt;as&gt;&#39; &gt;&gt;
+</span><span class=""> 5787: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unsafe measure alias &#39;I&lt;as&gt;&#39; &gt;&gt;
 </span><span class=""> 5788: 
-</span><span class=""> 5789: Two measure hashrefs share the same C&lt;as&gt; alias.
+</span><span class=""> 5789: The C&lt;as&gt; value is not a valid SQL identifier.
 </span><span class=""> 5790: 
-</span><span class=""> 5791: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure alias &#39;I&lt;as&gt;&#39; collides with a group-by column &gt;&gt;
+</span><span class=""> 5791: =item C&lt;&lt; I&lt;Class&gt;: aggregate: duplicate measure alias &#39;I&lt;as&gt;&#39; &gt;&gt;
 </span><span class=""> 5792: 
-</span><span class=""> 5793: A measure alias duplicates a name in the C&lt;by&gt; list.
+</span><span class=""> 5793: Two measure hashrefs share the same C&lt;as&gt; alias.
 </span><span class=""> 5794: 
-</span><span class=""> 5795: =item C&lt;&lt; I&lt;Class&gt;: aggregate: &#39;by&#39; must be an arrayref of column names &gt;&gt;
+</span><span class=""> 5795: =item C&lt;&lt; I&lt;Class&gt;: aggregate: measure alias &#39;I&lt;as&gt;&#39; collides with a group-by column &gt;&gt;
 </span><span class=""> 5796: 
-</span><span class=""> 5797: The C&lt;by&gt; parameter was not an arrayref.
+</span><span class=""> 5797: A measure alias duplicates a name in the C&lt;by&gt; list.
 </span><span class=""> 5798: 
-</span><span class=""> 5799: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unsafe group-by column &#39;I&lt;col&gt;&#39; &gt;&gt;
+</span><span class=""> 5799: =item C&lt;&lt; I&lt;Class&gt;: aggregate: &#39;by&#39; must be an arrayref of column names &gt;&gt;
 </span><span class=""> 5800: 
-</span><span class=""> 5801: A C&lt;by&gt; element is not a valid SQL identifier.
+</span><span class=""> 5801: The C&lt;by&gt; parameter was not an arrayref.
 </span><span class=""> 5802: 
-</span><span class=""> 5803: =item C&lt;&lt; I&lt;Class&gt;: aggregate: having key &#39;I&lt;key&gt;&#39; is not a group-by column or measure alias &gt;&gt;
+</span><span class=""> 5803: =item C&lt;&lt; I&lt;Class&gt;: aggregate: unsafe group-by column &#39;I&lt;col&gt;&#39; &gt;&gt;
 </span><span class=""> 5804: 
-</span><span class=""> 5805: A C&lt;having&gt; key does not match any C&lt;by&gt; column name or measure C&lt;as&gt; alias.
+</span><span class=""> 5805: A C&lt;by&gt; element is not a valid SQL identifier.
 </span><span class=""> 5806: 
-</span><span class=""> 5807: =item C&lt;&lt; I&lt;Class&gt;: aggregate: sort_by names &#39;I&lt;name&gt;&#39;, which is not a group-by column or measure alias &gt;&gt;
+</span><span class=""> 5807: =item C&lt;&lt; I&lt;Class&gt;: aggregate: having key &#39;I&lt;key&gt;&#39; is not a group-by column or measure alias &gt;&gt;
 </span><span class=""> 5808: 
-</span><span class=""> 5809: The C&lt;sort_by&gt; column is not one of the C&lt;by&gt; columns or measure aliases.
+</span><span class=""> 5809: A C&lt;having&gt; key does not match any C&lt;by&gt; column name or measure C&lt;as&gt; alias.
 </span><span class=""> 5810: 
-</span><span class=""> 5811: =item C&lt;&lt; I&lt;Class&gt;: aggregate: cannot aggregate a JOIN on the I&lt;backend&gt; backend &gt;&gt;
+</span><span class=""> 5811: =item C&lt;&lt; I&lt;Class&gt;: aggregate: sort_by names &#39;I&lt;name&gt;&#39;, which is not a group-by column or measure alias &gt;&gt;
 </span><span class=""> 5812: 
-</span><span class=""> 5813: C&lt;join&gt; was passed to C&lt;aggregate()&gt; on a slurp-only backend that has no DBI handle.
+</span><span class=""> 5813: The C&lt;sort_by&gt; column is not one of the C&lt;by&gt; columns or measure aliases.
 </span><span class=""> 5814: 
-</span><span class=""> 5815: =item C&lt;&lt; Database::Abstraction::Query: count() is not available once measure() has been called &gt;&gt;
+</span><span class=""> 5815: =item C&lt;&lt; I&lt;Class&gt;: aggregate: cannot aggregate a JOIN on the I&lt;backend&gt; backend &gt;&gt;
 </span><span class=""> 5816: 
-</span><span class=""> 5817: C&lt;count()&gt; was called on a query builder that has measures set.  Use C&lt;all()&gt; and check C&lt;scalar @{$rows}&gt;.
+</span><span class=""> 5817: C&lt;join&gt; was passed to C&lt;aggregate()&gt; on a slurp-only backend that has no DBI handle.
 </span><span class=""> 5818: 
-</span><span class=""> 5819: =back
+</span><span class=""> 5819: =item C&lt;&lt; Database::Abstraction::Query: count() is not available once measure() has been called &gt;&gt;
 </span><span class=""> 5820: 
-</span><span class=""> 5821: =head1 COMMON PITFALLS
+</span><span class=""> 5821: C&lt;count()&gt; was called on a query builder that has measures set.  Use C&lt;all()&gt; and check C&lt;scalar @{$rows}&gt;.
 </span><span class=""> 5822: 
-</span><span class=""> 5823: The following mistakes cause unexpected behaviour in common usage.
-</span><span class=""> 5824: Read this section before filing a bug report.
-</span><span class=""> 5825: 
-</span><span class=""> 5826: =over 4
-</span><span class=""> 5827: 
-</span><span class=""> 5828: =item B&lt;Default CSV separator is C&lt;!&gt;, not C&lt;,&gt;&gt;
+</span><span class=""> 5823: =back
+</span><span class=""> 5824: 
+</span><span class=""> 5825: =head1 COMMON PITFALLS
+</span><span class=""> 5826: 
+</span><span class=""> 5827: The following mistakes cause unexpected behaviour in common usage.
+</span><span class=""> 5828: Read this section before filing a bug report.
 </span><span class=""> 5829: 
-</span><span class=""> 5830: For historical reasons the module defaults to bang (C&lt;!&gt;) as the
-</span><span class=""> 5831: field separator for CSV files.  Standard RFC 4180 comma-separated
-</span><span class=""> 5832: files require you to pass C&lt;&lt; sep_char =&gt; &#39;,&#39; &gt;&gt; in your subclass
-</span><span class=""> 5833: constructor.
-</span><span class=""> 5834: 
-</span><span class=""> 5835:     sub new {
-</span><span class=""> 5836:         my ($class, %args) = @_;
-</span><span class=""> 5837:         return $class-&gt;SUPER::new(sep_char =&gt; &#39;,&#39;, %args);
-</span><span class=""> 5838:     }
-</span><span class=""> 5839: 
-</span><span class=""> 5840: =item B&lt;Primary key column is named C&lt;entry&gt;, not C&lt;key&gt;&gt;
-</span><span class=""> 5841: 
-</span><span class=""> 5842: The default primary-key column name is C&lt;entry&gt; because C&lt;key&gt; is
-</span><span class=""> 5843: a reserved word in SQL.  If your data uses a different column name
-</span><span class=""> 5844: (e.g. C&lt;id&gt;, C&lt;customer_id&gt;), pass C&lt;&lt; id =&gt; &#39;customer_id&#39; &gt;&gt; to
-</span><span class=""> 5845: C&lt;new()&gt;.
-</span><span class=""> 5846: 
-</span><span class=""> 5847: =item B&lt;Duplicate primary keys silently overwrite earlier rows&gt;
-</span><span class=""> 5848: 
-</span><span class=""> 5849: In slurp mode the entire data file is loaded into a Perl hash keyed
-</span><span class=""> 5850: by the C&lt;entry&gt; column.  If two rows share the same key value the
-</span><span class=""> 5851: second row replaces the first.  To keep duplicates either disable
-</span><span class=""> 5852: slurp with C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; or switch to a C&lt;no_entry&gt;
-</span><span class=""> 5853: schema.
-</span><span class=""> 5854: 
-</span><span class=""> 5855: =item B&lt;Operator-hash criteria do not work on no-DBI backends&gt;
-</span><span class=""> 5856: 
-</span><span class=""> 5857: No-DBI backends (XLSX, DBM::Deep, JSON, HTML URL, Redis) have no SQL
-</span><span class=""> 5858: engine.  Criteria that use operator hashes (e.g.
-</span><span class=""> 5859: C&lt;&lt; score =&gt; { &#39;&gt;=&#39; =&gt; 80 } &gt;&gt;) trigger the SQL path and will croak
-</span><span class=""> 5860: with a &quot;meaningless on a NoSQL database&quot; error.  Use simple scalar
-</span><span class=""> 5861: criteria (C&lt;&lt; score =&gt; 80 &gt;&gt;) on these backends.
-</span><span class=""> 5862: 
-</span><span class=""> 5863: =item B&lt;Read-only results: do not modify returned hashrefs&gt;
-</span><span class=""> 5864: 
-</span><span class=""> 5865: Unless you pass C&lt;&lt; no_fixate =&gt; 1 &gt;&gt;, every hashref returned by
-</span><span class=""> 5866: C&lt;selectall_arrayref&gt;, C&lt;fetchrow_hashref&gt;, and similar methods is
-</span><span class=""> 5867: made read-only by C&lt;Data::Reuse&gt;.  Attempting to assign a value to
-</span><span class=""> 5868: a key in the returned hashref will throw an exception.  If you need
-</span><span class=""> 5869: to modify a row, either copy it first (C&lt;my %row = %{$orig_row}&gt;) or
-</span><span class=""> 5870: construct the object with C&lt;&lt; no_fixate =&gt; 1 &gt;&gt;.
-</span><span class=""> 5871: 
-</span><span class=""> 5872: =item B&lt;C&lt;where()&gt; calls in the query builder use AND semantics&gt;
-</span><span class=""> 5873: 
-</span><span class=""> 5874: Each call to C&lt;&lt; $q-&gt;where(...) &gt;&gt; adds an additional required
-</span><span class=""> 5875: condition.  Two separate C&lt;where()&gt; calls do NOT produce OR
-</span><span class=""> 5876: semantics.  To express OR, pass C&lt;&lt; -or =&gt; [...] &gt;&gt; inside a single
-</span><span class=""> 5877: C&lt;where()&gt; call:
-</span><span class=""> 5878: 
-</span><span class=""> 5879:     # Wrong: this is AND, not OR
-</span><span class=""> 5880:     $q-&gt;where(status =&gt; &#39;active&#39;)-&gt;where(status =&gt; &#39;pending&#39;);
-</span><span class=""> 5881: 
-</span><span class=""> 5882:     # Correct: OR grouping inside one where() call
-</span><span class=""> 5883:     $q-&gt;where(-or =&gt; [{ status =&gt; &#39;active&#39; }, { status =&gt; &#39;pending&#39; }]);
-</span><span class=""> 5884: 
-</span><span class=""> 5885: =item B&lt;C&lt;aggregate()&gt; C&lt;sort_by&gt; must name a grouped or aliased column&gt;
-</span><span class=""> 5886: 
-</span><span class=""> 5887: The C&lt;sort_by&gt; parameter for C&lt;aggregate()&gt; only accepts column names
-</span><span class=""> 5888: from the C&lt;by&gt; list or measure C&lt;as&gt; aliases.  You cannot sort
-</span><span class=""> 5889: aggregate results by a raw data column that is not part of the group.
-</span><span class=""> 5890: This restriction applies equally to the C&lt;&lt; -&gt;order_by() &gt;&gt; call on a
-</span><span class=""> 5891: query builder that has C&lt;measure()&gt; methods set.
-</span><span class=""> 5892: 
-</span><span class=""> 5893: =item B&lt;C&lt;sort_by&gt; is not an argument to the query builder&#39;s C&lt;all()&gt;&gt;
-</span><span class=""> 5894: 
-</span><span class=""> 5895: When using the fluent query builder to build an aggregate query, set
-</span><span class=""> 5896: the sort column via C&lt;&lt; -&gt;order_by(&#39;col&#39;) &gt;&gt; before calling
-</span><span class=""> 5897: C&lt;&lt; -&gt;all() &gt;&gt;.  Passing C&lt;&lt; -&gt;all(sort_by =&gt; &#39;col&#39;) &gt;&gt; has no
-</span><span class=""> 5898: effect because the C&lt;all()&gt; terminal method ignores extra arguments.
-</span><span class=""> 5899: 
-</span><span class=""> 5900: =item B&lt;C&lt;Params::Get&gt; positional mapping with C&lt;no_entry = 0&gt;&gt;
-</span><span class=""> 5901: 
-</span><span class=""> 5902: When C&lt;no_entry&gt; is false (the default), the first positional argument
-</span><span class=""> 5903: to C&lt;selectall_arrayref&gt; and C&lt;fetchrow_hashref&gt; is silently mapped to
-</span><span class=""> 5904: the C&lt;entry&gt; key.  Passing an operator-hash criteria in that position
-</span><span class=""> 5905: (e.g. C&lt;selectall_arrayref(status =&gt; { &#39;!=&#39; =&gt; &#39;x&#39; })&gt;) causes
-</span><span class=""> 5906: C&lt;status&gt; to be treated as the entry value rather than a column name,
-</span><span class=""> 5907: which will produce wrong results.  Always pass a hashref of criteria
-</span><span class=""> 5908: as a single reference, or use C&lt;no_entry =&gt; 1&gt; in your subclass.
-</span><span class=""> 5909: 
-</span><span class=""> 5910: =back
-</span><span class=""> 5911: 
-</span><span class=""> 5912: =head1 ENCODING
+</span><span class=""> 5830: =over 4
+</span><span class=""> 5831: 
+</span><span class=""> 5832: =item B&lt;Default CSV separator is C&lt;!&gt;, not C&lt;,&gt;&gt;
+</span><span class=""> 5833: 
+</span><span class=""> 5834: For historical reasons the module defaults to bang (C&lt;!&gt;) as the
+</span><span class=""> 5835: field separator for CSV files.  Standard RFC 4180 comma-separated
+</span><span class=""> 5836: files require you to pass C&lt;&lt; sep_char =&gt; &#39;,&#39; &gt;&gt; in your subclass
+</span><span class=""> 5837: constructor.
+</span><span class=""> 5838: 
+</span><span class=""> 5839:     sub new {
+</span><span class=""> 5840:         my ($class, %args) = @_;
+</span><span class=""> 5841:         return $class-&gt;SUPER::new(sep_char =&gt; &#39;,&#39;, %args);
+</span><span class=""> 5842:     }
+</span><span class=""> 5843: 
+</span><span class=""> 5844: =item B&lt;Primary key column is named C&lt;entry&gt;, not C&lt;key&gt;&gt;
+</span><span class=""> 5845: 
+</span><span class=""> 5846: The default primary-key column name is C&lt;entry&gt; because C&lt;key&gt; is
+</span><span class=""> 5847: a reserved word in SQL.  If your data uses a different column name
+</span><span class=""> 5848: (e.g. C&lt;id&gt;, C&lt;customer_id&gt;), pass C&lt;&lt; id =&gt; &#39;customer_id&#39; &gt;&gt; to
+</span><span class=""> 5849: C&lt;new()&gt;.
+</span><span class=""> 5850: 
+</span><span class=""> 5851: =item B&lt;Duplicate primary keys silently overwrite earlier rows&gt;
+</span><span class=""> 5852: 
+</span><span class=""> 5853: In slurp mode the entire data file is loaded into a Perl hash keyed
+</span><span class=""> 5854: by the C&lt;entry&gt; column.  If two rows share the same key value the
+</span><span class=""> 5855: second row replaces the first.  To keep duplicates either disable
+</span><span class=""> 5856: slurp with C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; or switch to a C&lt;no_entry&gt;
+</span><span class=""> 5857: schema.
+</span><span class=""> 5858: 
+</span><span class=""> 5859: =item B&lt;Operator-hash criteria do not work on no-DBI backends&gt;
+</span><span class=""> 5860: 
+</span><span class=""> 5861: No-DBI backends (XLSX, DBM::Deep, JSON, HTML URL, Redis) have no SQL
+</span><span class=""> 5862: engine.  Criteria that use operator hashes (e.g.
+</span><span class=""> 5863: C&lt;&lt; score =&gt; { &#39;&gt;=&#39; =&gt; 80 } &gt;&gt;) trigger the SQL path and will croak
+</span><span class=""> 5864: with a &quot;meaningless on a NoSQL database&quot; error.  Use simple scalar
+</span><span class=""> 5865: criteria (C&lt;&lt; score =&gt; 80 &gt;&gt;) on these backends.
+</span><span class=""> 5866: 
+</span><span class=""> 5867: =item B&lt;Read-only results: do not modify returned hashrefs&gt;
+</span><span class=""> 5868: 
+</span><span class=""> 5869: Unless you pass C&lt;&lt; no_fixate =&gt; 1 &gt;&gt;, every hashref returned by
+</span><span class=""> 5870: C&lt;selectall_arrayref&gt;, C&lt;fetchrow_hashref&gt;, and similar methods is
+</span><span class=""> 5871: made read-only by C&lt;Data::Reuse&gt;.  Attempting to assign a value to
+</span><span class=""> 5872: a key in the returned hashref will throw an exception.  If you need
+</span><span class=""> 5873: to modify a row, either copy it first (C&lt;my %row = %{$orig_row}&gt;) or
+</span><span class=""> 5874: construct the object with C&lt;&lt; no_fixate =&gt; 1 &gt;&gt;.
+</span><span class=""> 5875: 
+</span><span class=""> 5876: =item B&lt;C&lt;where()&gt; calls in the query builder use AND semantics&gt;
+</span><span class=""> 5877: 
+</span><span class=""> 5878: Each call to C&lt;&lt; $q-&gt;where(...) &gt;&gt; adds an additional required
+</span><span class=""> 5879: condition.  Two separate C&lt;where()&gt; calls do NOT produce OR
+</span><span class=""> 5880: semantics.  To express OR, pass C&lt;&lt; -or =&gt; [...] &gt;&gt; inside a single
+</span><span class=""> 5881: C&lt;where()&gt; call:
+</span><span class=""> 5882: 
+</span><span class=""> 5883:     # Wrong: this is AND, not OR
+</span><span class=""> 5884:     $q-&gt;where(status =&gt; &#39;active&#39;)-&gt;where(status =&gt; &#39;pending&#39;);
+</span><span class=""> 5885: 
+</span><span class=""> 5886:     # Correct: OR grouping inside one where() call
+</span><span class=""> 5887:     $q-&gt;where(-or =&gt; [{ status =&gt; &#39;active&#39; }, { status =&gt; &#39;pending&#39; }]);
+</span><span class=""> 5888: 
+</span><span class=""> 5889: =item B&lt;C&lt;aggregate()&gt; C&lt;sort_by&gt; must name a grouped or aliased column&gt;
+</span><span class=""> 5890: 
+</span><span class=""> 5891: The C&lt;sort_by&gt; parameter for C&lt;aggregate()&gt; only accepts column names
+</span><span class=""> 5892: from the C&lt;by&gt; list or measure C&lt;as&gt; aliases.  You cannot sort
+</span><span class=""> 5893: aggregate results by a raw data column that is not part of the group.
+</span><span class=""> 5894: This restriction applies equally to the C&lt;&lt; -&gt;order_by() &gt;&gt; call on a
+</span><span class=""> 5895: query builder that has C&lt;measure()&gt; methods set.
+</span><span class=""> 5896: 
+</span><span class=""> 5897: =item B&lt;C&lt;sort_by&gt; is not an argument to the query builder&#39;s C&lt;all()&gt;&gt;
+</span><span class=""> 5898: 
+</span><span class=""> 5899: When using the fluent query builder to build an aggregate query, set
+</span><span class=""> 5900: the sort column via C&lt;&lt; -&gt;order_by(&#39;col&#39;) &gt;&gt; before calling
+</span><span class=""> 5901: C&lt;&lt; -&gt;all() &gt;&gt;.  Passing C&lt;&lt; -&gt;all(sort_by =&gt; &#39;col&#39;) &gt;&gt; has no
+</span><span class=""> 5902: effect because the C&lt;all()&gt; terminal method ignores extra arguments.
+</span><span class=""> 5903: 
+</span><span class=""> 5904: =item B&lt;C&lt;Params::Get&gt; positional mapping with C&lt;no_entry = 0&gt;&gt;
+</span><span class=""> 5905: 
+</span><span class=""> 5906: When C&lt;no_entry&gt; is false (the default), the first positional argument
+</span><span class=""> 5907: to C&lt;selectall_arrayref&gt; and C&lt;fetchrow_hashref&gt; is silently mapped to
+</span><span class=""> 5908: the C&lt;entry&gt; key.  Passing an operator-hash criteria in that position
+</span><span class=""> 5909: (e.g. C&lt;selectall_arrayref(status =&gt; { &#39;!=&#39; =&gt; &#39;x&#39; })&gt;) causes
+</span><span class=""> 5910: C&lt;status&gt; to be treated as the entry value rather than a column name,
+</span><span class=""> 5911: which will produce wrong results.  Always pass a hashref of criteria
+</span><span class=""> 5912: as a single reference, or use C&lt;no_entry =&gt; 1&gt; in your subclass.
 </span><span class=""> 5913: 
-</span><span class=""> 5914: =over 4
+</span><span class=""> 5914: =back
 </span><span class=""> 5915: 
-</span><span class=""> 5916: =item B&lt;Column names&gt; must match the pattern C&lt;[a-zA-Z_][a-zA-Z0-9_.]*&gt;.
-</span><span class=""> 5917: Only ASCII letters, digits, underscores, and dots (for qualified names
-</span><span class=""> 5918: such as C&lt;table.column&gt;) are accepted.  Non-ASCII Unicode characters
-</span><span class=""> 5919: in column names will cause a croak with an &quot;unsafe column name&quot; error.
-</span><span class=""> 5920: 
-</span><span class=""> 5921: =item B&lt;Column values&gt; (data stored in your rows) are passed through
-</span><span class=""> 5922: unchanged.  Full UTF-8 strings, emoji, and any valid Perl string are
-</span><span class=""> 5923: safe as values in criteria and are stored and returned as-is.  The
-</span><span class=""> 5924: exact encoding depends on your backend:
-</span><span class=""> 5925: 
-</span><span class=""> 5926: =over 4
-</span><span class=""> 5927: 
-</span><span class=""> 5928: =item * B&lt;SQLite / DBI backends&gt; -- DBD::SQLite stores strings as
-</span><span class=""> 5929: UTF-8 internally.  Enable C&lt;&lt; sqlite_unicode =&gt; 1 &gt;&gt; in your DSN
-</span><span class=""> 5930: or connect attributes if you want Perl to receive decoded Unicode
-</span><span class=""> 5931: scalars rather than raw UTF-8 bytes.
-</span><span class=""> 5932: 
-</span><span class=""> 5933: =item * B&lt;CSV / PSV / TSV&gt; -- Text::CSV and DBD::CSV pass bytes
-</span><span class=""> 5934: through unchanged.  If your file is UTF-8-encoded, strings are
-</span><span class=""> 5935: returned as UTF-8 byte strings.  You may need to decode them with
-</span><span class=""> 5936: C&lt;Encode::decode(&#39;UTF-8&#39;, $val)&gt; in your application.
-</span><span class=""> 5937: 
-</span><span class=""> 5938: =item * B&lt;JSON&gt; -- JSON::MaybeXS decodes JSON strings to Perl Unicode
-</span><span class=""> 5939: scalars automatically.  UTF-8 and emoji in JSON values are fully
-</span><span class=""> 5940: supported.
+</span><span class=""> 5916: =head1 ENCODING
+</span><span class=""> 5917: 
+</span><span class=""> 5918: =over 4
+</span><span class=""> 5919: 
+</span><span class=""> 5920: =item B&lt;Column names&gt; must match the pattern C&lt;[a-zA-Z_][a-zA-Z0-9_.]*&gt;.
+</span><span class=""> 5921: Only ASCII letters, digits, underscores, and dots (for qualified names
+</span><span class=""> 5922: such as C&lt;table.column&gt;) are accepted.  Non-ASCII Unicode characters
+</span><span class=""> 5923: in column names will cause a croak with an &quot;unsafe column name&quot; error.
+</span><span class=""> 5924: 
+</span><span class=""> 5925: =item B&lt;Column values&gt; (data stored in your rows) are passed through
+</span><span class=""> 5926: unchanged.  Full UTF-8 strings, emoji, and any valid Perl string are
+</span><span class=""> 5927: safe as values in criteria and are stored and returned as-is.  The
+</span><span class=""> 5928: exact encoding depends on your backend:
+</span><span class=""> 5929: 
+</span><span class=""> 5930: =over 4
+</span><span class=""> 5931: 
+</span><span class=""> 5932: =item * B&lt;SQLite / DBI backends&gt; -- DBD::SQLite stores strings as
+</span><span class=""> 5933: UTF-8 internally.  Enable C&lt;&lt; sqlite_unicode =&gt; 1 &gt;&gt; in your DSN
+</span><span class=""> 5934: or connect attributes if you want Perl to receive decoded Unicode
+</span><span class=""> 5935: scalars rather than raw UTF-8 bytes.
+</span><span class=""> 5936: 
+</span><span class=""> 5937: =item * B&lt;CSV / PSV / TSV&gt; -- Text::CSV and DBD::CSV pass bytes
+</span><span class=""> 5938: through unchanged.  If your file is UTF-8-encoded, strings are
+</span><span class=""> 5939: returned as UTF-8 byte strings.  You may need to decode them with
+</span><span class=""> 5940: C&lt;Encode::decode(&#39;UTF-8&#39;, $val)&gt; in your application.
 </span><span class=""> 5941: 
-</span><span class=""> 5942: =item * B&lt;XML&gt; -- XML::Simple decodes the file with the XML encoding
-</span><span class=""> 5943: declaration.  UTF-8 encoded XML (the default) produces Perl Unicode
-</span><span class=""> 5944: scalars.
+</span><span class=""> 5942: =item * B&lt;JSON&gt; -- JSON::MaybeXS decodes JSON strings to Perl Unicode
+</span><span class=""> 5943: scalars automatically.  UTF-8 and emoji in JSON values are fully
+</span><span class=""> 5944: supported.
 </span><span class=""> 5945: 
-</span><span class=""> 5946: =item * B&lt;XLSX&gt; -- Spreadsheet::ParseXLSX decodes strings to Perl
-</span><span class=""> 5947: Unicode scalars.  Emoji in cell values are fully supported.
-</span><span class=""> 5948: 
-</span><span class=""> 5949: =item * B&lt;HTML URL&gt; -- LWP::UserAgent fetches bytes; HTML::TableExtract
-</span><span class=""> 5950: returns them as-is.  Decode with Encode if the page is UTF-8.
-</span><span class=""> 5951: 
-</span><span class=""> 5952: =back
-</span><span class=""> 5953: 
-</span><span class=""> 5954: =item B&lt;File paths&gt; are handled by C&lt;File::Spec::catfile&gt; and work
-</span><span class=""> 5955: on any platform.  On Linux and macOS, UTF-8 directory and file names
-</span><span class=""> 5956: are fully supported.
+</span><span class=""> 5946: =item * B&lt;XML&gt; -- XML::Simple decodes the file with the XML encoding
+</span><span class=""> 5947: declaration.  UTF-8 encoded XML (the default) produces Perl Unicode
+</span><span class=""> 5948: scalars.
+</span><span class=""> 5949: 
+</span><span class=""> 5950: =item * B&lt;XLSX&gt; -- Spreadsheet::ParseXLSX decodes strings to Perl
+</span><span class=""> 5951: Unicode scalars.  Emoji in cell values are fully supported.
+</span><span class=""> 5952: 
+</span><span class=""> 5953: =item * B&lt;HTML URL&gt; -- LWP::UserAgent fetches bytes; HTML::TableExtract
+</span><span class=""> 5954: returns them as-is.  Decode with Encode if the page is UTF-8.
+</span><span class=""> 5955: 
+</span><span class=""> 5956: =back
 </span><span class=""> 5957: 
-</span><span class=""> 5958: =back
-</span><span class=""> 5959: 
-</span><span class=""> 5960: =head1 KNOWN LIMITATIONS
+</span><span class=""> 5958: =item B&lt;File paths&gt; are handled by C&lt;File::Spec::catfile&gt; and work
+</span><span class=""> 5959: on any platform.  On Linux and macOS, UTF-8 directory and file names
+</span><span class=""> 5960: are fully supported.
 </span><span class=""> 5961: 
-</span><span class=""> 5962: =over 4
+</span><span class=""> 5962: =back
 </span><span class=""> 5963: 
-</span><span class=""> 5964: =item *
+</span><span class=""> 5964: =head1 KNOWN LIMITATIONS
 </span><span class=""> 5965: 
-</span><span class=""> 5966: B&lt;Read-only.&gt;  No INSERT, UPDATE, or DELETE is provided.  C&lt;execute()&gt;
-</span><span class=""> 5967: runs raw read-only SQL.
-</span><span class=""> 5968: 
-</span><span class=""> 5969: =item *
-</span><span class=""> 5970: 
-</span><span class=""> 5971: B&lt;AmberDB support is limited and may break.&gt;  Only simple-mode tables are
-</span><span class=""> 5972: supported; schema mode is not.  AmberDB is young and its API changes quickly
-</span><span class=""> 5973: (many releases since September 2026), so the backend uses only its public
-</span><span class=""> 5974: reader (C&lt;read_all&gt;) and may need updating after an AmberDB release.  The
-</span><span class=""> 5975: record encoding, including the C&lt;\0ABR&gt; magic number used to recognise a
-</span><span class=""> 5976: table, is not documented by AmberDB, so detection relies on observed
-</span><span class=""> 5977: behaviour rather than a specification.  Simple-mode records have no column
-</span><span class=""> 5978: names (see C&lt;column_names&gt;).  Much of AmberDB (schemas, indexes, search,
-</span><span class=""> 5979: CSV import and export) overlaps with what this module and its companions
-</span><span class=""> 5980: already do, so consider whether a CSV, SQLite or DBM::Deep file would serve
-</span><span class=""> 5981: as well.
-</span><span class=""> 5982: 
-</span><span class=""> 5983: =item *
-</span><span class=""> 5984: 
-</span><span class=""> 5985: B&lt;Default CSV separator is C&lt;!&gt;&gt;, not C&lt;,&gt;, for historical reasons.
-</span><span class=""> 5986: Pass C&lt;&lt; sep_char =&gt; &#39;,&#39; &gt;&gt; for standard RFC 4180 files.
-</span><span class=""> 5987: 
-</span><span class=""> 5988: =item *
-</span><span class=""> 5989: 
-</span><span class=""> 5990: B&lt;Column-name case.&gt;  Column names keep the case of the file&#39;s header (C&lt;IP&gt;)
-</span><span class=""> 5991: whether the file is slurped or read through DBD::CSV.  (SQL::Statement lower-cases
-</span><span class=""> 5992: the names that C&lt;SELECT *&gt; expands to, so since 0.59 the module restores the
-</span><span class=""> 5993: header&#39;s case on the rows it returns.)  SQL you write yourself and pass to C&lt;execute()&gt;
-</span><span class=""> 5994: is not rewritten, so C&lt;SELECT *&gt; there still returns lower-case keys.
-</span><span class=""> 5995: 
-</span><span class=""> 5996: =item *
-</span><span class=""> 5997: 
-</span><span class=""> 5998: B&lt;Primary-key column is named C&lt;entry&gt;&gt;, not C&lt;key&gt;, because C&lt;key&gt;
-</span><span class=""> 5999: is a SQL reserved word.  Override with the C&lt;id&gt; parameter.
-</span><span class=""> 6000: 
-</span><span class=""> 6001: =item *
-</span><span class=""> 6002: 
-</span><span class=""> 6003: B&lt;XML slurp is limited.&gt;  Only simple flat XML structures are supported
-</span><span class=""> 6004: in slurp mode.  Multi-key or deeply nested documents will croak.
-</span><span class=""> 6005: Force SQL mode with C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; if slurp fails.
+</span><span class=""> 5966: =over 4
+</span><span class=""> 5967: 
+</span><span class=""> 5968: =item *
+</span><span class=""> 5969: 
+</span><span class=""> 5970: B&lt;Read-only.&gt;  No INSERT, UPDATE, or DELETE is provided.  C&lt;execute()&gt;
+</span><span class=""> 5971: runs raw read-only SQL.
+</span><span class=""> 5972: 
+</span><span class=""> 5973: =item *
+</span><span class=""> 5974: 
+</span><span class=""> 5975: B&lt;AmberDB support is limited and may break.&gt;  Only simple-mode tables are
+</span><span class=""> 5976: supported; schema mode is not.  AmberDB is young and its API changes quickly
+</span><span class=""> 5977: (many releases since September 2026), so the backend uses only its public
+</span><span class=""> 5978: reader (C&lt;read_all&gt;) and may need updating after an AmberDB release.  The
+</span><span class=""> 5979: record encoding, including the C&lt;\0ABR&gt; magic number used to recognise a
+</span><span class=""> 5980: table, is not documented by AmberDB, so detection relies on observed
+</span><span class=""> 5981: behaviour rather than a specification.  Simple-mode records have no column
+</span><span class=""> 5982: names (see C&lt;column_names&gt;).  Much of AmberDB (schemas, indexes, search,
+</span><span class=""> 5983: CSV import and export) overlaps with what this module and its companions
+</span><span class=""> 5984: already do, so consider whether a CSV, SQLite or DBM::Deep file would serve
+</span><span class=""> 5985: as well.
+</span><span class=""> 5986: 
+</span><span class=""> 5987: =item *
+</span><span class=""> 5988: 
+</span><span class=""> 5989: B&lt;Default CSV separator is C&lt;!&gt;&gt;, not C&lt;,&gt;, for historical reasons.
+</span><span class=""> 5990: Pass C&lt;&lt; sep_char =&gt; &#39;,&#39; &gt;&gt; for standard RFC 4180 files.
+</span><span class=""> 5991: 
+</span><span class=""> 5992: =item *
+</span><span class=""> 5993: 
+</span><span class=""> 5994: B&lt;Column-name case.&gt;  Column names keep the case of the file&#39;s header (C&lt;IP&gt;)
+</span><span class=""> 5995: whether the file is slurped or read through DBD::CSV.  (SQL::Statement lower-cases
+</span><span class=""> 5996: the names that C&lt;SELECT *&gt; expands to, so since 0.59 the module restores the
+</span><span class=""> 5997: header&#39;s case on the rows it returns.)  SQL you write yourself and pass to C&lt;execute()&gt;
+</span><span class=""> 5998: is not rewritten, so C&lt;SELECT *&gt; there still returns lower-case keys.
+</span><span class=""> 5999: 
+</span><span class=""> 6000: =item *
+</span><span class=""> 6001: 
+</span><span class=""> 6002: B&lt;Primary-key column is named C&lt;entry&gt;&gt;, not C&lt;key&gt;, because C&lt;key&gt;
+</span><span class=""> 6003: is a SQL reserved word.  Override with the C&lt;id&gt; parameter.
+</span><span class=""> 6004: 
+</span><span class=""> 6005: =item *
 </span><span class=""> 6006: 
-</span><span class=""> 6007: =item *
-</span><span class=""> 6008: 
-</span><span class=""> 6009: B&lt;Unique key assumption in slurp mode.&gt;  Duplicate values in the key
-</span><span class=""> 6010: column silently overwrite earlier rows.  Disable slurp with
-</span><span class=""> 6011: C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; if duplicates are expected.
+</span><span class=""> 6007: B&lt;XML slurp is limited.&gt;  Only simple flat XML structures are supported
+</span><span class=""> 6008: in slurp mode.  Multi-key or deeply nested documents will croak.
+</span><span class=""> 6009: Force SQL mode with C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; if slurp fails.
+</span><span class=""> 6010: 
+</span><span class=""> 6011: =item *
 </span><span class=""> 6012: 
-</span><span class=""> 6013: =item *
-</span><span class=""> 6014: 
-</span><span class=""> 6015: B&lt;BerkeleyDB does not support joins or the chained query builder.&gt;
+</span><span class=""> 6013: B&lt;Unique key assumption in slurp mode.&gt;  Duplicate values in the key
+</span><span class=""> 6014: column silently overwrite earlier rows.  Disable slurp with
+</span><span class=""> 6015: C&lt;&lt; max_slurp_size =&gt; 0 &gt;&gt; if duplicates are expected.
 </span><span class=""> 6016: 
 </span><span class=""> 6017: =item *
 </span><span class=""> 6018: 
-</span><span class=""> 6019: B&lt;Column names must be valid SQL identifiers&gt; (letters, digits,
-</span><span class=""> 6020: underscores, and a single dot for C&lt;table.column&gt; join notation).
-</span><span class=""> 6021: Other characters will cause a croak.
+</span><span class=""> 6019: B&lt;BerkeleyDB does not support joins or the chained query builder.&gt;
+</span><span class=""> 6020: 
+</span><span class=""> 6021: =item *
 </span><span class=""> 6022: 
-</span><span class=""> 6023: =item *
-</span><span class=""> 6024: 
-</span><span class=""> 6025: B&lt;count() cache is opportunistic.&gt;  Count results are served from cache
-</span><span class=""> 6026: only when a prior C&lt;selectall_arrayref()&gt; or C&lt;count()&gt; call with the
-</span><span class=""> 6027: same criteria has already populated it.
+</span><span class=""> 6023: B&lt;Column names must be valid SQL identifiers&gt; (letters, digits,
+</span><span class=""> 6024: underscores, and a single dot for C&lt;table.column&gt; join notation).
+</span><span class=""> 6025: Other characters will cause a croak.
+</span><span class=""> 6026: 
+</span><span class=""> 6027: =item *
 </span><span class=""> 6028: 
-</span><span class=""> 6029: =back
-</span><span class=""> 6030: 
-</span><span class=""> 6031: =head1 SEE ALSO
+</span><span class=""> 6029: B&lt;count() cache is opportunistic.&gt;  Count results are served from cache
+</span><span class=""> 6030: only when a prior C&lt;selectall_arrayref()&gt; or C&lt;count()&gt; call with the
+</span><span class=""> 6031: same criteria has already populated it.
 </span><span class=""> 6032: 
-</span><span class=""> 6033: =over 4
+</span><span class=""> 6033: =back
 </span><span class=""> 6034: 
-</span><span class=""> 6035: =item * L&lt;Database::Abstraction::Query&gt; - chained query builder
+</span><span class=""> 6035: =head1 SEE ALSO
 </span><span class=""> 6036: 
-</span><span class=""> 6037: =item * L&lt;Configure an Object at Runtime|Object::Configure&gt;
+</span><span class=""> 6037: =over 4
 </span><span class=""> 6038: 
-</span><span class=""> 6039: =item * L&lt;JSON::MaybeXS&gt; - JSON backend (optional; install for C&lt;.json&gt; support)
+</span><span class=""> 6039: =item * L&lt;Database::Abstraction::Query&gt; - chained query builder
 </span><span class=""> 6040: 
-</span><span class=""> 6041: =item * L&lt;Test Dashboard|https://nigelhorne.github.io/Database-Abstraction/coverage/&gt;
+</span><span class=""> 6041: =item * L&lt;Configure an Object at Runtime|Object::Configure&gt;
 </span><span class=""> 6042: 
-</span><span class=""> 6043: =back
+</span><span class=""> 6043: =item * L&lt;JSON::MaybeXS&gt; - JSON backend (optional; install for C&lt;.json&gt; support)
 </span><span class=""> 6044: 
-</span><span class=""> 6045: =head1 FORMAL SPECIFICATION
+</span><span class=""> 6045: =item * L&lt;Test Dashboard|https://nigelhorne.github.io/Database-Abstraction/coverage/&gt;
 </span><span class=""> 6046: 
-</span><span class=""> 6047: The following section uses Z-notation to describe the key state
-</span><span class=""> 6048: transitions and invariants for the module.  Z is a formal
-</span><span class=""> 6049: specification language based on set theory and predicate logic.
-</span><span class=""> 6050: Unicode is used here as permitted by the documentation skill.
-</span><span class=""> 6051: 
-</span><span class=""> 6052: =head2 Database object state
-</span><span class=""> 6053: 
-</span><span class=""> 6054:     State == [
-</span><span class=""> 6055:         data       : TABLE_NAME --&gt; (ENTRY --&gt; ROW) | seq ROW | undef,
-</span><span class=""> 6056:         dbh        : TABLE_NAME --&gt; DBI_HANDLE | undef,
-</span><span class=""> 6057:         type       : Str | undef,
-</span><span class=""> 6058:         base_crit  : CRITERIA,
-</span><span class=""> 6059:         _columns   : seq Str | undef,
-</span><span class=""> 6060:         _schema    : NAME --&gt; COL_INFO | undef,
-</span><span class=""> 6061:         _destroyed : Bool
-</span><span class=""> 6062:     ]
-</span><span class=""> 6063: 
-</span><span class=""> 6064:     Initial state S0 == [
-</span><span class=""> 6065:         data?        = undef,
-</span><span class=""> 6066:         dbh?         = undef,
-</span><span class=""> 6067:         type?        = undef,
-</span><span class=""> 6068:         base_crit?   = {},
-</span><span class=""> 6069:         _columns?    = undef,
-</span><span class=""> 6070:         _schema?     = undef,
-</span><span class=""> 6071:         _destroyed?  = false
-</span><span class=""> 6072:     ]
-</span><span class=""> 6073: 
-</span><span class=""> 6074: =head2 _open_table
-</span><span class=""> 6075: 
-</span><span class=""> 6076:     _open_table ___________________________________________
-</span><span class=""> 6077:     DeltaState
-</span><span class=""> 6078:     class? : CLASS
-</span><span class=""> 6079:     dir?   : DIRPATH | undef
-</span><span class=""> 6080:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class=""> 6081:     pre:  _destroyed = false
-</span><span class=""> 6082:     pre:  dbh(table) = undef AND data(table) = undef
-</span><span class=""> 6083:     post: (EXISTS f : FILE_FORMATS WITH f.probe(dir) = true
-</span><span class=""> 6084:            IMPLIES (f.slurp? IMPLIES data&#39;(table) != undef)
-</span><span class=""> 6085:                 AND (f.dbi?  IMPLIES dbh&#39;(table)  != undef))
-</span><span class=""> 6086: 
-</span><span class=""> 6087: =head2 selectall_arrayref
-</span><span class=""> 6088: 
-</span><span class=""> 6089:     selectall_arrayref __________________________________
-</span><span class=""> 6090:     XiState  (read-only; state unchanged except cache)
-</span><span class=""> 6091:     criteria? : CRITERIA
-</span><span class=""> 6092:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class=""> 6093:     pre:  _destroyed = false
-</span><span class=""> 6094:     result == (data != undef AND simple(criteria)
-</span><span class=""> 6095:                IMPLIES { r : data | match(r, criteria) }
-</span><span class=""> 6096:                ELSE    dbh != undef
-</span><span class=""> 6097:                IMPLIES SQL_SELECT(dbh, criteria))
-</span><span class=""> 6098:     post: result : seq ROW UNION {undef}
-</span><span class=""> 6099: 
-</span><span class=""> 6100: =head2 aggregate
-</span><span class=""> 6101: 
-</span><span class=""> 6102:     aggregate ____________________________________________
-</span><span class=""> 6103:     XiState
-</span><span class=""> 6104:     by?       : seq COLNAME
-</span><span class=""> 6105:     measures? : seq MEASURE_SPEC
-</span><span class=""> 6106:     criteria? : CRITERIA
-</span><span class=""> 6107:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class=""> 6108:     pre:  measures != empty
-</span><span class=""> 6109:     pre:  FORALL m : measures WITH m.as NOT IN by
-</span><span class=""> 6110:     pre:  sort_by != undef IMPLIES sort_by IN ran(by) UNION aliases(measures)
-</span><span class=""> 6111:     result == (dbh != undef
-</span><span class=""> 6112:                IMPLIES SQL_GROUP_BY(dbh, by, measures, criteria)
-</span><span class=""> 6113:                ELSE    PERL_FOLD(selectall_arrayref(criteria), by, measures))
-</span><span class=""> 6114:     post: result : seq ROW (keys = by UNION aliases(measures))
-</span><span class=""> 6115:     post: FORALL r : result WITH
-</span><span class=""> 6116:               r.count != undef IMPLIES r.count &gt;= 0
-</span><span class=""> 6117:             AND r.sum = undef IMPLIES no rows in that group
-</span><span class=""> 6118: 
-</span><span class=""> 6119: =head2 DESTROY
-</span><span class=""> 6120: 
-</span><span class=""> 6121:     DESTROY ______________________________________________
-</span><span class=""> 6122:     DeltaState
-</span><span class=""> 6123:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
-</span><span class=""> 6124:     post: _destroyed&#39; = true
-</span><span class=""> 6125:     post: dbh&#39;      = undef  (DBI handles disconnected)
-</span><span class=""> 6126:     post: data&#39;     = undef
-</span><span class=""> 6127:     post: _columns&#39; = undef
-</span><span class=""> 6128:     post: _schema&#39;  = undef
-</span><span class=""> 6129: 
-</span><span class=""> 6130: =head1 STATE DIAGRAM
-</span><span class=""> 6131: 
-</span><span class=""> 6132: The following ASCII diagram shows every valid state the object can
-</span><span class=""> 6133: occupy and the transitions between them.  Transitions are labelled
-</span><span class=""> 6134: with the method call or event that triggers them.  Actions are shown
-</span><span class=""> 6135: in parentheses.
-</span><span class=""> 6136: 
-</span><span class=""> 6137:     .-----------------------------------------------------------.
-</span><span class=""> 6138:     |                  S1: CONSTRUCTED                          |
-</span><span class=""> 6139:     |  dbh=undef, data=undef, type=undef                        |
-</span><span class=""> 6140:     &#39;---.-------.-------.-------.-------.-----.---.-------------&#39;
-</span><span class=""> 6141:         |       |       |       |       |     |   |
-</span><span class=""> 6142:         | first query call triggers _open_table()
-</span><span class=""> 6143:         |       |       |       |       |     |   |
-</span><span class=""> 6144:         v       v       v       v       v     v   v
-</span><span class=""> 6145:     .------. .------. .------. .------. .--. .--. .--.
-</span><span class=""> 6146:     | S2   | | S3   | | S4   | | S5   | |S6| |S7| |S8|
-</span><span class=""> 6147:     | DBI  | | CSV  | | XML  | | JSON | |Xls| |Bk| |Dp|
-</span><span class=""> 6148:     &#39;---^--&#39; &#39;--^---&#39; &#39;--^---&#39; &#39;--^---&#39; &#39;-^-&#39; &#39;-^-&#39; &#39;-^-&#39;
-</span><span class=""> 6149:         |       |       |       |       |   |   |   |
-</span><span class=""> 6150:         |       |       &#39;-------&#39;-------&#39;   |   |   |
-</span><span class=""> 6151:         |       |         slurp path        |   |   |
-</span><span class=""> 6152:         |       &#39;-----------+---------------&#39;   |   |
-</span><span class=""> 6153:         |                   |                   |   |
-</span><span class=""> 6154:         |         (data populated,              |   |
-</span><span class=""> 6155:         |          _columns/_schema undef)      |   |
-</span><span class=""> 6156:         |                                       |   |
-</span><span class=""> 6157:         | (dbh populated,                       |   |
-</span><span class=""> 6158:         |  data undef)                          |   |
-</span><span class=""> 6159:         |                                       |   |
-</span><span class=""> 6160:         +-------+--------+-----------+----------+   |
-</span><span class=""> 6161:                 |        |           |              |
-</span><span class=""> 6162:           selectall   fetchrow    aggregate      fetchrow
-</span><span class=""> 6163:           count       _hashref    query-&gt;all     _hashref
-</span><span class=""> 6164:           each_row    AUTOLOAD    AUTOLOAD        AUTOLOAD
+</span><span class=""> 6047: =back
+</span><span class=""> 6048: 
+</span><span class=""> 6049: =head1 FORMAL SPECIFICATION
+</span><span class=""> 6050: 
+</span><span class=""> 6051: The following section uses Z-notation to describe the key state
+</span><span class=""> 6052: transitions and invariants for the module.  Z is a formal
+</span><span class=""> 6053: specification language based on set theory and predicate logic.
+</span><span class=""> 6054: Unicode is used here as permitted by the documentation skill.
+</span><span class=""> 6055: 
+</span><span class=""> 6056: =head2 Database object state
+</span><span class=""> 6057: 
+</span><span class=""> 6058:     State == [
+</span><span class=""> 6059:         data       : TABLE_NAME --&gt; (ENTRY --&gt; ROW) | seq ROW | undef,
+</span><span class=""> 6060:         dbh        : TABLE_NAME --&gt; DBI_HANDLE | undef,
+</span><span class=""> 6061:         type       : Str | undef,
+</span><span class=""> 6062:         base_crit  : CRITERIA,
+</span><span class=""> 6063:         _columns   : seq Str | undef,
+</span><span class=""> 6064:         _schema    : NAME --&gt; COL_INFO | undef,
+</span><span class=""> 6065:         _destroyed : Bool
+</span><span class=""> 6066:     ]
+</span><span class=""> 6067: 
+</span><span class=""> 6068:     Initial state S0 == [
+</span><span class=""> 6069:         data?        = undef,
+</span><span class=""> 6070:         dbh?         = undef,
+</span><span class=""> 6071:         type?        = undef,
+</span><span class=""> 6072:         base_crit?   = {},
+</span><span class=""> 6073:         _columns?    = undef,
+</span><span class=""> 6074:         _schema?     = undef,
+</span><span class=""> 6075:         _destroyed?  = false
+</span><span class=""> 6076:     ]
+</span><span class=""> 6077: 
+</span><span class=""> 6078: =head2 _open_table
+</span><span class=""> 6079: 
+</span><span class=""> 6080:     _open_table ___________________________________________
+</span><span class=""> 6081:     DeltaState
+</span><span class=""> 6082:     class? : CLASS
+</span><span class=""> 6083:     dir?   : DIRPATH | undef
+</span><span class=""> 6084:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class=""> 6085:     pre:  _destroyed = false
+</span><span class=""> 6086:     pre:  dbh(table) = undef AND data(table) = undef
+</span><span class=""> 6087:     post: (EXISTS f : FILE_FORMATS WITH f.probe(dir) = true
+</span><span class=""> 6088:            IMPLIES (f.slurp? IMPLIES data&#39;(table) != undef)
+</span><span class=""> 6089:                 AND (f.dbi?  IMPLIES dbh&#39;(table)  != undef))
+</span><span class=""> 6090: 
+</span><span class=""> 6091: =head2 selectall_arrayref
+</span><span class=""> 6092: 
+</span><span class=""> 6093:     selectall_arrayref __________________________________
+</span><span class=""> 6094:     XiState  (read-only; state unchanged except cache)
+</span><span class=""> 6095:     criteria? : CRITERIA
+</span><span class=""> 6096:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class=""> 6097:     pre:  _destroyed = false
+</span><span class=""> 6098:     result == (data != undef AND simple(criteria)
+</span><span class=""> 6099:                IMPLIES { r : data | match(r, criteria) }
+</span><span class=""> 6100:                ELSE    dbh != undef
+</span><span class=""> 6101:                IMPLIES SQL_SELECT(dbh, criteria))
+</span><span class=""> 6102:     post: result : seq ROW UNION {undef}
+</span><span class=""> 6103: 
+</span><span class=""> 6104: =head2 aggregate
+</span><span class=""> 6105: 
+</span><span class=""> 6106:     aggregate ____________________________________________
+</span><span class=""> 6107:     XiState
+</span><span class=""> 6108:     by?       : seq COLNAME
+</span><span class=""> 6109:     measures? : seq MEASURE_SPEC
+</span><span class=""> 6110:     criteria? : CRITERIA
+</span><span class=""> 6111:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class=""> 6112:     pre:  measures != empty
+</span><span class=""> 6113:     pre:  FORALL m : measures WITH m.as NOT IN by
+</span><span class=""> 6114:     pre:  sort_by != undef IMPLIES sort_by IN ran(by) UNION aliases(measures)
+</span><span class=""> 6115:     result == (dbh != undef
+</span><span class=""> 6116:                IMPLIES SQL_GROUP_BY(dbh, by, measures, criteria)
+</span><span class=""> 6117:                ELSE    PERL_FOLD(selectall_arrayref(criteria), by, measures))
+</span><span class=""> 6118:     post: result : seq ROW (keys = by UNION aliases(measures))
+</span><span class=""> 6119:     post: FORALL r : result WITH
+</span><span class=""> 6120:               r.count != undef IMPLIES r.count &gt;= 0
+</span><span class=""> 6121:             AND r.sum = undef IMPLIES no rows in that group
+</span><span class=""> 6122: 
+</span><span class=""> 6123: =head2 DESTROY
+</span><span class=""> 6124: 
+</span><span class=""> 6125:     DESTROY ______________________________________________
+</span><span class=""> 6126:     DeltaState
+</span><span class=""> 6127:     &acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;&acirc;&#148;&#128;
+</span><span class=""> 6128:     post: _destroyed&#39; = true
+</span><span class=""> 6129:     post: dbh&#39;      = undef  (DBI handles disconnected)
+</span><span class=""> 6130:     post: data&#39;     = undef
+</span><span class=""> 6131:     post: _columns&#39; = undef
+</span><span class=""> 6132:     post: _schema&#39;  = undef
+</span><span class=""> 6133: 
+</span><span class=""> 6134: =head1 STATE DIAGRAM
+</span><span class=""> 6135: 
+</span><span class=""> 6136: The following ASCII diagram shows every valid state the object can
+</span><span class=""> 6137: occupy and the transitions between them.  Transitions are labelled
+</span><span class=""> 6138: with the method call or event that triggers them.  Actions are shown
+</span><span class=""> 6139: in parentheses.
+</span><span class=""> 6140: 
+</span><span class=""> 6141:     .-----------------------------------------------------------.
+</span><span class=""> 6142:     |                  S1: CONSTRUCTED                          |
+</span><span class=""> 6143:     |  dbh=undef, data=undef, type=undef                        |
+</span><span class=""> 6144:     &#39;---.-------.-------.-------.-------.-----.---.-------------&#39;
+</span><span class=""> 6145:         |       |       |       |       |     |   |
+</span><span class=""> 6146:         | first query call triggers _open_table()
+</span><span class=""> 6147:         |       |       |       |       |     |   |
+</span><span class=""> 6148:         v       v       v       v       v     v   v
+</span><span class=""> 6149:     .------. .------. .------. .------. .--. .--. .--.
+</span><span class=""> 6150:     | S2   | | S3   | | S4   | | S5   | |S6| |S7| |S8|
+</span><span class=""> 6151:     | DBI  | | CSV  | | XML  | | JSON | |Xls| |Bk| |Dp|
+</span><span class=""> 6152:     &#39;---^--&#39; &#39;--^---&#39; &#39;--^---&#39; &#39;--^---&#39; &#39;-^-&#39; &#39;-^-&#39; &#39;-^-&#39;
+</span><span class=""> 6153:         |       |       |       |       |   |   |   |
+</span><span class=""> 6154:         |       |       &#39;-------&#39;-------&#39;   |   |   |
+</span><span class=""> 6155:         |       |         slurp path        |   |   |
+</span><span class=""> 6156:         |       &#39;-----------+---------------&#39;   |   |
+</span><span class=""> 6157:         |                   |                   |   |
+</span><span class=""> 6158:         |         (data populated,              |   |
+</span><span class=""> 6159:         |          _columns/_schema undef)      |   |
+</span><span class=""> 6160:         |                                       |   |
+</span><span class=""> 6161:         | (dbh populated,                       |   |
+</span><span class=""> 6162:         |  data undef)                          |   |
+</span><span class=""> 6163:         |                                       |   |
+</span><span class=""> 6164:         +-------+--------+-----------+----------+   |
 </span><span class=""> 6165:                 |        |           |              |
-</span><span class=""> 6166:                 v        v           v              v
-</span><span class=""> 6167:     .-----------------------------------------------------------.
-</span><span class=""> 6168:     |                  (result returned to caller)              |
-</span><span class=""> 6169:     |          state is unchanged; only cache may be updated    |
-</span><span class=""> 6170:     &#39;-----------------------------------------------------------&#39;
-</span><span class=""> 6171:                                 |
-</span><span class=""> 6172:                     DESTROY (or object goes out of scope)
-</span><span class=""> 6173:                                 |
-</span><span class=""> 6174:                                 v
-</span><span class=""> 6175:     .-----------------------------------------------------------.
-</span><span class=""> 6176:     |                  S_DEAD: DESTROYED                        |
-</span><span class=""> 6177:     |  _destroyed=true; all handles disconnected;               |
-</span><span class=""> 6178:     |  temp files unlinked; _remote_tmpdir removed              |
-</span><span class=""> 6179:     &#39;-----------------------------------------------------------&#39;
-</span><span class=""> 6180: 
-</span><span class=""> 6181:     State labels:
-</span><span class=""> 6182:       S1  CONSTRUCTED  - new() returned; no I/O done yet (lazy open)
-</span><span class=""> 6183:       S2  DBI          - live DBI handle (SQLite file, DSN, DBD::CSV)
-</span><span class=""> 6184:       S3  CSV_SLURP    - small CSV/PSV/TSV/gzip-CSV slurped into RAM hash
-</span><span class=""> 6185:       S4  XML_SLURP    - XML file slurped into RAM hash
-</span><span class=""> 6186:       S5  JSON_SLURP   - JSON file slurped into RAM hash
-</span><span class=""> 6187:       S6  XLSX_SLURP   - XLSX file slurped (type=&#39;XLSX&#39;, no DBI handle)
-</span><span class=""> 6188:       S7  BERKELEYDB   - BerkeleyDB key-value file open (berkeley flag set)
-</span><span class=""> 6189:       S8  DEEP_SLURP   - DBM::Deep file slurped into plain RAM hash
-</span><span class=""> 6190: 
-</span><span class=""> 6191:     Blocked transitions (croak before state changes):
-</span><span class=""> 6192:       S1 -&gt; any  if constructor arguments are invalid
-</span><span class=""> 6193:                  (unsafe id/table/host/url)
-</span><span class=""> 6194:       S* -&gt; S*   aggregate() with join on S3/S4/S5/S6/S7/S8
-</span><span class=""> 6195:                  (no DBI handle)
-</span><span class=""> 6196:       S7 -&gt; S*   join() or select()-projection on BerkeleyDB
-</span><span class=""> 6197:       S8 -&gt; S*   join() on DBM::Deep
-</span><span class=""> 6198: 
-</span><span class=""> 6199: =head1 LICENSE AND COPYRIGHT
-</span><span class=""> 6200: 
-</span><span class=""> 6201: Copyright 2015-2026 Nigel Horne.
+</span><span class=""> 6166:           selectall   fetchrow    aggregate      fetchrow
+</span><span class=""> 6167:           count       _hashref    query-&gt;all     _hashref
+</span><span class=""> 6168:           each_row    AUTOLOAD    AUTOLOAD        AUTOLOAD
+</span><span class=""> 6169:                 |        |           |              |
+</span><span class=""> 6170:                 v        v           v              v
+</span><span class=""> 6171:     .-----------------------------------------------------------.
+</span><span class=""> 6172:     |                  (result returned to caller)              |
+</span><span class=""> 6173:     |          state is unchanged; only cache may be updated    |
+</span><span class=""> 6174:     &#39;-----------------------------------------------------------&#39;
+</span><span class=""> 6175:                                 |
+</span><span class=""> 6176:                     DESTROY (or object goes out of scope)
+</span><span class=""> 6177:                                 |
+</span><span class=""> 6178:                                 v
+</span><span class=""> 6179:     .-----------------------------------------------------------.
+</span><span class=""> 6180:     |                  S_DEAD: DESTROYED                        |
+</span><span class=""> 6181:     |  _destroyed=true; all handles disconnected;               |
+</span><span class=""> 6182:     |  temp files unlinked; _remote_tmpdir removed              |
+</span><span class=""> 6183:     &#39;-----------------------------------------------------------&#39;
+</span><span class=""> 6184: 
+</span><span class=""> 6185:     State labels:
+</span><span class=""> 6186:       S1  CONSTRUCTED  - new() returned; no I/O done yet (lazy open)
+</span><span class=""> 6187:       S2  DBI          - live DBI handle (SQLite file, DSN, DBD::CSV)
+</span><span class=""> 6188:       S3  CSV_SLURP    - small CSV/PSV/TSV/gzip-CSV slurped into RAM hash
+</span><span class=""> 6189:       S4  XML_SLURP    - XML file slurped into RAM hash
+</span><span class=""> 6190:       S5  JSON_SLURP   - JSON file slurped into RAM hash
+</span><span class=""> 6191:       S6  XLSX_SLURP   - XLSX file slurped (type=&#39;XLSX&#39;, no DBI handle)
+</span><span class=""> 6192:       S7  BERKELEYDB   - BerkeleyDB key-value file open (berkeley flag set)
+</span><span class=""> 6193:       S8  DEEP_SLURP   - DBM::Deep file slurped into plain RAM hash
+</span><span class=""> 6194: 
+</span><span class=""> 6195:     Blocked transitions (croak before state changes):
+</span><span class=""> 6196:       S1 -&gt; any  if constructor arguments are invalid
+</span><span class=""> 6197:                  (unsafe id/table/host/url)
+</span><span class=""> 6198:       S* -&gt; S*   aggregate() with join on S3/S4/S5/S6/S7/S8
+</span><span class=""> 6199:                  (no DBI handle)
+</span><span class=""> 6200:       S7 -&gt; S*   join() or select()-projection on BerkeleyDB
+</span><span class=""> 6201:       S8 -&gt; S*   join() on DBM::Deep
 </span><span class=""> 6202: 
-</span><span class=""> 6203: Usage is subject to the GPL2 licence terms.
-</span><span class=""> 6204: If you use it,
-</span><span class=""> 6205: please let me know.
+</span><span class=""> 6203: =head1 LICENSE AND COPYRIGHT
+</span><span class=""> 6204: 
+</span><span class=""> 6205: Copyright 2015-2026 Nigel Horne.
 </span><span class=""> 6206: 
-</span><span class=""> 6207: =cut
-</span><span class=""> 6208: 
-</span><span class=""> 6209: 1;
+</span><span class=""> 6207: Usage is subject to the GPL2 licence terms.
+</span><span class=""> 6208: If you use it,
+</span><span class=""> 6209: please let me know.
+</span><span class=""> 6210: 
+</span><span class=""> 6211: =cut
+</span><span class=""> 6212: 
+</span><span class=""> 6213: 1;
 </span></pre>
 
 <script>
