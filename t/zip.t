@@ -82,6 +82,23 @@ subtest 'plain .zip, any stem' => sub {
 	$z->print($csv);
 	$z->close();
 
+	# Older IO::Compress::Zip releases (core Perl <= 5.30) can write both
+	# members with the first one's name, which would make the decoy the data.
+	# Check what was written and skip when the writer, not the module, is at fault.
+	{
+		my $u = IO::Uncompress::Unzip->new($zip, Transparent => 0, MultiStream => 0);
+		my @names;
+		my $st = 1;
+		while($u && $st > 0) {
+			push @names, $u->getHeaderInfo()->{'Name'};
+			$st = $u->nextStream();
+		}
+		if(join('|', @names) ne 'readme.txt|inner/Whatever.CSV') {
+			diag("IO::Compress::Zip $IO::Compress::Zip::VERSION wrote members: @names");
+			plan skip_all => 'IO::Compress::Zip newStream does not name members correctly';
+		}
+	}
+
 	my $db = Database::zipped->new(directory => $dir, sep_char => ',', filename => 'Overview_2026-12-20_x.zip');
 	is($db->count(), 2, 'explicit filename => *.zip');
 	is($db->fetchrow_hashref(entry => 'one')->{'name'}, 'Alice', 'row');

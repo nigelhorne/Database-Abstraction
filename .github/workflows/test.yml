@@ -42,6 +42,13 @@ jobs:
         run: |
           cpanm -iqn ExtUtils::MakeMaker Test::Most
           cpanm -iqn --skip-satisfied --installdeps --notest .
+      - name: Show cpanm build log on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          $logs = Get-ChildItem -Path (Join-Path $HOME '.cpanm/work') -Recurse -Filter build.log -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 3
+          foreach ($l in $logs) { "=== $($l.FullName)"; Get-Content $l.FullName -Tail 80 }
       - name: Make Module
         run: |
           # find . -name build.log | xargs cat
