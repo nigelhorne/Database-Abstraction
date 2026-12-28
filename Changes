@@ -1,6 +1,13 @@
 Revision history for Database-Abstraction
 
 0.60	Mon Dec 28 09:47:00 AM EST 2026
+	[ Bug Fixes ]
+	- t/amberdb.t and t/optional_deps.t (E2) failed with AmberDB 5.26.5 or
+	  older, which writes simple-mode tables to table/<name>.db and rejects
+	  non-numeric ids ("Invalid or missing record ID"), so the fixture could not
+	  be built.  The tests now skip unless AmberDB 5.26.6 or later is installed,
+	  and that version is declared as the recommended minimum.
+	  https://www.cpantesters.org/cpan/report/f6eeedd0-fcb1-11f1-978d-f2396e8775ea
 	[ Enhancements ]
 	- Zip archives can now be read, as gzip files already could.  The
 	  reader is IO::Uncompress::Unzip, which is in core Perl, so there is no

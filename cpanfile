@@ -27,7 +27,7 @@ requires 'strict';
 requires 'warnings';
 recommends 'DBD::Excel';   # .xls (old binary Excel) backend
 recommends 'DBD::MariaDB';   # MariaDB/MySQL backend (preferred over DBD::mysql for MariaDB)
-recommends 'AmberDB';   # AmberDB simple-mode .db backend
+recommends 'AmberDB', 'v5.26.6';   # AmberDB simple-mode .db backend
 recommends 'DB_File';   # BerkeleyDB backend
 recommends 'DBM::Deep';   # .dbm/.deep/magic-byte .db backend
 recommends 'File::Slurp::Remote';   # remote host backend (SSH/SCP)

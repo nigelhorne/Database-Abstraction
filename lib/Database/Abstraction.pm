@@ -339,7 +339,9 @@ so the fields are called C<field1>, C<field2>, ... unless the C<column_names>
 constructor argument names them.  Joins and operator-hash criteria are not
 supported (as for DBM::Deep).  Schema mode is not supported yet; see
 L</KNOWN LIMITATIONS> for the risks of depending on AmberDB.
-Requires L<AmberDB> and L<DB_File> (loaded lazily).
+Requires L<AmberDB> 5.26.6 or later (earlier releases write simple-mode
+tables as F<table/E<lt>nameE<gt>.db> and reject non-numeric ids) and L<DB_File>
+(both loaded lazily).
 
 =item 4. C<PSV>
 
