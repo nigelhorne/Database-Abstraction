@@ -2050,25 +2050,30 @@ note '=== EC30 aggregate() hostile having and sort_by inputs ===';
 	} qr/having key 'unknown_col' is not a group-by column or measure alias/,
 		'EC30.4 aggregate(): having key not in allowlist → croak';
 
-	# EC30.5 — having key = '-or' → bypasses key-allowlist check but array VALUE fails type check
-	# The key validation skips '-or'/'-and' (they start with '-'), but _build_having_fragment
-	# still requires each value to be a scalar or operator hashref, not an arrayref.
-	throws_ok {
-		$db->aggregate(
-			measures => $SAFE_MEAS,
-			having   => { '-or' => [] },
-		)
-	} qr/expected scalar or operator hashref/,
-		'EC30.5 aggregate(): having key="-or" bypasses allowlist, but value=[] fails type check';
+	# EC30.5/30.6 -- having key = '-or' / '-and' bypasses the key allowlist, but the
+	# array value fails the type check.  That check is in the SQL builder, which only
+	# a real database (SQLite) reaches: a delimited file is folded in Perl.
+	SKIP: {
+		skip 'DBD::SQLite not available for EC30.5/30.6', 2 unless $HAVE_SQLITE;
+		my $e30_dir = tempdir(CLEANUP => 1);
+		my $e30_dsn = 'dbi:SQLite:dbname=' . File::Spec->catfile($e30_dir, 'ec30.sqlite');
+		my $e30_dbh = DBI->connect($e30_dsn, '', '', { RaiseError => 1, AutoCommit => 1 });
+		$e30_dbh->do('CREATE TABLE ec30 (entry TEXT, v INT)');
+		$e30_dbh->do("INSERT INTO ec30 VALUES ('a', 1)");
+		$e30_dbh->disconnect();
+		{ package Database::ec30; use parent 'Database::Abstraction'; }
+		my $dh = Database::ec30->new(dsn => $e30_dsn, no_entry => 1);
 
-	# EC30.6 — having key = '-and' → same: key bypasses allowlist, array value rejected
-	throws_ok {
-		$db->aggregate(
-			measures => $SAFE_MEAS,
-			having   => { '-and' => [] },
-		)
-	} qr/expected scalar or operator hashref/,
-		'EC30.6 aggregate(): having key="-and" bypasses allowlist, but value=[] fails type check';
+		throws_ok {
+			$dh->aggregate(measures => $SAFE_MEAS, having => { '-or' => [] })
+		} qr/expected scalar or operator hashref/,
+			'EC30.5 aggregate(): having key="-or" bypasses allowlist, but value=[] fails type check';
+
+		throws_ok {
+			$dh->aggregate(measures => $SAFE_MEAS, having => { '-and' => [] })
+		} qr/expected scalar or operator hashref/,
+			'EC30.6 aggregate(): having key="-and" bypasses allowlist, but value=[] fails type check';
+	}
 
 	# EC30.7 — sort_by names a column not in by or aliases → croak
 	throws_ok {

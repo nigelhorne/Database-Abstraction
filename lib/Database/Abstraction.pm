@@ -113,11 +113,11 @@ Database::Abstraction - Read-only Database Abstraction Layer (ORM)
 
 =head1 VERSION
 
-Version 0.60
+Version 0.61
 
 =cut
 
-our $VERSION = '0.60';
+our $VERSION = '0.61';
 
 =head1 DESCRIPTION
 
@@ -3836,7 +3836,13 @@ sub aggregate
 	# median and stddev are computed in Perl; skip SQL pushdown for them.
 	my $has_perl_only = grep { $PERL_ONLY_AGG_FNS{$_->{'fn'}} } @{$spec->{'measures'}};
 
-	if($self->{'_dbh'}{$table} && !$has_perl_only) {
+	# Push GROUP BY to a real database only (SQLite).  A delimited file read
+	# through DBD::CSV is not one: SQL run over the raw file counts the lines that
+	# this module leaves out (an id starting with "#", or no id at all), and
+	# SQL::Statement dies with "uninitialized value" on a blank group cell, which
+	# a short comment line gives.  Such a file is folded in Perl from
+	# selectall_arrayref, which sees the same rows as every other method.
+	if($self->{'_dbh'}{$table} && !$has_perl_only && $self->dbi_source()) {
 		my ($sql, $args) = $self->_build_aggregate_sql($spec, $join_clause, $table, $self->{'_dbh'}{$table});
 
 		if(defined($args->[0])) {

@@ -1,5 +1,15 @@
 Revision history for Database-Abstraction
 
+0.61
+	[ Bug Fixes ]
+	- aggregate() on a delimited file no longer pushes GROUP BY to DBD::CSV.
+	  SQL over the raw file counted the lines this module leaves out (an id
+	  starting with "#", or no id), and SQL::Statement died with
+	  "uninitialized value" on a blank group cell, such as a short comment line
+	  gives.  Only a real database (SQLite) is pushed to now; a file is folded
+	  in Perl from selectall_arrayref, so it sees the same rows as every other
+	  method.  (t/aggregate_csv_comments.t)
+
 0.60	Mon Dec 28 04:23:51 PM EST 2026
 	[ Bug Fixes ]
 	- t/amberdb.t and t/optional_deps.t (E2) failed with AmberDB 5.26.5 or
